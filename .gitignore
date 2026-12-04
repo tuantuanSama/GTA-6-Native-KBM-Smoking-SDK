@@ -9,7 +9,7 @@
 /dist/
 /outputs/
 UPLOAD_*.json
-*交接*.md
+*handoff*.md
 .env
 .env.*
 *.exe
@@ -30,7 +30,6 @@ UPLOAD_*.json
 *.zip
 *.7z
 *.bin
-!runner/crates/victory-formats/src/bcpack-tables.bin
 *.pem
 *.key
 id_rsa*
