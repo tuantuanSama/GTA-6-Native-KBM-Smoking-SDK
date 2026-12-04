@@ -44,6 +44,16 @@
 | `bindings/` | Context-specific binding overrides, keycap tools, and verification tests |
 | `tools/` | Build, staging, and package verification scripts |
 
+### Usage (Workbench)
+
+- **Open / Close Workbench**: Press the **mouse side button** in-game.
+- **Navigate & Remap**: Use **Arrow keys** + **Enter** to select an action, enter key capture, and press the new key to remap.
+
+### Progress & Roadmap
+
+- **Completed**: `96` native KBM action mappings imported across core on-foot, vehicle, wheel, menu, and minigame contexts.
+- **In Progress**: Completing the remaining `333` default mapping gaps (including analog axes, gestures, and conditional inputs) and finalizing live wheel hotkey remapping (`U` / `V`).
+
 ### Prerequisites & Build (Windows)
 
 - **Rust MSVC toolchain** & **Visual Studio C++ Build Tools**
@@ -89,6 +99,16 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 | `launcher/` | C# WPF 桌面启动器（`Launcher.cs`、`Panel.xaml` 等） |
 | `bindings/` | 分场景键位覆盖配置、键帽工具与校验测试 |
 | `tools/` | 构建、打包与校验脚本 |
+
+### 使用说明（工作台）
+
+- **呼出 / 关闭工作台**：游戏内按 **鼠标侧键**。
+- **选择与热改键**：使用 **方向键 + Enter** 选中动作并进入按键捕获，按下新按键即可完成改键。
+
+### 当前进度与路线图
+
+- **已完成**：已补入 **96 项** 原生键鼠动作映射，覆盖步行、载具、轮盘、菜单与小游戏等核心场景。
+- **进行中**：持续补齐剩余 **333 项** 默认映射缺口（含摇杆轴、手势及条件输入），并完善装备轮盘热改键（`U` / `V`）。
 
 ### 环境要求与构建步骤（Windows）
 
