@@ -1,12 +1,103 @@
+<div align="center">
+
 # Smoking-SDK
 
-原生键鼠、场景识别和改键工作台源码。
+**Native Keyboard & Mouse (KBM) Input Bridge, Context Detection & Keybinding Workbench**  
+**原生键鼠输入桥接、场景识别与热改键工作台源码**
 
-- `runner/`：Rust 运行器、输入桥和改键插件。
-- `launcher/`：WPF 启动器。
-- `bindings/`：绑定配置、键帽工具和测试。
-- `tools/`：构建与打包脚本。
+![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows)
+![Rust](https://img.shields.io/badge/Runner-Rust%20MSVC-DEA584?style=flat-square&logo=rust)
+![Python](https://img.shields.io/badge/Bindings-Python%203-3776AB?style=flat-square&logo=python)
+![WPF](https://img.shields.io/badge/Launcher-C%23%20WPF-512BD4?style=flat-square&logo=dotnet)
 
-Windows 构建需要 Rust MSVC 工具链和 Visual Studio C++ Build Tools。在开发者 PowerShell 中运行 `./tools/build.ps1 -Mode build`；启动器运行 `./launcher/build.ps1 -Output ./launcher.exe`。Python 依赖见 `requirements.txt`，运行工具前将 `bindings` 加入 `PYTHONPATH`。
+[English](#english) · [简体中文](#简体中文)
 
-运行器原有许可见 `runner/LICENSE`；BCPack 常量表说明见 `runner/docs/asset-policy.md`。游戏资源需自行提供。
+</div>
+
+---
+
+<a name="english"></a>
+
+## English
+
+### Overview
+
+**Smoking-SDK** is a modular source repository for **Native Keyboard & Mouse (KBM)** input bridging, context-aware scene detection, keycap atlas tooling, and an in-game keybinding workbench on Windows.
+
+### Repository Structure
+
+| Directory | Description |
+|---|---|
+| `runner/` | Rust runtime, native input bridge, and keybinding plugins |
+| `launcher/` | C# WPF desktop launcher (`Launcher.cs`, `Panel.xaml`, etc.) |
+| `bindings/` | Context-specific binding overrides, keycap tools, and verification tests |
+| `tools/` | Build, staging, and package verification scripts |
+
+### Prerequisites & Build (Windows)
+
+- **Rust MSVC toolchain** & **Visual Studio C++ Build Tools**
+- **Python 3** with dependencies from `requirements.txt`
+
+Run in **Developer PowerShell for VS**:
+
+```powershell
+# 1. Install Python dependencies and add bindings to PYTHONPATH
+pip install -r requirements.txt
+$env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
+
+# 2. Build the runner & stage bindings
+./tools/build.ps1 -Mode build
+
+# 3. Build the WPF launcher
+./launcher/build.ps1 -Output ./launcher.exe
+```
+
+### License & Asset Policy
+
+- Upstream runner license: [`runner/LICENSE`](runner/LICENSE)
+- BCPack constant table & asset policy: [`runner/docs/asset-policy.md`](runner/docs/asset-policy.md)
+- **Disclaimer**: This repository contains source code and tooling only. Game binaries and game assets are **not** included and must be provided by the user.
+
+---
+
+<a name="简体中文"></a>
+
+## 简体中文
+
+### 项目简介
+
+**Smoking-SDK** 是面向 Windows 的**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台**完整源码仓库。
+
+### 目录结构
+
+| 目录 | 说明 |
+|---|---|
+| `runner/` | Rust 运行器、原生输入桥接与改键插件 |
+| `launcher/` | C# WPF 桌面启动器（`Launcher.cs`、`Panel.xaml` 等） |
+| `bindings/` | 分场景键位覆盖配置、键帽工具与校验测试 |
+| `tools/` | 构建、打包与校验脚本 |
+
+### 环境要求与构建步骤（Windows）
+
+- **Rust MSVC 工具链** 与 **Visual Studio C++ Build Tools**
+- **Python 3**（依赖见 `requirements.txt`）
+
+在 **Visual Studio 开发者 PowerShell** 中运行：
+
+```powershell
+# 1. 安装 Python 依赖，并将 bindings 加入 PYTHONPATH
+pip install -r requirements.txt
+$env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
+
+# 2. 构建运行器与键位配置
+./tools/build.ps1 -Mode build
+
+# 3. 构建 WPF 启动器
+./launcher/build.ps1 -Output ./launcher.exe
+```
+
+### 许可与资源声明
+
+- 运行器原有许可见 [`runner/LICENSE`](runner/LICENSE)
+- BCPack 常量表与资源规范见 [`runner/docs/asset-policy.md`](runner/docs/asset-policy.md)
+- **免责声明**：本仓库仅包含源码与构建工具，**不包含任何游戏本体或游戏资产**，游戏资源需自行提供。
