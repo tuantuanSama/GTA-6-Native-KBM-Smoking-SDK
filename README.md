@@ -28,7 +28,7 @@
 
 > **Status: Work in Progress** — This project is under active development and not yet complete; additional scene mappings, edge cases, and live-title verifications are still ongoing.
 >
-> **Launcher Compatibility**: This repository provides the core runtime and source tooling only. You can launch the compiled `victory.exe` from any third-party launcher or script (`.cmd`, Playnite, Steam, etc.) as long as `victory.toml` (or `VICTORY_GAME_DIR`) points to your game directory. It does **not** apply to unrelated emulators or compatibility layers outside `VIctory`.
+> **Launcher Compatibility**: This repository provides the core runtime and source tooling only. It works with any `VIctory`-based launcher, derivative, or script (such as `coolfox`, custom `.cmd` launchers, or other `VIctory` frontends) as long as it runs the compiled `victory.exe` with `victory.toml` (or `VICTORY_GAME_DIR`) pointing to your game directory. It does **not** apply to unrelated emulators outside `VIctory`.
 
 ### Repository Structure
 
