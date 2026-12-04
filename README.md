@@ -6,6 +6,7 @@
 **原生键鼠输入桥接、场景识别与热改键工作台源码**
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows)
+![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat-square)
 ![Rust](https://img.shields.io/badge/Runner-Rust%20MSVC-DEA584?style=flat-square&logo=rust)
 ![Python](https://img.shields.io/badge/Bindings-Python%203-3776AB?style=flat-square&logo=python)
 ![WPF](https://img.shields.io/badge/Launcher-C%23%20WPF-512BD4?style=flat-square&logo=dotnet)
@@ -23,6 +24,8 @@
 ### Overview
 
 **Smoking-SDK** is a modular source repository for **Native Keyboard & Mouse (KBM)** input bridging, context-aware scene detection, keycap atlas tooling, and an in-game keybinding workbench on Windows.
+
+> **Status: Work in Progress** — This project is still under active development and not yet completely finished; some bindings, edge cases, and scenes are still being completed and verified.
 
 ### Repository Structure
 
@@ -67,6 +70,8 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 ### 项目简介
 
 **Smoking-SDK** 是面向 Windows 的**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台**完整源码仓库。
+
+> **当前状态：持续开发中（尚未彻底完善）** — 本项目仍在积极迭代完善中，部分场景键位映射、边界情况及实机验证仍在持续补全。
 
 ### 目录结构
 
