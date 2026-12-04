@@ -58,8 +58,9 @@ Map the files from `native-kbm/` into your `VIctory` workspace crates:
 
 ### Progress & Roadmap
 
-- **Completed**: `96` native KBM action mappings imported across core on-foot, vehicle, wheel, menu, and minigame contexts.
-- **In Progress**: Completing the remaining `333` default mapping gaps (including analog axes, gestures, and conditional inputs) and finalizing live wheel hotkey remapping (`U` / `V`).
+- **Overall Progress**: **96 / 429** native KBM actions completed (~22.4%).
+- **Completed**: 96 native KBM action mappings imported across core on-foot, vehicle, wheel, menu, and minigame contexts.
+- **In Progress**: 333 default mapping gaps remaining (including analog axes, gestures, and conditional inputs) and finalizing live wheel hotkey remapping (U / V).
 
 ### Python Tooling Setup
 
