@@ -15,6 +15,17 @@
 
 </div>
 
+### Architecture / 运行流程
+
+```mermaid
+flowchart LR
+    A["bindings/ (Python)<br/>生成键位配置 & 键帽图集"] --> B["launcher/ (C# WPF)<br/>桌面启动器 & 环境检查"]
+    B --> C["runner/ (Rust)<br/>原生运行器 & 输入桥接"]
+    C --> D["Context Detection<br/>实时识别当前游戏场景"]
+    D --> E["Native KBM & Keycaps<br/>原生键鼠输入 + 屏幕键帽"]
+    D --> F["Workbench Overlay<br/>热改键工作台"]
+```
+
 ---
 
 <a name="english"></a>
