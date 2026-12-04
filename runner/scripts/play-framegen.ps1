@@ -1,4 +1,4 @@
-# One-click start of the game on trustno1-coder/VIctory-NVIDIA (foxhound base): DLSS Super Resolution and frame
+﻿# One-click start of the game on trustno1-coder/VIctory-NVIDIA (foxhound base): DLSS Super Resolution and frame
 # generation (DLSS's on RTX 40 and later, AMD's FSR 3 on the cards before it).
 # PLAY_FRAMEGEN.cmd runs this. What it does, in order:
 #   1. finds the game folder (game_dir.txt in the repository folder, else a search of every drive)
@@ -17,14 +17,14 @@ param(
     [string]$GameDir = '',
     [switch]$Check,
     [switch]$NoBackup,
-    # 启用人脸网格重定位计算，修复人物只剩眼睛、牙齿而脸部网格缺失的问题。
+    # Enable face mesh relocation compute to fix missing face meshes (only eyes and teeth visible).
     [switch]$FaceMeshFix
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 
-# 标题管线哈希：前者负责人脸网格重定位，后者负责热浪/折射。
-# 默认启动为了性能会同时跳过两者；FaceMeshFix 只保留热浪跳过。
+# Title pipeline hashes: the former handles face mesh relocation, the latter handles heat haze/refraction.
+# Default launch skips both for performance; FaceMeshFix only keeps heat haze skipped.
 $FACE_MESH_RELOCATION_HASH = '02384a60fda6f2d0'
 $HEAT_HAZE_HASH = '731a39171b568298'
 

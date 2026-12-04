@@ -10,7 +10,7 @@
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
-/// 人脸重定位计算 CS_DefragHeap_ComputeRelocations 的调度统计。
+/// Dispatch stats for face relocation compute shader CS_DefragHeap_ComputeRelocations.
 /// Direct dispatches of CS_DefragHeap_ComputeRelocations, the groups they named,
 /// and indirect dispatches whose group count is not known here.
 static DEFRAG_DISPATCHES: AtomicU64 = AtomicU64::new(0);

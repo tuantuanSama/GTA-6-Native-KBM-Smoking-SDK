@@ -18563,7 +18563,7 @@ fn defrag_buffer(
     made.ok_or_else(windows::core::Error::empty)
 }
 
-/// 人脸重定位会合计数的 GPU 缓冲区；第一次绑定前先在当前列表里清零。
+/// GPU buffer for face relocation barrier counters; cleared in the current list before first bind.
 /// The face-relocation counter buffer. The first list to bind it copies zeros
 /// in before the dispatch, on that same list.
 pub(crate) fn bind_defrag_counter(list: &ID3D12GraphicsCommandList) -> Option<u64> {
