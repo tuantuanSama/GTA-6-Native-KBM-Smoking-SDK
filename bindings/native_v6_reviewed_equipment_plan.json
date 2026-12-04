@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "b3a98687d160d9a9e2a96df67cfa0004b3c6115fe2201d52e4e1309f64dafef1",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "b3a98687d160d9a9e2a96df67cfa0004b3c6115fe2201d52e4e1309f64dafef1",
+    "action_table_sha256": "f494dc2a2b0c3577fa7df3f836fa66acf85663ec118adf5432843a5af918e2b8",
+    "index_sha256": "e964ef4172ab9f9236d7b98d2b44142d37026d7a26ebaa435317837b2d6e59db"
+  },
+  "actions": [
+    {"action":"INPUT_VEH_TRAIN_DECOUPLE", "key":"0x27", "contexts":["0x48e3a629","0x6125abba"],
+     "records":[["0x1e3c","0x96d04da8","0x3001"]], "evidence":"Enum 215; native input dispatch reads this action and clears the links between coupled train cars. Do not change vehicle steering."},
+    {"action":"INPUTHC_0xeadf6a33", "key":"0x43", "contexts":["0x605dc1df","0xbfdda5bb"],
+     "records":[["0x40e0","0x96d04da8","0x3007"]], "evidence":"Enum 304; held input selects the upper-arm mode for the existing vertical axis on supported machinery. Only the modifier source changes."},
+    {"action":"INPUTHC_0xda3b1676", "key":"0x50", "contexts":["0x605dc1df","0xbfdda5bb","0xcb248967"],
+     "records":[["0x40ec","0x96d04da8","0x300b"]], "evidence":"Enum 305; held input dispatches the native part action. Original device-dependent labels cover bucket, claw, or rope control."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "offset": "0x1d64",
+      "action": "INPUT_PHONE_CAMERA_TAP",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3000", 0]],
+      "physical_code": "0x26",
+      "evidence": "The stock phone context 0x282e07df subscribes to INPUT_PHONE, INPUT_PHONE_CAMERA and INPUT_PHONE_CAMERA_TAP on the same D-pad Up source. The first two already use Up Arrow with distinct stock tap and hold gestures. Restore the matching physical source for enum 58 while retaining its native contextual subscription and gesture. Its second direct context 0xbf0250a2 has no current native Up Arrow action."
+    }
+  ]
+}

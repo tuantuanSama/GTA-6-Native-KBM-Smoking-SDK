@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "offset": "0x3114",
+      "action": "INPUT_COVER_AIM",
+      "gesture": "0x2061b9e9",
+      "previous_sources": [["0x300b", 0]],
+      "physical_code": "0x51",
+      "evidence": "In standard group 0xbcf03fc1, the exact Cover Aim action and the adjacent Input Cover action at 0x3108 both originally read RB and have the same two subscribers, 0x579ffac8 and 0xad99af6e. Cover already reads Q. Restore the stock same-button pairing without changing the distinct gesture or other layouts."
+    },
+    {
+      "offset": "0x2d00",
+      "action": "INPUT_MELEE_GRAPPLE_ATTACK",
+      "gesture": "0x7a235616",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x1000",
+      "evidence": "This attack on a grappled target is the stock B edge in default layout group 0x189f16d7. It has the same gesture as the group's existing left-mouse melee attack, but only subscribes to the separate held-opponent context 0x7b73cede. No existing left-mouse action directly subscribes there."
+    },
+    {
+      "offset": "0x2d0c",
+      "action": "INPUT_MELEE_GRAPPLE_ATTACK_HOLD_ON",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x1000",
+      "evidence": "The adjacent held partner of Input Melee Grapple Attack shares its original B source, exact context 0x7b73cede and default layout group 0x189f16d7. Keep this level gesture distinct from the attack edge and restore the matching left-mouse source."
+    }
+  ]
+}

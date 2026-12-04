@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0xfe4",
+      "action": "INPUT_VEH_DUCK",
+      "gesture": "0xa2280bf7",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x43",
+      "evidence": "The experimental layouts place VEHICLE_DUCK under holdInputs alongside the tap VEHICLE_HEADLIGHTS slot in stock settings RBF 0x9ef2000. The terrestrial vehicle workbook specifies C for both gestures. Native vehicle gunplay context 0xb40f2d21 subscribes to this duck action."
+    },
+    {
+      "offset": "0x30e4",
+      "action": "INPUT_VEH_DUCK",
+      "gesture": "0xa2280bf7",
+      "previous_sources": [["0x3007", 0]],
+      "physical_code": "0x43",
+      "evidence": "The standard layout has the same headlight and duck gesture pairing on its own stock button. Keep the standard duck row and original hold gesture in vehicle gunplay context 0xb40f2d21."
+    }
+  ]
+}

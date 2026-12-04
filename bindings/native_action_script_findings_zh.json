@@ -1,0 +1,469 @@
+{
+  "0x8eae0b66": {
+    "description": "在街机《Bang for Your Buck》中左右移动瞄准准星",
+    "scenes": ["街机猎手"],
+    "line": 78109,
+    "evidence": "读取值归一化为准星二维位移的横轴。Cursor 更新函数将它累加到准星横坐标并限制边界。"
+  },
+  "0xd0d80fbd": {
+    "description": "在街机《Bang for Your Buck》中上下移动瞄准准星",
+    "scenes": ["街机猎手"],
+    "line": 78109,
+    "evidence": "读取值归一化为准星二维位移的纵轴。Cursor 更新函数将它累加到准星纵坐标并限制边界。"
+  },
+  "0x096672b2": {
+    "description": "在街机《Bang for Your Buck》中切到上一把可用武器",
+    "scenes": ["街机猎手"],
+    "line": 51155,
+    "evidence": "按下分支递减武器索引，到首项后回绕，与同一函数里下一把武器的递增分支共用换武器函数。"
+  },
+  "0x4f754720": {
+    "description": "打台球时前后移动母球，或上下微调球杆击中母球的位置",
+    "scenes": ["台球"],
+    "callsite": "0x124d53",
+    "line": 180576,
+    "evidence": "摆球时参与球实体的平面位移。微调时进入 func_6941 的纵向分量，改变球杆相对母球的垂直偏移。原版 data.rpf@0x2ec7010 文案 0x24d5b51c 为「移动母球」，0x69ff167d 为「调整球杆」。"
+  },
+  "0xb2f45b72": {
+    "description": "打台球时左右移动母球，或左右微调球杆击中母球的位置",
+    "scenes": ["台球"],
+    "callsite": "0x124d41",
+    "line": 180576,
+    "evidence": "摆球时参与球实体的平面位移。微调时进入 func_6941 的横向分量，改变球杆相对母球的横向偏移。原版 data.rpf@0x2ec7010 文案 0x24d5b51c 为「移动母球」，0x69ff167d 为「调整球杆」。"
+  },
+  "0xeafad9ba": {
+    "description": "打台球时在摆球阶段调整观察方向，左右绕母球转动视角",
+    "scenes": ["台球摆球"],
+    "line": 92232,
+    "evidence": "该轴绑定在摆球阶段的「方向」回调（0xa78dbb0a）。输入更新环绕方位角，脚本把它和俯仰角一起传给以母球位置为中心的视角更新。原版 data.rpf@0x2ec7010 对应该文案。"
+  },
+  "0xa5904329": {
+    "description": "在 Ecogroup Fracking 任务中，用摇杆画圈转动阀门的横轴",
+    "scenes": ["Ecogroup Fracking 转阀门"],
+    "script": "story000_script.rpf-119d000-875b0c1c",
+    "line": 829,
+    "evidence": "脚本合并两个轴计算摇杆角度并推进 turn_valve 动画。其他调用也读这个轴，完整用途仍待定位。"
+  },
+  "0x5b52aeaf": {
+    "description": "在 Ecogroup Fracking 任务中，用摇杆画圈转动阀门的纵轴",
+    "scenes": ["Ecogroup Fracking 转阀门"],
+    "script": "story000_script.rpf-119d000-875b0c1c",
+    "line": 830,
+    "evidence": "脚本合并两个轴计算摇杆角度并推进 turn_valve 动画。其他调用也读这个轴，完整用途仍待定位。"
+  },
+  "0x39ce21f8": {
+    "description": "用右摇杆画圈给对方涂乳液的横轴",
+    "scenes": ["海滩网红互动", "银行劫案前置任务"],
+    "script": "story000_script.rpf-63a000-b7c8899d",
+    "line": 10259,
+    "evidence": "摇杆两轴组成角度，涂抹动画根据转动持续更新。银行任务同一场景把 lotion 道具与杰森、萨莎交给该动画，海滩网红脚本也用同一对轴推进涂抹。"
+  },
+  "0x4b91c57f": {
+    "description": "用右摇杆画圈给对方涂乳液的纵轴",
+    "scenes": ["海滩网红互动", "银行劫案前置任务"],
+    "script": "story000_script.rpf-63a000-b7c8899d",
+    "line": 10260,
+    "evidence": "摇杆两轴组成角度，涂抹动画根据转动持续更新。银行任务同一场景把 lotion 道具与杰森、萨莎交给该动画，海滩网红脚本也用同一对轴推进涂抹。"
+  },
+  "0xed3bb0ff": {
+    "description": "机场劫案跟踪健美选手时，结束查看手机短信并继续任务",
+    "scenes": ["机场劫案跟踪健美选手"],
+    "line": 14816,
+    "evidence": "同一段动画在手机对象上打开 textmessenger。该键触发结束动画、移除查看交互，并把任务切到下一状态。"
+  },
+  "0xe5840c9c": {
+    "description": "车辆后备箱有多个可用互动时，循环切换当前互动选项",
+    "scenes": ["车辆后备箱"],
+    "line": 1293921,
+    "evidence": "同一资源的 0x6316bf 把动作交给单参数处理器（本机 EXE RVA 0x4bcb110）并注册 func_11973。回调按选项数取模递增当前索引，刷新后备箱选项。后备箱交互对象引用 boot_lock 骨骼。"
+  },
+  "0xb0141808": {
+    "description": "自由活动导入中，选择让同伴开车后，按键确认并进入上车阶段",
+    "scenes": ["同伴自由活动导入"],
+    "script": "story000_script.rpf-17f0000-55a517a1",
+    "callsite": "0x20f5a",
+    "line": 18228,
+    "input_handler": "0x4bcb110",
+    "evidence": "单参数接口取回输入对象，状态 3 读该对象后调用 func_717 切入状态 4。原版简中文案 data.rpf@0x3087010 的 0xfd513b01 为「让露西娅驾驶」，0xc210c479 为「进入您的载具」。"
+  },
+  "0x72e56985": {
+    "description": "烧烤时给烤架上的食物翻面",
+    "scenes": ["伴侣聚会烧烤"],
+    "option": "0x2a7f5f8a",
+    "script": "story000_script.rpf-1812000-9c50dc0b",
+    "line": 19036,
+    "evidence": "交互选项注册 func_393，将烤架动画的 s_condition 设为 flip。简中 data.rpf@0x3088010，标签 0xe6bc1781「翻面」。"
+  },
+  "0x208e9128": {
+    "description": "在邻居房租任务的维修互动中选择使用马桶搋",
+    "scenes": ["邻居房租任务"],
+    "option": "0x1c310abd",
+    "script": "story000_script.rpf-1baa000-ef133843",
+    "line": 3221,
+    "evidence": "任务 keysbossneighborrent 为选项设置标签 0xd1e915b9。简中 data.rpf@0x2f02800 对应「使用马桶搋」。"
+  },
+  "0x16746b2c": {
+    "description": "在邻居房租任务的维修互动中选择使用扳手",
+    "scenes": ["邻居房租任务"],
+    "option": "0xa4d4b39c",
+    "script": "story000_script.rpf-1baa000-ef133843",
+    "line": 3255,
+    "evidence": "任务 keysbossneighborrent 为选项设置标签 0x709ab823。简中 data.rpf@0x2f02800 对应「使用扳手」。"
+  },
+  "0x47496305": {
+    "description": "在汽车旅馆取止痛药任务中，执行「把比尔医生弄出来」互动",
+    "scenes": ["汽车旅馆取止痛药"],
+    "option": "0xbfd17844",
+    "script": "story000_script.rpf-1efe000-061d97bf",
+    "line": 1576,
+    "evidence": "任务 motelgetpainkillers 为选项设置标签 0x62c16fee。简中 data.rpf@0x3100010 对应「把比尔医生弄出来」。该输入在其他任务亦有选项记录。"
+  },
+  "0x654e0f5e": {
+    "description": "机场劫案训练任务中，拨动左摇杆纵轴推进剃须动作",
+    "scenes": ["机场劫案训练剃须段"],
+    "option": "0xb42d7661",
+    "script": "story000_script.rpf-1e8000-4265252a",
+    "line": 369,
+    "evidence": "func_30 读取选项输入值并更新动画进度。该段读取脚本槽 0x1e，func_338 将 ig9_shave_henchmanb 剃须动画放在同一槽。"
+  },
+  "0x83a3cd53": {
+    "description": "打台球时查看记分板",
+    "scenes": ["台球"],
+    "option": "0xf35475e2",
+    "script": "story000_script.rpf-23d000-9175cc8f",
+    "line": 243155,
+    "evidence": "台球脚本给该选项设置标签 0xc40fb14e，并注册记分板回调。简中 data.rpf@0x2ec7010 对应「记分板」。该输入还有竞速等场景订阅。"
+  },
+  "0xcc3e622d": {
+    "description": "在无人机竞速中选择重试，结束本次飞行并重新开始",
+    "scenes": ["无人机竞速"],
+    "option": "0x42b6b5c7",
+    "script": "story000_script.rpf-10cb000-6c21e990",
+    "line": 5266,
+    "evidence": "无人机竞速脚本把选项文案设为 0x04f128b0，简中 data.rpf@0x2f2c000 对应「重试」。func_172 调用 func_167 停止两路飞行控制、移除互动选项并释放当前输入上下文。"
+  },
+  "0x59e9dc49": {
+    "description": "街头赛车聚会中，退出当前脚本镜头并切回游玩视角",
+    "scenes": ["街头赛车聚会"],
+    "script": "story000_script.rpf-2c9e000-6e3604db",
+    "callsite": "0x9403",
+    "line": 4436,
+    "evidence": "任务 streetracermeet 在脚本镜头生效时读取该键。按键与移动和转动视角共享退出分支，调用本机 EXE RVA 0x3cd9430 的镜头过渡接口，传入关闭镜头的参数并置退出标志。"
+  },
+  "0x4dadd5c3": {
+    "description": "在提供等待选项的任务中，等待到指定时段，例如次日早上或下午",
+    "scenes": ["晚餐约会导入", "水上飞机任务导入"],
+    "option": "0xd9a70b0e",
+    "script": "story000_script.rpf-1be3000-a474f6bf",
+    "line": 3229,
+    "evidence": "晚餐约会导入为选项设置「等到早上」（data.rpf@0x2f04010 标签 0x1c38e932）。水上飞机导入 story000_script.rpf@0x1b0e000 复用同一选项，设置「等到下午」（data.rpf@0x30f5010 标签 0xbd5eb43a）。该输入还有其他交互选项。"
+  },
+  "0xb81a7688": {
+    "description": "夜店骚乱任务中，在朋友的卡座喝饮料",
+    "scenes": ["夜店骚乱卡座互动"],
+    "option": "0x35b6aeb9",
+    "script": "story000_script.rpf-bb6000-91a35a0d",
+    "line": 24911,
+    "evidence": "Club Scuffle 脚本将该选项存入槽 6（24911 行），设置文案 0x2be13e0f（简中 data.rpf@0x2f2c000「饮用」），并为该槽绑定 func_797（37657 行）。回调进入 func_788 的喝饮料分支（31648 行），使用 drink 道具。"
+  },
+  "0x085e9ac1": {
+    "description": "活动确认界面出现「接受」时，确认该选项并继续",
+    "scenes": ["活动确认提示"],
+    "option": "0x44535b4d",
+    "script": "story000_script.rpf-13c0000-a660eb63",
+    "line": 229580,
+    "evidence": "func_13971 将选项类型 2 解析为 0x44535b4d。创建选项时设置同一类型、标签 0x491d2435 和 func_6182（467279 行起）。该回调提交状态 3。简中 data.rpf@0x2f2c000 的标签为「接受」。"
+  },
+  "0xc294bf44": {
+    "description": "在相机取景器打开时，用备用输入退出取景器",
+    "scenes": ["相机取景器"],
+    "script": "story000_script.rpf-13c0000-a660eb63",
+    "callsite": "0x1ba5fc",
+    "line": 18201,
+    "input_handler": "0x4bcb110",
+    "evidence": "同一脚本在 330609 行读取输入对象，330673 行注册 func_1139。回调检查取景器状态，将相机退出事件发给界面并调用取景器关闭路径。相机选项类型 2 的简中文案 0x426366d3 位于 data.rpf@0x2f2c000，显示「退出相机取景器」。其他上下文用途仍待定位。"
+  },
+  "0x7d7cf35a": {
+    "description": "在支持该互动的载具里，从座位向外探出身子",
+    "scenes": ["载具乘员互动"],
+    "option": "0x499308ed",
+    "native_instruction": "0x3700ddb",
+    "text_labels": ["0x49995387"],
+    "evidence": "选项构造函数在 EXE RVA 0x3700df2 写入显示文案。原版简中为「探出身子」，英文为 Lean Out。该动作还有选项 0x2b134a7a，触发条件待分辨。"
+  },
+  "0x231477f0": {
+    "description": "用左摇杆纵轴操控特种载具的活动部件，包括吊起或放下绳索、移动支臂、上臂或货斗",
+    "scenes": ["特种载具部件控制"],
+    "option": "0xbb03a4c0",
+    "native_instruction": "0xcb0557",
+    "text_labels": ["0x83544bd4", "0x7bb14569", "0x0f3dddc7", "0xc6e1f79e"],
+    "evidence": "EXE RVA 0xcb0561 至 0xcb05d3 按设备状态为同一选项选择「吊起/放下绳索」「移动支臂」「移动上臂」或「移动货斗」。RVA 0x4307077 读取动作枚举 306 的槽位。"
+  },
+  "0xda3b1676": {
+    "description": "按住 RB 操控特种载具部件，随设备收拢铲斗、闭合夹爪或控制绳索",
+    "scenes": ["特种载具部件控制"],
+    "option": "0x585400f7",
+    "native_instruction": "0xcb04cb",
+    "text_labels": ["0x706eb380", "0xb2f70081", "0xbff4272a"],
+    "evidence": "EXE RVA 0xcb04e2 从 RVA 0x61fa348 的三项表按设备类型为该选项取文案。原版简中分别是「收拢铲斗」「闭合夹爪」「控制绳索」。同一输入会在 RVA 0x24fbc7a 和 0x24fbd1f 读取。"
+  },
+  "0xeadf6a33": {
+    "description": "操控支持上臂的特种载具时，按住 X 让左摇杆纵轴改为移动上臂",
+    "scenes": ["特种载具部件控制"],
+    "option": "0xa1150efe",
+    "native_instruction": "0x36a13cb",
+    "text_labels": ["0x0f3dddc7"],
+    "evidence": "RVA 0x24fbbed 读取枚举 304 的来源，输入大于零写入设备对象 +0xb4 为 0，并把纵轴值送到对应活动部件。同一对象函数表 RVA 0x61f7cc0 的相邻虚函数 0xcafac0 将同一对象交给 0xcb0470。该函数读取 +0xb4，值为 0 时给纵轴选项设置文案 0x0f3dddc7「移动上臂」。"
+  },
+  "0x18d32fbe": {
+    "description": "船只靠泊时，按 X 使船离开码头",
+    "scenes": ["船只靠泊"],
+    "option": "0x2dfc3022",
+    "native_instruction": "0x4301601",
+    "text_labels": ["0x79657e76"],
+    "evidence": "原版 EXE 调用 0x3702370 构造该选项，使用函数表 0x64d8190。该表的 RVA 0x64d83c8 指向函数 0x37024d0，后者在 0x37024e1 设置 0x79657e76「离开码头」。"
+  },
+  "0x16c4fd80": {
+    "description": "船只靠泊时，使用 RT 触发离开码头",
+    "scenes": ["船只靠泊"],
+    "option": "0x86965857",
+    "native_instruction": "0x4301749",
+    "text_labels": ["0x79657e76"],
+    "evidence": "该选项的构造函数 0x3702530 使用函数表 0x64d8190，其中 0x37024d0 为选项设置简中文案 0x79657e76「离开码头」。"
+  },
+  "0x377fa74f": {
+    "description": "船只靠泊时，使用 LT 触发离开码头",
+    "scenes": ["船只靠泊"],
+    "option": "0x13839d6f",
+    "native_instruction": "0x4301876",
+    "text_labels": ["0x79657e76"],
+    "evidence": "该选项的构造函数 0x3702560 使用函数表 0x64d8190，其中 0x37024d0 为选项设置简中文案 0x79657e76「离开码头」。"
+  },
+  "0x84b63514": {
+    "description": "篮球互动中，使用 RB 投篮",
+    "scenes": ["篮球投篮"],
+    "option": "0x3092c1fd",
+    "native_instruction": "0x36fc726",
+    "resource_text_offset": "0x122d8",
+    "text_labels": ["0x551ae649"],
+    "evidence": "原版 data.rpf@0x1ac46000 解包偏移 0x122d8 的互动记录将该选项与 0x551ae649 配对。原版简中为「投篮」。该输入在其他互动配置还有记录。"
+  },
+  "0xefd855c7": {
+    "description": "在小游戏显示「力度」选项时，用左摇杆纵轴调节力度",
+    "scenes": ["小游戏力度控制"],
+    "option": "0xe1e8495e",
+    "native_instruction": "0x36fc813",
+    "resource_text_offset": "0x11da4",
+    "text_labels": ["0x9a3465b9"],
+    "evidence": "原版 data.rpf@0x1ac46000 解包偏移 0x11da4 的互动记录将该选项与 0x9a3465b9 配对。原版简中为「力度」。该轴在其他订阅中还可承担不同功能。"
+  },
+  "0x53391c87": {
+    "description": "在小游戏显示「力度/旋转」选项时，用左摇杆横轴调节该项",
+    "scenes": ["小游戏力度和旋转控制"],
+    "option": "0x72dbf9bf",
+    "resource_text_offset": "0x11c3c",
+    "text_labels": ["0x1adb4b98"],
+    "evidence": "原版 data.rpf@0x1ac46000 的互动记录把该选项与 0x1adb4b98 配对，简中为「力度/旋转」，英文为 Power / Spin。该动作会在 EXE RVA 0x43321da 读取，其他订阅用途待证。"
+  },
+  "0x841ef93b": {
+    "description": "在酒店出现「客房服务」时，选择该互动选项",
+    "scenes": ["酒店客房服务"],
+    "option": "0x70d680aa",
+    "native_instruction": "0x144f516",
+    "resource_text_archive_offset": "0x1a812000",
+    "resource_text_offset": "0x543640",
+    "text_labels": ["0x82c032fc"],
+    "evidence": "原版 data.rpf@0x1a812000 的互动记录将选项 0x70d680aa 与文案 0x82c032fc 配对。原版简中是「客房服务」。同一动作还用于其他交互选项。"
+  },
+  "0x5e38baeb": {
+    "description": "驾驶船进入可停泊范围后，按 X 使船停靠码头",
+    "scenes": ["船只停泊"],
+    "option": "0x705a67cf",
+    "native_instruction": "0x37012eb",
+    "text_labels": ["0xb0c4d12b"],
+    "evidence": "选项构造函数 0x37012e0 设置专用函数表 0x64d7c70。该表的 RVA 0x64d7ea8 指向 0x3702020，后者在 0x3702031 为选项写入简中文案 0xb0c4d12b「停泊」。船只脚本在码头互动中读取同一枚举。"
+  },
+  "0xea083a83": {
+    "description": "展开地图后，选中有「更多信息」提示的收集地点，按 Y 打开该地点对应的收集进度条目",
+    "scenes": ["展开地图的收集地点"],
+    "option": "0xb24b1444",
+    "script": "story000_script.rpf-13c0000-a660eb63",
+    "line": 376313,
+    "text_labels": ["0xf9f9fe74"],
+    "evidence": "原版脚本行 376313–376314 把选项绑定到 func_10319@0xddcd7。条目处理经 T_118B::v11@0x224b8f 把当前标记交给 progress / collectibles_piplocations，涵盖地标、雕塑、奇特景物和街头艺术。T_118B::v10@0x129bb7 返回「更多信息」并排除水下发现。"
+  },
+  "0x6340fada": {
+    "description": "展开地图进行快速导航选点时，按 B 取消当前选点",
+    "scenes": ["展开地图的快速导航"],
+    "option": "0x9c583059",
+    "native_instruction": "0x41812a",
+    "evidence": "0x417f30 在 Expand_Enter 对应的地图状态登记选项 0x9c583059。专用函数表 0x649fe90 的回调 0x36bd690 检查「移除目的地」或「设定目的地」是否可用，然后在 0x36bd830 更新导航。普通路径在 0x36bd869 将 -1 传给当前选点字段。其他场景订阅的用途另待核实。"
+  },
+  "0x088cf0eb": {
+    "description": "展开地图进行快速导航选点时，按 LB 选中上一个可用标记",
+    "scenes": ["展开地图的快速导航"],
+    "option": "0x5bd3469e",
+    "native_instruction": "0x352d15b",
+    "evidence": "0x41814a 在展开地图状态登记选项，0x352d15b 查询该选项并根据方向分支选择候选。左向分支在 0x352d591 将索引减一，之后获取该标记及坐标。已有提示日志同时记录此动作与 RB 的 0x7358e790。其他订阅的同键行为仍待核实。"
+  },
+  "0x7358e790": {
+    "description": "展开地图进行快速导航选点时，按 RB 选中下一个可用标记",
+    "scenes": ["展开地图的快速导航"],
+    "engine_rvas": ["0x36bd8d0", "0x352d56c"],
+    "paired_action": "0x088cf0eb",
+    "evidence": "既有提示日志第 1443 行在同一个提示内记录这两个动作。0x36bd8d0 把事件与字符串 right 的散列 0xb8ccc339 比较，0x352d56c 的右向分支以当前索引加一读取标记。其他订阅的同键行为仍待核实。"
+  },
+  "0xf3b879f1": {
+    "description": "在高尔夫允许切换控制状态时，按十字键上锁住普通走动，再按一次恢复走动",
+    "scenes": ["高尔夫"],
+    "engine_rvas": ["0x2c55a66", "0x2c55ac8", "0x2c55e3f", "0x2c55da9"],
+    "evidence": "0x2c55a66 读手柄枚举 641 的状态，0x2c55ab2 判断按下沿，0x2c55ac8 依据当前模式是否为 3 翻转目标状态。模式 3 使用 0x4326640 禁用 INPUT_MOVE_LR 和 INPUT_MOVE_UD，离开该模式时调用同一例程重新启用。"
+  },
+  "0x52be9169": {
+    "description": "高尔夫允许换杆时，按十字键右换下一支球杆，按推杆、挖起杆、铁杆、开球木杆的顺序循环",
+    "scenes": ["高尔夫换杆"],
+    "engine_rvas": ["0x2c5592b", "0x2c55956", "0x2c56570", "0x2c51f72"],
+    "evidence": "原版 data.rpf@0x1aad9000 解压偏移 0x96a0 的 0x22a954ab 引用 0x493c0 的输入别名，右键 0x52be9169 为 Pos。0x2c5592b 增加索引，0x2c56570 读取索引并应用选中的球杆。data.rpf@0x1ac46000 的 0x16620 映射经 0x1abb0 和 0x1abc0 指向两张球杆表，0x16980–0x169e0 及 0x16a00–0x16a60 的 WeaponSpec 顺序均为 putter_default、wedge_default、iron_default、driver_default。"
+  },
+  "0x7851fb31": {
+    "description": "高尔夫允许换杆时，按十字键左换上一支球杆，向后循环",
+    "scenes": ["高尔夫换杆"],
+    "engine_rvas": ["0x2c55936", "0x2c55956", "0x2c56570", "0x2c51f72"],
+    "evidence": "原版 data.rpf@0x1aad9000 解压偏移 0x96a0 的 0x22a954ab 引用 0x493c0 的输入别名，左键 0x7851fb31 为 Neg。0x2c55936 开始的分支将索引减一并在首项回绕。0x2c56570 读取新索引并应用球杆。data.rpf@0x1ac46000 中 0x16980–0x169e0 和 0x16a00–0x16a60 的表依序为推杆、挖起杆、铁杆、开球木杆。"
+  },
+  "0x8ca2e22a": {
+    "description": "单摇杆撬锁、搭线或复制钥匙时，用右摇杆左右调整圆环指示位置，找准位置以推进进度",
+    "scenes": ["单摇杆撬锁", "车辆搭线", "复制车钥匙"],
+    "engine_rvas": ["0x36f13ca", "0x36f2454", "0x36f2581", "0x36f25c2", "0x36f25cf"],
+    "text_labels": ["0x1cea3606", "0x70cfaa70", "0x5b3a34a6"],
+    "evidence": "原版动作枚举 840 的横轴读入口 0x36f1210 在单摇杆分支由 0x36f2454 调用。两轴在 0x36f2581 和 0x36f2593 写入同一二维输入，之后算幅度和方向。原版 data.rpf@0x2f2c000 的三条教程共用 INPUTGROUP_LOCKPICK_SINGLE_STICK_ALL，分别说明撬锁、搭线启动和复制钥匙。"
+  },
+  "0xbba2a415": {
+    "description": "单摇杆撬锁、搭线或复制钥匙时，用右摇杆上下调整圆环指示位置，找准位置以推进进度",
+    "scenes": ["单摇杆撬锁", "车辆搭线", "复制车钥匙"],
+    "engine_rvas": ["0x36f13ca", "0x36f23de", "0x36f2593", "0x36f25c2", "0x36f25cf"],
+    "text_labels": ["0x1cea3606", "0x70cfaa70", "0x5b3a34a6"],
+    "evidence": "原版动作枚举 841 的纵轴入口 0x36f1230 在单摇杆分支由 0x36f23de 调用。两轴共同决定指示方向和幅度。原版 data.rpf@0x2f2c000 的三条教程共用 INPUTGROUP_LOCKPICK_SINGLE_STICK_ALL，分别说明撬锁、搭线启动和复制钥匙。"
+  },
+  "0xb727b129": {
+    "description": "徒步收听电台时，按一次十字键左切到下一个可用电台。电台关闭时，恢复上次选中的电台",
+    "scenes": ["徒步电台"],
+    "option": "0xe6c15332",
+    "native_instruction": "0x36a79bb",
+    "evidence": "原版 data.rpf@0x94b000 的默认绑定使用手势 0x672f4642。执行回调 0x36a7a10 检查当前电台是否开启。正在播放时调用 0x2433a50 取下一个可用电台，关闭时读取已保存电台并提交开启请求。原版 data.rpf@0x957000 的 0xc91d76e7 是 OnFoot 的子上下文，台球相关上下文也订阅该输入。"
+  },
+  "0xe4fba92e": {
+    "description": "徒步时，快速双击十字键左打开或关闭电台，重新打开时恢复上次选中的电台",
+    "scenes": ["徒步电台"],
+    "option": "0x07c46049",
+    "native_instruction": "0x36a7c4b",
+    "evidence": "原版 data.rpf@0x94b000 解压偏移 0x3560 将手势 0xb5a8e5e0 连到三步序列：松开、再按、再松开。回调 0x36a7c70 根据当前播放状态在请求值 1 和 2 之间切换，0x24323af–0x24323c5 处理开启和关闭。原版台球相关上下文也订阅该输入。"
+  },
+  "0x1708c8b9": {
+    "description": "徒步抓住车辆推车时，出现「放手」提示后按 X 松开车辆，结束当前推车动作",
+    "scenes": ["徒步推车"],
+    "option": "0x3ede38fc",
+    "native_instruction": "0x34fc9c1",
+    "display_offset": "0x3e4f8",
+    "text_labels": ["0x64702f51"],
+    "evidence": "选项的显示记录给出「放手」。0x34fc9ae–0x34fc9df 在车辆互动状态按条件登记「猛推」和「放手」。原版回调 0x36a8340 在 0x36a836e 设置当前推车任务的放手标志。"
+  },
+  "0x3da2ec10": {
+    "description": "角色倒地并出现「复活」选项时，按十字键下进行自救，使当前角色从倒地状态恢复",
+    "scenes": ["倒地角色自救"],
+    "option": "0xe5f6bccb",
+    "native_instruction": "0x36b4c0b",
+    "display_offset": "0x44950",
+    "text_labels": ["0x45f0b28e"],
+    "evidence": "选项的显示记录给出「复活」。0x36b4cc0 把当前角色交给恢复函数 0x191d9b0。原版 REVIVE_INJURED_PED 的实现 0x4be3ec0 也调用该函数。本机两种哈希均吻合 INPUT_DOWNED_SELF_REVIVE。"
+  },
+  "0x37e37fb3": {
+    "description": "角色倒地并出现「死亡」选项时，按十字键右放弃自救，让当前角色进入死亡流程",
+    "scenes": ["倒地角色选项"],
+    "option": "0x5ce7a15b",
+    "native_instruction": "0x36b4b0b",
+    "display_offset": "0x3fb50",
+    "text_labels": ["0x54f6f28f"],
+    "evidence": "选项的显示记录给出「死亡」。回调 0x36b4bf0 跳到 0x3ba9eb0，为当前角色写入死亡流程使用的状态。本机两种哈希均吻合 INPUT_DOWNED_SELF_SUICIDE。"
+  },
+  "0xf45318fb": {
+    "description": "商店菜单或场景互动出现「显示信息」时，按下右摇杆查看当前目标的信息",
+    "scenes": ["商店或场景交互的信息提示"],
+    "option": "0x529d9c9f",
+    "display_offset": "0x3f398",
+    "text_labels": ["0xa865a0a0"],
+    "evidence": "原版选项 +0x60 指向「显示信息」。原版 data.rpf@0x957000 解包偏移 0xd4a0 和 0xd550 的订阅同时含该动作、更换货币及商店特殊选项，0x8380 的通用互动订阅也包含该动作。面板形态和各场景可查看的对象待进一步定位。"
+  },
+  "0x1fea780a": {
+    "description": "目标车辆出现「开门」互动时，按 Y 打开当前目标车门",
+    "scenes": ["车辆车门互动"],
+    "option": "0x8fee75e5",
+    "native_instruction": "0x3d60e9f",
+    "display_offset": "0x41418",
+    "text_labels": ["0xd390c554"],
+    "evidence": "该选项 +0x60 指向原版显示记录 0x41418，简中为「开门」。RVA 0x3d60a20 登记此选项，0x3d610b0 和 0x3d61230 经车门查询调用 0x1aba480。原版 SET_VEHICLE_DOOR_OPEN 经 0x4a9dad0、0x4a9db30 使用同一开门例程。目标车门由当前互动决定。"
+  },
+  "0xe288acc5": {
+    "description": "载具同时配置主快捷功能及持续型次级快捷功能时，按住左摇杆，将次级快捷功能切到下一档",
+    "scenes": ["载具次级快捷功能"],
+    "engine_rvas": ["0x7ccaa1", "0x7ccabb", "0x7ccb45", "0x3819b90"],
+    "evidence": "默认绑定 0x2544 的手势 0xc3d155ca 要求按下 LS 后保持，时长字段为 300。0x7cca10 从当前配置取 secondaryQuickAbility，0x7ccaa1 读 activation，原版枚举 0x9c8106fa 把持续型定义为 Sustain。主快捷功能已分配时，0x7ccabb 使用枚举 202，0x7ccb45 读输入。0x3819b90 将状态索引加一并按档数循环。"
+  },
+  "0x419eb3f7": {
+    "description": "载具配置触发型次级快捷功能时，按住左摇杆触发该功能",
+    "scenes": ["载具次级快捷功能"],
+    "engine_rvas": ["0x7ccaa1", "0x7ccb1b", "0x7ccb45", "0x7ccb16"],
+    "evidence": "默认绑定 0x2550 的手势 0x8585e370 要求按下 LS 后保持，时长字段为 300。0x7cca10 取当前配置的 secondaryQuickAbility；activation 为 0（Trigger）时，0x7ccb1b 选择动作枚举 203，输入结果经 0x7ccb16 送入原版快捷功能分派。"
+  },
+  "0x41e80497": {
+    "description": "驾驶有车厢相连的列车时，按十字键右解开与后方车厢的连接",
+    "scenes": ["列车驾驶"],
+    "engine_rvas": ["0x3d11f83", "0x3d12009", "0x38329e8", "0x3832a02"],
+    "evidence": "本机动作哈希和 PSO 哈希同时吻合 INPUT_VEH_TRAIN_DECOUPLE。0x3d11f83 读取枚举 215，输入状态变化后在 0x3d12009 进入 0x38329b0，经 0x1a012f0、0x1a01300 清除相邻两节之间的双向连接。"
+  },
+  "0x20a15217": {
+    "description": "在梯子上向下移动时，按 A 沿梯子快速下滑",
+    "scenes": ["梯子下滑"],
+    "engine_rvas": ["0x3a470b9", "0x3a47105", "0x3a4713f", "0x3a42803"],
+    "evidence": "两种原版动作哈希同时吻合 INPUT_LADDER_SLIDE。梯子状态检查匹配 Ladder 的哈希 0x1a53e8e4。在 0x3a470b9–0x3a47105 先检查向下移动，0x3a4713f 读取枚举 833。条件满足后，0x3a42803 所在分支将梯子任务切换至状态 6。"
+  },
+  "0x73ae2036": {
+    "description": "飞行中使用支持锁定的机载武器时，按十字键左重新选取瞄准目标。有另一合格目标时切到该目标",
+    "scenes": ["机载武器锁定"],
+    "option": "0x3580482b",
+    "native_instruction": "0x5d722fb",
+    "evidence": "选项的执行回调 0x369fad0 写入一次性请求。0x35281fd 读取请求，0x3528456 查询候选，0x3528598 排除当前目标，0x35285cd 提交新目标，0x3528475 清除请求。载具武器原生查询和该路径共用 0x4f3f430，目标原生查询读取提交路径更新的句柄。未发现按画面左右方向筛选的依据。"
+  },
+  "0x7eb1193a": {
+    "description": "驾车时使用 RB 执行当前武器提示的操作。根据武器和当前状态，拔出武器、瞄准或投掷",
+    "scenes": ["驾车时使用武器"],
+    "option": "0x659dc4ce",
+    "native_instruction": "0x5d7232b",
+    "text_labels": ["0x5d2b943b", "0x15012c2d", "0xf88a46bc", "0xdf67bf46", "0x450c57fd", "0x2d606885"],
+    "evidence": "选项 0x659dc4ce 的专用函数表是 0x64e6550。0x64e6a00 指向提示回调 0x369ff80，它根据当前装备和武器状态选择「拔出」「拔出武器」「投掷武器」「瞄准武器」「瞄准」或「投掷」。0x64e6748 指向操作回调 0x369ff20，经 0x36a04c0 调用 0x36a04f0，提交当前武器操作。默认绑定 0x276c 订阅汽车驾驶组 0x7437783c。"
+  },
+  "0x9046260a": {
+    "description": "驾驶支持该功能的载具时，按十字键左操作车道辅助，可用档位为关、简单和动态",
+    "scenes": ["驾车使用车道辅助"],
+    "option": "0x4c602257",
+    "native_instruction": "0x5811bfb",
+    "text_labels": ["0x21d7c893", "0x7d221982", "0xb305fd09"],
+    "evidence": "选项 0x4c602257 的专用函数表 0x64e03f0 在 0x64e08a0 指向提示回调 0x36a2c00。回调读驾驶组件 +0x27f4 的第 10 和第 8 位，分别返回原版简中「车道辅助：关」「车道辅助：简单」「车道辅助：动态」中的当前状态。"
+  },
+  "0xcfd5fc77": {
+    "description": "准备投掷时按 B，在下手投掷（Underarm）和过肩投掷（Overarm）之间切换",
+    "scenes": ["可投掷物瞄准"],
+    "option": "0xed2fca03",
+    "native_instruction": "0x36a3bfb",
+    "text_labels": ["0x4db0ee52", "0x86a7bd36"],
+    "evidence": "原版选项构造函数 0x36a3bf0 安装函数表 0x64d2a30。表内位于 0x64d2c28 的回调 0x36a3c20 翻转投掷组件 +0xcb0 的第 3 位，位于 0x64d2ee0 的回调 0x36a3c50 读取同一位并返回 0x4db0ee52 或 0x86a7bd36。英文原文为 Underarm / Overarm，原版简中分别显示「上抛」和「下抛」。投掷路径 0x40fbb1f 消费同一位并选用不同参数。"
+  },
+  "0x16639d00": {
+    "description": "导航交互显示「移除目的地」时，按下右摇杆清除当前目的地",
+    "scenes": ["导航目的地"],
+    "option": "0xbaf16a37",
+    "native_instruction": "0x36c04cb",
+    "text_labels": ["0xba9e5139"],
+    "evidence": "该选项的构造函数 0x36c04c0 安装原版函数表 0x649f3b0。表内第 71 项 0x36bf670 在 RVA 0x36bf69f 为当前选项写入文案 0xba9e5139「移除目的地」。同一动作有另外两个选项记录。"
+  }
+}

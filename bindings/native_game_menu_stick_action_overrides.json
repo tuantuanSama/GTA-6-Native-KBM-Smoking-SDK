@@ -1,0 +1,68 @@
+{
+  "records": [
+    {
+      "offset": "0x138",
+      "action": "INPUT_GAME_MENU_STICK_UP",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3013", 1]],
+      "physical_code": "0x49",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use I as the alternate up key and keep the corresponding arrow source independent. No selected binding for I directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x144",
+      "action": "INPUT_GAME_MENU_STICK_DOWN",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3013", 0]],
+      "physical_code": "0x4b",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use K as the alternate down key and keep the corresponding arrow source independent. No selected binding for K directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x150",
+      "action": "INPUT_GAME_MENU_STICK_LEFT",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3012", 1]],
+      "physical_code": "0x4a",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use J as the alternate left key and keep the corresponding arrow source independent. No selected binding for J directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x15c",
+      "action": "INPUT_GAME_MENU_STICK_RIGHT",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3012", 0]],
+      "physical_code": "0x4c",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use L as the alternate right key and keep the corresponding arrow source independent. No selected binding for L directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x249c",
+      "action": "INPUT_GAME_MENU_STICK_UP",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3011", 1]],
+      "physical_code": "0x49",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use I as the alternate up key and keep the corresponding arrow source independent. No selected binding for I directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x24a8",
+      "action": "INPUT_GAME_MENU_STICK_DOWN",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3011", 0]],
+      "physical_code": "0x4b",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use K as the alternate down key and keep the corresponding arrow source independent. No selected binding for K directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x24b4",
+      "action": "INPUT_GAME_MENU_STICK_LEFT",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3010", 1]],
+      "physical_code": "0x4a",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use J as the alternate left key and keep the corresponding arrow source independent. No selected binding for J directly shares a subscribed menu context."
+    },
+    {
+      "offset": "0x24c0",
+      "action": "INPUT_GAME_MENU_STICK_RIGHT",
+      "gesture": "0x63e25320",
+      "previous_sources": [["0x3010", 0]],
+      "physical_code": "0x4c",
+      "evidence": "InputContextStyleStore 0x1c29c000 translates the stick and D-pad through the same game-menu navigation message. The D-pad uses this same native gesture with a positive digital source. Use L as the alternate right key and keep the corresponding arrow source independent. No selected binding for L directly shares a subscribed menu context."
+    }
+  ]
+}

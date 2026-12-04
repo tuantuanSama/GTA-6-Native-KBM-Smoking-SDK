@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "6c7557657bab51edacdda435c47ed442e7399d8d42ea29b6f1ba43af486659ab",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "6c7557657bab51edacdda435c47ed442e7399d8d42ea29b6f1ba43af486659ab",
+    "action_table_sha256": "4e4960dbc9588a306cbc46bc905d767eeca54b45db5bc0f5dd5dbc9d920f9ef0",
+    "index_sha256": "257e1d3ace6b9d55c0723d9d0f3786c096cb0198de7b15d60d547ec5890dc668",
+    "prior_fixed_and_private_sources": [
+      {"action":"INPUT_LADDER_SLIDE", "physical_code":"0x43"},
+      {"action":"INPUTHC_0x1fea780a", "physical_code":"0x55"},
+      {"action":"INPUTHC_0xc231bb0f", "physical_code":"0x201b"},
+      {"action":"INPUTHC_0x28ca46bf", "physical_code":"0x201c"},
+      {"action":"INPUT_VEH_DRIVE_ASSIST", "physical_code":"0x25"},
+      {"action":"INPUTHC_0x5e38baeb", "physical_code":"0x58"},
+      {"action":"INPUTHC_0x18d32fbe", "physical_code":"0x58"},
+      {"action":"INPUTHC_0x085e9ac1", "physical_code":"0x20"}
+    ]
+  },
+  "source_keys": {
+    "0x2004":["0x41","0x44"], "0x2005":["0x53","0x57"], "0x2006":["0x20","0xa2"],
+    "0x2007":["0x0d","0x20"], "0x2008":["0xa2","0xa3"], "0x200c":["0x09"],
+    "0x200d":["0x52","0x58"], "0x200e":["0x52","0x58"], "0x200f":["0xa0"],
+    "0x2011":["0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2012":["0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2013":["0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2014":["0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2015":["0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2016":["0x49","0x46","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2017":["0x57","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2018":["0x53","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x2019":["0x20","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x201a":["0xa2","0x45","0x47","0x4a","0x4b","0x4c","0x4e","0x55"],
+    "0x201b":["0x42","0x4a","0x4b","0x4c"], "0x201c":["0x50","0x4a","0x4b","0x4c"]
+  },
+  "actions": [
+    {"action":"INPUTHC_0x72e56985", "key":"0x20", "contexts":["0x313fc4c4"], "records":[["0x2cf4","0x96d04da8","0x3006"]], "evidence":"Enum 761; option 0x2a7f5f8a selects the flip animation in the original barbecue script."},
+    {"action":"INPUT_MINIGAME_BARBECUE_PRESS", "key":"0x58", "contexts":["0x313fc4c4"], "records":[["0x2d00","0x96d04da8","0x3007"]], "evidence":"Enum 762; two local hashes and native option 0x59a90152 identify the spatula press."},
+    {"action":"INPUT_MINIGAME_BARBECUE_FLOURISH", "key":"0x59", "contexts":["0x313fc4c4"], "records":[["0x2d0c","0x96d04da8","0x3004"]], "evidence":"Enum 763; two local hashes and native option 0xf4a516b8 identify the flourish."},
+    {"action":"INPUT_MINIGAME_BARBECUE_SERVE", "key":"0x42", "contexts":["0x313fc4c4"], "records":[["0x2d18","0x96d04da8","0x3005"]], "evidence":"Enum 764; two local hashes and native option 0x61511bfa identify serving the cooked food."},
+    {"action":"INPUT_MINIGAME_POOL_SET_CUE_BALL_POSITION", "key":"0x43", "contexts":["0x52c25ae5","0x58d7da3c","0xb452c1da"], "records":[["0x2d24","0x96d04da8","0x3006"]], "evidence":"Enum 769; two local hashes and native options 0xb792b439 and 0xbb494095 identify placement. Choose C to avoid the existing Space assignment in the same scope."},
+    {"action":"INPUT_MINIGAME_POOL_RESET_SPIN", "key":"0x52", "contexts":["0x52c25ae5","0x58d7da3c","0xb452c1da"], "records":[["0x2d30","0x96d04da8","0x3004"]], "evidence":"Enum 771; two local hashes and native option 0x31e04cf2 identify reset spin."},
+    {"action":"INPUTHC_0x83a3cd53", "key":"0x54", "contexts":["0x19591f0e","0x1ff0ee37","0x2d8af884","0x324ace2e","0x3b627f96","0x419e209e","0x42793ee3","0x43375027","0x4bac0e54","0x77c664c7","0x7e3776ab","0x93115be1","0xb1200ee8","0xb452c1da","0xbf89d293","0xeb78ca73","0xf682e4ac"], "records":[["0x2cc4","0x96d04da8","0x3001"]], "evidence":"Enum 760; option 0xf35475e2 opens the pool scoreboard. This action is also subscribed outside pool; use T only after scanning those subscriptions and their parent contexts."}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x3450",
+      "action": "INPUT_INTERACT_POS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3007", 0]],
+      "physical_code": "0x20",
+      "evidence": "The stock default-layout positive action is enum 542 and shares the stock X source and gesture with enum 533. Its negative pair already uses the keyboard X in this candidate. Assign Space to the two positive routes and retain both native definitions."
+    },
+    {
+      "offset": "0x3474",
+      "action": "INPUT_INTERACT_LOCKON_POS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3007", 0]],
+      "physical_code": "0x20",
+      "evidence": "The stock default-layout locked-target positive action is enum 533. Its contexts include both shop subscription lists, alongside the locked-target negative action. Match its non-lock-on positive counterpart, keeping the native action and gesture."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "5d773e9e2cb7558176fdbc1041411471b4b833708d482cc79190431dbf4f951f",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "5d773e9e2cb7558176fdbc1041411471b4b833708d482cc79190431dbf4f951f",
+    "action_table_sha256": "1766a369b0b3b932ad0f03b69d7089a73809db3e585a050bc4c01b0438ccdd30",
+    "index_sha256": "bc9ca3e3768e403723e5abf7b0f380f6f6458cbcb0deec8a589b576dd364e03c"
+  },
+  "actions": [
+    {"action":"INPUT_VEH_BOAT_STRAFE", "key":"0x25", "contexts":["0xcec8acbb"],
+     "records":[["0x2c4c","0x96d04da8","0x3007"]], "shared_with":["INPUT_VEH_BOAT_STRAFE_LEFT"],
+     "evidence":"Enum 287; both local hashes identify the boat strafe action. Preserve its stock source sharing with left strafe."},
+    {"action":"INPUT_VEH_BOAT_STRAFE_LEFT", "key":"0x25", "contexts":["0xcec8acbb"],
+     "records":[["0x2c58","0x96d04da8","0x3007"]], "shared_with":["INPUT_VEH_BOAT_STRAFE"],
+     "evidence":"Enum 288; both local hashes and the boat context identify left strafe. Keep the same source as the generic strafe action."},
+    {"action":"INPUT_VEH_BOAT_STRAFE_RIGHT", "key":"0x27", "contexts":["0xcec8acbb"],
+     "records":[["0x2c64","0x96d04da8","0x3005"]],
+     "evidence":"Enum 289; both local hashes and the boat context identify right strafe. Keep this separate from the left strafe source and the analog steering axes."},
+    {"action":"INPUT_VEH_HELI_STRAFE", "key":"0x43", "contexts":["0x429745c7"],
+     "records":[["0xea0","0x96d04da8","0x3006"]],
+     "evidence":"Enum 242; both local hashes and the helicopter context identify this strafe action. Do not change any flight axes or reuse Space."}
+  ]
+}

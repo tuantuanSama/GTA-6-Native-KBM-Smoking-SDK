@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x2190",
+      "action": "INPUT_MELEE_GRAPPLE_AUTO_GRAB",
+      "gesture": "0x2a74ccdb",
+      "previous_sources": [["0x300c", 0]],
+      "physical_code": "0x52",
+      "evidence": "The runtime emits INPUT_MELEE_GRAPPLE_AUTO_GRAB (enum 319). Stock standard and experimental layouts share 0x300c with INPUT_MELEE_GRAPPLE at 0x216c, which already uses R. The original auto-grab gesture and all context memberships remain intact."
+    },
+    {
+      "offset": "0x2c4c",
+      "action": "INPUT_MELEE_GRAPPLE_AUTO_GRAB",
+      "gesture": "0x2a74ccdb",
+      "previous_sources": [["0x3009", 0]],
+      "physical_code": "0x52",
+      "evidence": "Stock left-handed layout shares 0x3009 with INPUT_MELEE_GRAPPLE at 0x2c28. All three direct subscribers of auto-grab also subscribe to regular grapple. Preserve the shared physical control, now R, and the distinct stock auto-grab gesture."
+    }
+  ]
+}

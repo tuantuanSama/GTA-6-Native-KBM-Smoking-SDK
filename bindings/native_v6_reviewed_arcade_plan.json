@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "19eba25bd61c5a2a63e74298b1a24a7a21feebe84d0bed9095816d5ff84b0e83",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "19eba25bd61c5a2a63e74298b1a24a7a21feebe84d0bed9095816d5ff84b0e83",
+    "action_table_sha256": "305dad1e88afa868fd60f814732e0bcf92995d108b58506ac3e48776e62fdc4d",
+    "index_sha256": "7f81fdc9f907382bf0362367aef4c483441f2d7ea95b8a6a677c8483300df24e"
+  },
+  "actions": [
+    {"action":"INPUT_MINIGAME_ARCADE_BEAT_EM_UP_PICKUP", "key":"0x45", "contexts":["0x56176136","0x9ef779c5"],
+     "records":[["0x4080","0x672f4642","0x3008"]], "shared_with":["INPUT_MINIGAME_ARCADE_BEAT_EM_UP_DROP"],
+     "evidence":"Enum 746; both local hashes distinguish pickup from drop. Keep the stock shared source and separate gesture."},
+    {"action":"INPUT_MINIGAME_ARCADE_BEAT_EM_UP_DROP", "key":"0x45", "contexts":["0x56176136","0x9ef779c5"],
+     "records":[["0x408c","0x44a27fb3","0x3008"]], "shared_with":["INPUT_MINIGAME_ARCADE_BEAT_EM_UP_PICKUP"],
+     "evidence":"Enum 747; both local hashes and a separate hold gesture distinguish dropping from pickup. Keep the stock shared source."},
+    {"action":"INPUT_MINIGAME_ARCADE_BEAT_EM_UP_DEFEND", "key":"0x47", "contexts":["0x56176136","0x9ef779c5"],
+     "records":[["0x43ec","0x96d04da8","0x3007"]],
+     "evidence":"Enum 748; both local hashes and the arcade context identify the defend action."},
+    {"action":"INPUT_MINIGAME_ARCADE_SURVIVOR_PICKUP", "key":"0x46", "contexts":["0xc8a2cac4"],
+     "records":[["0x4104","0x96d04da8","0x3006"]],
+     "evidence":"Enum 808; both local hashes and the survivor context identify the separate pickup action. No combo input is modified."}
+  ]
+}

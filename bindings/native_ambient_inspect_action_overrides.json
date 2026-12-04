@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x4ec",
+      "action": "INPUT_AMBIENT_INSPECT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300a", 0]],
+      "physical_code": "0x49",
+      "evidence": "The game emits INPUT_AMBIENT_INSPECT in the gameplay HUD; see keycaps-offscreen-v5-phone-option/stderr.log:75. The control inventory does not specify a fixed key. I is the proposed inspect key; its existing direct binding (INPUT_SWITCH_CHARACTER) has no serialized context overlap with inspect or the child contexts of its reported parents. Retain the stock inspect gesture."
+    },
+    {
+      "offset": "0x285c",
+      "action": "INPUT_AMBIENT_INSPECT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300d", 0]],
+      "physical_code": "0x49",
+      "evidence": "Same observed inspect action and proposed I key for the standard and experimental layout row. Retain the stock inspect gesture, original action number and layout memberships."
+    }
+  ]
+}

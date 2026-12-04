@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "6b15132c72b4c606317a95e259fb467d778b03df1086efe92da2bff70d2d2e0e",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "6b15132c72b4c606317a95e259fb467d778b03df1086efe92da2bff70d2d2e0e",
+    "action_table_sha256": "960b50e0aeed076f159bcfbd9e423c073efb7d7cb3dc45852e7ccf85880c3677",
+    "index_sha256": "fc648b76106ad661b00aad87af574f972d6b1d832f8fc49aa00174945dd7b5d1"
+  },
+  "actions": [
+    {"action":"INPUTHC_0xf3b879f1", "key":"0x43", "contexts":["0x324ace2e","0x4aef07bb","0xb1200ee8"],
+     "records":[["0x2a90","0x96d04da8","0x3000"]],
+     "evidence":"Enum 641; the original press-edge branch toggles the mode that disables and re-enables ordinary movement."},
+    {"action":"INPUTHC_0x52be9169", "key":"0x27", "contexts":["0x324ace2e","0x4aef07bb","0xb1200ee8"],
+     "records":[["0x2a9c","0x96d04da8","0x3001"]],
+     "evidence":"Enum 646; the original positive alias increments the club index and applies the next eligible club."},
+    {"action":"INPUTHC_0x7851fb31", "key":"0x25", "contexts":["0x324ace2e","0x4aef07bb","0xb1200ee8"],
+     "records":[["0x2aa8","0x96d04da8","0x3003"]],
+     "evidence":"Enum 647; the corresponding negative alias decrements the club index and wraps around."},
+    {"action":"INPUT_SPORTS_ALTERNATE_ATTACK", "key":"0x20", "contexts":["0x324ace2e","0x4aef07bb","0xb1200ee8"],
+     "records":[["0x3f90","0x96d04da8","0x300b"]],
+     "evidence":"Enum 640; the original basketball interaction record pairs this option with Shoot. The action is shared, so the label is scoped to the known example."},
+    {"action":"INPUTHC_0xe5840c9c", "key":"0x2e", "contexts":["0x350b7b05","0x382ffef4","0x40bd8a98","0x6dfc10be","0x99143149","0xbf0250a2"],
+     "records":[["0x4254","0x7a235616","0x300d"]],
+     "evidence":"Enum 798; the original trunk callback increments the selected option index modulo the option count. It is distinct from the close and store actions."}
+  ]
+}

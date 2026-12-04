@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "offset": "0xb94",
+      "action": "INPUTHC_0xf1142fe4",
+      "gesture": "0x1f8caf0e",
+      "previous_sources": [["0x300a", 0]],
+      "physical_code": "0xa2",
+      "evidence": "Native keyboard target row 12 requests holding Ctrl. The stock control preview lists Rest under ON_FOOT holdInputs on L3 for standard and B for experimental and left-handed. Enum 123 is the unique hold entry with that layout-specific source pair. Its stock hold sequence uses 100 ms and the separate Duck tap uses a 200 ms release window. OnFoot and InVehicle each already use the same stock L3 for this entry and their own Duck/Horn actions. Only the standard layout's record is replaced."
+    }
+  ]
+}

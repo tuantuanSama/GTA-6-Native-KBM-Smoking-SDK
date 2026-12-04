@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "f80c71d1f9d519ff01cfbc2abf2daaa73a5689c4b268d756b016e979eedc225c",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "f80c71d1f9d519ff01cfbc2abf2daaa73a5689c4b268d756b016e979eedc225c",
+    "action_table_sha256": "7605f72e1e88666b2af2e3999a728d5417954360ac6daf1f909e0fb9eb3a36f4",
+    "index_sha256": "a048946bc621a0971bd80f3b35b75171f6b96fd383d9a86b24299cbd270fb34c"
+  },
+  "actions": [
+    {"action":"INPUT_HUD_QUICK_SELECT_TOGGLE_SUPPRESSOR", "key":"0x55", "contexts":["0x632df0af"],
+     "records":[["0x2598","0x96d04da8","0x3007"]],
+     "evidence":"Enum 788 and both local hashes identify toggling the selected item's suppressor through the quick-select UI. Preserve its direct subscription and stock gesture."},
+    {"action":"INPUT_HUD_QUICK_SELECT_TOGGLE_STATS", "key":"0x56", "contexts":["0x632df0af","0x2fa3a5a7"],
+     "records":[["0x411c","0x96d04da8","0x300a"]],
+     "evidence":"Enum 789 and both local hashes identify toggling detailed stats in the quick-select UI. Preserve both subscriptions and stock gesture."}
+  ]
+}

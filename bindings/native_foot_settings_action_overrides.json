@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x1794",
+      "action": "INPUT_DETONATE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3001", 0]],
+      "physical_code": "0x27",
+      "evidence": "The stock diagram uses D-pad right in the on-foot and aim layouts. Row 39 of the corrected on-foot inventory specifies tapping Right Arrow. The four direct stock contexts and their serialized parents have no other direct Right Arrow binding in the input candidate."
+    },
+    {
+      "offset": "0x1398",
+      "action": "INPUT_SWITCH_SHOULDER",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3003", 0]],
+      "physical_code": "0x25",
+      "evidence": "The stock diagram uses D-pad left in the on-foot aiming layout. Row 60 of the corrected on-foot inventory specifies Left Arrow while aiming with the right mouse button. The three direct stock contexts and their serialized parents have no other direct Left Arrow binding in the input candidate."
+    }
+  ]
+}

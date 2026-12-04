@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x1b54",
+      "action": "INPUTHC_0x79767699",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3006", 0]],
+      "physical_code": "0x2007",
+      "evidence": "The native prompt log emits this token in the control preset warning. Stock context 0xd60d9673 has this as its only A-button record. Settings RBF 0x12074000 registers controlPresetsWarning with AcceptHold and applies the preset through the Yes action. Reuse the existing contextual confirm source; the dialog owns its own hold logic."
+    },
+    {
+      "offset": "0x1b60",
+      "action": "INPUTHC_0xe7d49e21",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x2008",
+      "evidence": "The same native warning log emits this token. It is the only B-button record in context 0xd60d9673. The No action reverts the preset change. Reuse the existing contextual Ctrl return source."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "84621c42e5f51b5b6ae5d9d6af5eaa3735115e064412a1c646319da1ee8a8c12",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "84621c42e5f51b5b6ae5d9d6af5eaa3735115e064412a1c646319da1ee8a8c12",
+    "action_table_sha256": "211d31fbbd2f9253127edcc8f73c454277d8845eeaf218bb8c6c82a192cbbf18",
+    "index_sha256": "4e0277b954f63ceb9f01d1c7a4bf3c6392013f978cc64bc1cfbca57e5d5a3749"
+  },
+  "actions": [
+    {"action":"INPUT_EMOTE_DANCE", "key":"0x5a", "contexts":["0xbf0250a2"],
+     "records":[["0x222c","0x96d04da8","0x3004"]],
+     "evidence":"Enum 554; both local hashes and option 0x1120d420 identify the dance emote. This is not the separate activity start action."},
+    {"action":"INPUT_DANCE_LOCK_STATE", "key":"0x47", "contexts":["0x2bf8772c"],
+     "records":[["0x1134","0x96d04da8","0x300a"]], "shared_with":["INPUT_DANCE_MOVE_A"],
+     "evidence":"Enum 727; both local hashes and options 0x1f6fad15 and 0x476cadd8 identify holding the dance state. Preserve its stock source sharing with move A."},
+    {"action":"INPUT_DANCE_MOVE_A", "key":"0x47", "contexts":["0x2bf8772c"],
+     "records":[["0x1158","0x96d04da8","0x300a"]], "shared_with":["INPUT_DANCE_LOCK_STATE"],
+     "evidence":"Enum 730; both local hashes and the dance context identify move A. Preserve its stock source sharing with dance state lock."},
+    {"action":"INPUT_DANCE_MOVE_C", "key":"0x43", "contexts":["0x2bf8772c"],
+     "records":[["0x4404","0x96d04da8","0x3007"]],
+     "evidence":"Enum 732; both local hashes and the dance context identify move C. Unknown enum 728 remains on its original source."},
+    {"action":"INPUT_DANCE_MOVE_D", "key":"0x51", "contexts":["0x2bf8772c"],
+     "records":[["0x1170","0x96d04da8","0x3008"]],
+     "evidence":"Enum 733; both local hashes and the dance context identify move D."},
+    {"action":"INPUT_DANCE_MOVE_E", "key":"0x42", "contexts":["0x2bf8772c"],
+     "records":[["0x4410","0x96d04da8","0x3005"]],
+     "evidence":"Enum 734; both local hashes and the dance context identify move E."}
+  ]
+}

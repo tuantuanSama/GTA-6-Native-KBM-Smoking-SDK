@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "18317885ed7e713db6dc085110e43e5e22d079f9a6fbf2168bc84ce042863322",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "18317885ed7e713db6dc085110e43e5e22d079f9a6fbf2168bc84ce042863322",
+    "action_table_sha256": "5a8a7dda83e21ea178a2eb5749d8f3d04189be6adb7c709fce947321bdbc27f9",
+    "index_sha256": "8d9a3e595eb489f61b0c28a4267976ef0b4040fbd6e622d565aada6e814c580d"
+  },
+  "actions": [
+    {"action":"INPUT_VEH_NEXT_RADIO", "key":"0x54", "contexts":["0x31347f18"],
+     "records":[["0x1dd0","0x672f4642","0x3003"]], "shared_with":["INPUT_VEH_RADIO_ON_OFF"],
+     "evidence":"Enum 173, both local hashes, and option 0x9121a8de identify cycling to the next vehicle station. Keep the original single-press gesture and the source shared with enum 811."},
+    {"action":"INPUT_VEH_RADIO_ON_OFF", "key":"0x54", "contexts":["0x31347f18","0x7fc289b4"],
+     "records":[["0x1ddc","0xb5a8e5e0","0x3003"]], "shared_with":["INPUT_VEH_NEXT_RADIO"],
+     "evidence":"Enum 811, both local hashes, and option 0x6d9f88c3 identify toggling the vehicle radio. Keep the stock double-press gesture, action gates, and shared source; the existing radio entry is separate."}
+  ]
+}

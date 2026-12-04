@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "offset": "0x1c08",
+      "action": "INPUT_FRONTEND_PHOTO_MODE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3007", 0]],
+      "physical_code": "0x58",
+      "evidence": "The PauseHome PhotoMode hotkey emits action 0x44cd301b through uiInputMessagePhotoMode. Use the requested X while keeping the existing pause context and gesture."
+    },
+    {
+      "offset": "0x1698",
+      "action": "INPUT_MAP_MENU_EXTRA_OPTION",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3004", 0]],
+      "physical_code": "0x59",
+      "evidence": "PhotoMode emitted action hash 0xf88f25be with one original glyph. Only MAP and PHOTOMODE subscribe this action, and Y is free in their selected native layouts."
+    },
+    {
+      "offset": "0x1bd8",
+      "action": "INPUT_GAME_MENU_TAB_LEFT_SECONDARY",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3009", 0]],
+      "physical_code": "0x5a",
+      "evidence": "PhotoMode ItemNavigatePageSecondary uses the dual-input group 0xf5139d55 for zoom. Use a held key for the left secondary route. Z is free in the related menu layouts."
+    },
+    {
+      "offset": "0x1be4",
+      "action": "INPUT_GAME_MENU_TAB_RIGHT_SECONDARY",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300c", 0]],
+      "physical_code": "0x43",
+      "evidence": "PhotoMode ItemNavigatePageSecondary uses the dual-input group 0xf5139d55 for zoom. Use a held key for the right secondary route. C is free in the related menu layouts."
+    }
+  ]
+}

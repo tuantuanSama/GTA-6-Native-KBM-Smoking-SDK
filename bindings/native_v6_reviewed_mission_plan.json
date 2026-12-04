@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "c608942b5722dc24ca90b88270b8ba568c179f6d5ba47d1e0e235afc76497ef5",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "c608942b5722dc24ca90b88270b8ba568c179f6d5ba47d1e0e235afc76497ef5",
+    "action_table_sha256": "b520e074a82d5c48abe3d2b51e41024b58aefb7c5e5a7c36bc7514c45f0944bd",
+    "index_sha256": "baa4c620ea6c535bdd58934c17c0fbff502dd1207d2b123d767fef46e1db4226"
+  },
+  "actions": [
+    {"action":"INPUTHC_0x208e9128", "key":"0x43", "contexts":["0x06db276b"],
+     "records":[["0x40c8","0x96d04da8","0x300d"]],
+     "evidence":"Enum 742; mission option 0x1c310abd selects the plunger and the script sets the corresponding label. Preserve the existing gesture and leave the wrench action untouched."},
+    {"action":"INPUTHC_0xb81a7688", "key":"0x51", "contexts":["0xc1690001"],
+     "records":[["0x3cb4","0x96d04da8","0x3008"]],
+     "evidence":"Enum 843; option 0x35b6aeb9 has the Drink label and the script callback enters the drink item branch. Leave generic item consumption untouched."}
+  ]
+}

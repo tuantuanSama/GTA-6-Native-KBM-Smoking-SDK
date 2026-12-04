@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "offset": "0x31f8",
+      "action": "INPUT_VEH_SMASH_WINDOW",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x43",
+      "evidence": "Native keyboard target row 34 requests C. The exact action hash 0x7b247722 is title enum 211 and is directly subscribed only by context 0x97c38d5d under OnFoot and Swimming. No existing C binding shares those serialized contexts. Replace only the standard layout record and keep the stock gesture and independent attack bindings."
+    }
+  ]
+}

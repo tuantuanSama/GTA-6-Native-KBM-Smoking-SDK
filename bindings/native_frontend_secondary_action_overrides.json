@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x15f0",
+      "action": "INPUT_FRONTEND_LT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3009", 0]],
+      "physical_code": "0x5a",
+      "evidence": "Tile Information (0x12056000) and Store Preview (0x12057000) send ItemNavigatePageSecondary. FRONTEND_CORE and SOCIALCLUB_BASE route its left direction to this action. GAME_MENU_CORE and GAME_MENU_RESTRICTED_BASE route the same direction to GAME_MENU_TAB_LEFT_SECONDARY, which already uses Z."
+    },
+    {
+      "offset": "0x15fc",
+      "action": "INPUT_FRONTEND_RT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300c", 0]],
+      "physical_code": "0x43",
+      "evidence": "Tile Information (0x12056000) and Store Preview (0x12057000) send ItemNavigatePageSecondary. FRONTEND_CORE and SOCIALCLUB_BASE route its right direction to this action. GAME_MENU_CORE and GAME_MENU_RESTRICTED_BASE route the same direction to GAME_MENU_TAB_RIGHT_SECONDARY, which already uses C. Both right-side actions shared the stock trigger in context 0x7e0a613b."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "records": [
+    {
+      "offset": "0x900",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_UD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3013",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "physical_flags": 2,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x90c",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_UD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3013",
+          3
+        ]
+      ],
+      "physical_code": "0x100b",
+      "physical_flags": 3,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0xeac",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_LR",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3012",
+          3
+        ]
+      ],
+      "physical_code": "0x100a",
+      "physical_flags": 3,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x117c",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_UD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3011",
+          3
+        ]
+      ],
+      "physical_code": "0x100b",
+      "physical_flags": 3,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x1188",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_LR",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3012",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "physical_flags": 2,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x2d90",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_UD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3011",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "physical_flags": 2,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x33c0",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_LR",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3010",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "physical_flags": 2,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    },
+    {
+      "offset": "0x33cc",
+      "action": "INPUT_FRONTEND_MAP_ROTATE_LR",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3010",
+          3
+        ]
+      ],
+      "physical_code": "0x100a",
+      "physical_flags": 3,
+      "evidence": "Title enum 423/424 and native Frontend Map rotation actions. Keep each stock signed/inverted row and gesture while adapting the stock right-look stick to corresponding relative mouse motion."
+    }
+  ],
+  "verification": "Stock action identity, gesture, analog flags, and exact chain read back. Live dispatch remains unverified."
+}

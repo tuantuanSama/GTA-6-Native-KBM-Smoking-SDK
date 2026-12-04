@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "5a808e3d33de35683c109bcc64d62f7d7ab9ed4a365666064d8106598a21b82d",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "5a808e3d33de35683c109bcc64d62f7d7ab9ed4a365666064d8106598a21b82d",
+    "action_table_sha256": "19238ff00479c677a4b46662ce1631ebdd3d91f60e816ba472c331c900a01701",
+    "index_sha256": "27400b64b6364a1c01992fc41badeae6aa0740e0e1d91b460da793a8ae37af87"
+  },
+  "actions": [
+    {"action":"INPUTHC_0x096672b2", "key":"0x25", "contexts":["0x21193d88"],
+     "records":[["0x2d30","0x96d04da8","0x3008"],["0x4128","0x96d04da8","0x3008"]],
+     "evidence":"Enum 754; the local arcade script press branch decrements the weapon position and wraps to the last item. Bring both standard layout rows along."},
+    {"action":"INPUTHC_0x841ef93b", "key":"0x42", "contexts":["0x0f13c5ee","0x514f87c9","0xbf0250a2","0xeb1b5d31","0xf548ae33","0xfa8620bb"],
+     "records":[["0x4b48","0x96d04da8","0x3007"]],
+     "evidence":"Enum 681; option 0x70d680aa uses the Room Service label and this physical action. Preserve all native subscriptions; other prompts share this action."}
+  ]
+}

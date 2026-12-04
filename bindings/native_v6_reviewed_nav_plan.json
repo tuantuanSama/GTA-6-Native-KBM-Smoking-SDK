@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "cf5a763ccfd6bdcff180b767bc7b8f94a596d1be31a765853969d2719bd20c74",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "cf5a763ccfd6bdcff180b767bc7b8f94a596d1be31a765853969d2719bd20c74",
+    "action_table_sha256": "f90d35d955458f236e1fbd05520f72c6ee855266ce5fd4ebb8dc58029412cf09",
+    "index_sha256": "9914e8e8d24bd1f8f6ae262ba354f915ef007f872803a3b746ef3c7a72318982"
+  },
+  "actions": [
+    {
+      "action": "INPUTHC_0x088cf0eb", "key": "0x43",
+      "contexts": ["0x0b1d96fa", "0x3053af51", "0x5b5d91fd"],
+      "records": [["0x2a6c", "0x63e25320", "0x3008"]],
+      "evidence": "Enum 855; the expanded navigation route reads the left event and decrements the candidate marker index. The unchanged contexts include other modes; this is not a global Left key replacement."
+    },
+    {
+      "action": "INPUTHC_0x7358e790", "key": "0x27",
+      "contexts": ["0x0b1d96fa", "0x3053af51", "0x5b5d91fd"],
+      "records": [["0x2a78", "0x63e25320", "0x300b"]],
+      "evidence": "Enum 854; the expanded navigation route reads the right event and increments the candidate marker index. Keep the ordinary right arrow and the original gesture."
+    },
+    {
+      "action": "INPUTHC_0xea083a83", "key": "0x59",
+      "contexts": ["0x3053af51"],
+      "records": [["0x24cc", "0x96d04da8", "0x3004"]],
+      "evidence": "Enum 527; option 0xb24b1444 and its script callback open the selected collectible's progress entry. This is separate from map POI selection and general menu confirmation."
+    },
+    {
+      "action": "INPUTHC_0x6951805b", "key": "0x50",
+      "contexts": ["0xd05cfe46"],
+      "records": [["0x3ae0", "0x96d04da8", "0x300b"]],
+      "evidence": "Enum 721; both local action hashes identify a native vehicle menu action in the subscribed context. Preserve separation from the held quick menu and the existing radio tray."
+    }
+  ]
+}

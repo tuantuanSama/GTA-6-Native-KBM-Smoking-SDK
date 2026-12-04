@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "5b82294c568843f9e517edfbfb70f6440a483a51b756596edf6910105e44898d",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "installed_profile": {
+    "archive_sha256": "2ba9189af706ded09b26926128b0b0f002c91803e057e4d76e19fc3c46938845",
+    "action_table_sha256": "d7f96351e92e62874c601f678616a65fb06822edece1dff1e9fe6200efdb46c2",
+    "index_sources": [
+      {"action":"INPUT_CONTEXT", "physical_code":"0x2011"},
+      {"action":"INPUT_ENTER", "physical_code":"0x2012"},
+      {"action":"INPUT_VEH_EXIT", "physical_code":"0x2012"},
+      {"action":"INPUT_AMBIENT_INSPECT", "physical_code":"0x2016"},
+      {"action":"INPUT_VEH_ACCELERATE", "physical_code":"0x2017"},
+      {"action":"INPUT_VEH_CAR_ACCELERATE", "physical_code":"0x2017"},
+      {"action":"INPUT_VEH_BRAKE", "physical_code":"0x2018"},
+      {"action":"INPUT_VEH_CAR_BRAKE", "physical_code":"0x2018"},
+      {"action":"INPUT_VEH_HANDBRAKE", "physical_code":"0x2019"},
+      {"action":"INPUT_VEH_HORN", "physical_code":"0x201a"}
+    ],
+    "fallback_rows": [
+      ["INPUT_AMBIENT_INSPECT", "0x2016", "0x49"],
+      ["INPUT_VEH_ACCELERATE", "0x2017", "0x57"],
+      ["INPUT_VEH_CAR_ACCELERATE", "0x2017", "0x57"],
+      ["INPUT_VEH_BRAKE", "0x2018", "0x53"],
+      ["INPUT_VEH_CAR_BRAKE", "0x2018", "0x53"],
+      ["INPUT_VEH_HANDBRAKE", "0x2019", "0x20"],
+      ["INPUT_VEH_HORN", "0x201a", "0xa2"]
+    ]
+  },
+  "actions": [
+    {"action":"INPUT_LADDER_SLIDE", "key":"0x43", "contexts":["0x6a51fb4e"], "records":[["0x34d4","0x96d04da8","0x3006"]], "evidence":"Enum 833; the ladder handler reads this action when descending. C avoids the stock keyboard Jump on Space in the same context."},
+    {"action":"INPUTHC_0x1fea780a", "key":"0x55", "contexts":["0x8eb0cfeb"], "records":[["0x1dc4","0x96d04da8","0x3004"]], "evidence":"Enum 217; the Open Door interaction text and door handler agree. U avoids generic Interact and Pickup on F."},
+    {"action":"INPUTHC_0xc231bb0f", "key":"0x42", "contexts":["0x8eb0cfeb"], "records":[["0x11b8","0x96d04da8","0x3004"],["0x33fc","0x96d04da8","0x3007"]], "evidence":"Enum 696; ACTION_VEH_CLOSE_TRUNK matches both title hashes. Both default rows use B while retaining their original group membership and gesture."},
+    {"action":"INPUTHC_0x28ca46bf", "key":"0x50", "contexts":["0x8eb0cfeb"], "records":[["0x34bc","0x96d04da8","0x3007"]], "evidence":"Enum 695; the trunk storage tutorial 0x11c3af33 and native options identify this action. P avoids the existing negative interaction on X. The gesture stays unchanged."},
+    {"action":"INPUT_VEH_DRIVE_ASSIST", "key":"0x25", "contexts":["0x48e3a629","0x6125abba"], "records":[["0x1338","0x96d04da8","0x3003"]], "evidence":"Enum 298; the drive-assist option, three label states and both hashes agree. Use the regular left arrow."},
+    {"action":"INPUTHC_0x5e38baeb", "key":"0x58", "contexts":["0x48e3a629"], "records":[["0x174c","0x96d04da8","0x3007"]], "shared_with":["INPUTHC_0x18d32fbe"], "evidence":"Enum 283; the Dock option and mooring script identify the action. Preserve its stock sharing with Leave Dock."},
+    {"action":"INPUTHC_0x18d32fbe", "key":"0x58", "contexts":["0x48e3a629"], "records":[["0x1758","0x96d04da8","0x3007"]], "shared_with":["INPUTHC_0x5e38baeb"], "evidence":"Enum 284; the Leave Dock option uses this action when moored. Keep the Dock key sharing while leaving the independent trigger inputs unchanged."},
+    {"action":"INPUTHC_0x085e9ac1", "key":"0x20", "contexts":["0xc543aa59"], "records":[["0x3234","0x96d04da8","0x3007"]], "evidence":"Enum 838; option 0x44535b4d and the original commit callback identify Accept. Use the registered Space confirmation key."}
+  ]
+}

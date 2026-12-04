@@ -1,0 +1,42 @@
+{
+  "archive_sha256": "87e198b7bc3bef911a221a7ecd00d5adbb3b93ae0ad112d5d55d7bb8497236b6",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "87e198b7bc3bef911a221a7ecd00d5adbb3b93ae0ad112d5d55d7bb8497236b6",
+    "action_table_sha256": "75e391573403e5f63e60e513c64634db2c33a994f8d2c2ee680490735239a10c",
+    "index_sha256": "89f02374746ee9949785858d19ba8e8f0667f44d397fea01f36944809c11ef13"
+  },
+  "actions": [
+    {
+      "action": "INPUT_MINIGAME_FISHING_RESET_CAST", "key": "0x42", "contexts": ["0xe12bdd1b"],
+      "records": [["0x2880", "0x96d04da8", "0x3005"]], "shared_with": ["INPUT_MINIGAME_FISHING_RELEASE_FISH"],
+      "evidence": "Enum 652; two local hashes and options 0x9c5f276e and 0xd9eaa05d identify resetting the cast. Keep the stock shared source."
+    },
+    {
+      "action": "INPUT_MINIGAME_FISHING_RELEASE_FISH", "key": "0x42", "contexts": ["0xe12bdd1b"],
+      "records": [["0x2868", "0x96d04da8", "0x3005"]], "shared_with": ["INPUT_MINIGAME_FISHING_RESET_CAST"],
+      "evidence": "Enum 653; two local hashes and option 0x7fbdc842 identify releasing the catch. Keep the stock shared source."
+    },
+    {
+      "action": "INPUT_MINIGAME_FISHING_KEEP_FISH", "key": "0x46", "contexts": ["0xe12bdd1b"],
+      "records": [["0x2874", "0x96d04da8", "0x3006"]], "shared_with": ["INPUT_MINIGAME_FISHING_MANUAL_REEL_OUT_MODIFER"],
+      "evidence": "Enum 654; options 0x1837d675 and 0x8854e7ea identify keeping the catch. F preserves the shared source without introducing the existing Space conflict."
+    },
+    {
+      "action": "INPUT_MINIGAME_FISHING_MANUAL_REEL_OUT_MODIFER", "key": "0x46", "contexts": ["0xe12bdd1b"],
+      "records": [["0x2898", "0x96d04da8", "0x3006"]], "shared_with": ["INPUT_MINIGAME_FISHING_KEEP_FISH"],
+      "evidence": "Enum 668; both local action hashes identify the held manual reel-out modifier. This does not replace the reel axis."
+    },
+    {
+      "action": "INPUT_MINIGAME_FISHING_QUICK_EQUIP", "key": "0x51", "contexts": ["0xe12bdd1b"],
+      "records": [["0x288c", "0x96d04da8", "0x3004"]],
+      "evidence": "Enum 663; both local action hashes and the fishing subscription identify quick equipment."
+    },
+    {
+      "action": "INPUT_MINIGAME_FISHING_CHANGE_LURE", "key": "0x59", "contexts": ["0xeb1b5d31"],
+      "records": [["0x28b0", "0x96d04da8", "0x3007"]],
+      "evidence": "Enum 669; two local action hashes and the discrete fishing subcontext identify changing the lure. Y avoids the existing X assignment for discarding the held cigarette."
+    }
+  ]
+}

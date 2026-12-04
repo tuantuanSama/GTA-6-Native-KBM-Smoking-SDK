@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "6ea7c2cdd9851105ae84955078efbb90bc788e88a605f5c828592a40b9843474",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "action_group_packing": {
+    "swaps": [["0x23458819", "0x295be53e"]],
+    "expected_psin_sha256": "5a8a7dda83e21ea178a2eb5749d8f3d04189be6adb7c709fce947321bdbc27f9"
+  },
+  "reviewed_profile": {
+    "archive_sha256": "6ea7c2cdd9851105ae84955078efbb90bc788e88a605f5c828592a40b9843474",
+    "action_table_sha256": "e333136d7075cc4789681dc432bcbd62dbf7118b51a760ebac9a2e2f05819c7b",
+    "index_sha256": "5001aeb1eff852bc53df750d03c430ad04b9b351f9d26b07438ccde9688e893a"
+  },
+  "actions": [
+    {"action":"INPUT_VEH_HEADLIGHT_NEXT", "key":"0x48", "contexts":["0x7fc289b4"],
+     "records":[["0x4710","0xf802192c","0x3007"]], "evidence":"Enum 851, both local hashes, and option 0x9ffd21aa distinguish the next headlight state from the existing general headlight control. Preserve the press/release sequence."},
+    {"action":"INPUT_ITEM_HAND_SWAP", "key":"0x56", "contexts":["0x0f13c5ee","0x514f87c9","0xfa8620bb"],
+     "records":[["0x1944","0x96d04da8","0x3003"]], "evidence":"Enum 97, both local hashes, and options 0x18711155 and 0x753060c8 identify swapping the currently held item to the other hand. Preserve the native subscriptions."}
+  ]
+}

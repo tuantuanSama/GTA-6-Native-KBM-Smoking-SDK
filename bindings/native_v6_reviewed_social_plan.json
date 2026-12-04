@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "09cbb860a5c6743929601f0a3219cbe01187156f1c38b97d2e13b54ea21c3eb1",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "action_group_packing": {
+    "swaps": [["0x4b28781f", "0x646b4e1d"]],
+    "expected_psin_sha256": "f494dc2a2b0c3577fa7df3f836fa66acf85663ec118adf5432843a5af918e2b8"
+  },
+  "reviewed_profile": {
+    "archive_sha256": "09cbb860a5c6743929601f0a3219cbe01187156f1c38b97d2e13b54ea21c3eb1",
+    "action_table_sha256": "0d722b14dcad2699ba12bb48cc8a06f6f6021a7808643d9f45a2eb002762fc27",
+    "index_sha256": "2c2dd249f4cb2273a94ed367dbae91b11e2eb89d17d0d95383eaa41a6fc0b0c2"
+  },
+  "actions": [
+    {"action":"INPUT_OPEN_EMOTE_WHEEL", "key":"0x28", "contexts":["0xbf0250a2"],
+     "records":[["0x3f6c","0x96d04da8","0x300b"]], "evidence":"Enum 126; both local hashes and option 0x90f9c33a identify the emote wheel input. Do not use the generic quick-select wheel action."},
+    {"action":"INPUT_EMOTE_GROUP_LINK", "key":"0x50", "contexts":["0xbf0250a2"],
+     "records":[["0x402c","0x96d04da8","0x3008"]], "evidence":"Enum 127; both local hashes and options 0x42690040 and 0xa8c3c7bf identify group emote link."},
+    {"action":"INPUT_EMOTE_TAUNT", "key":"0x56", "contexts":["0xbf0250a2"],
+     "records":[["0x228c","0x96d04da8","0x3005"]], "evidence":"Enum 551; both local hashes and option 0x34d9d42f identify the taunt emote."},
+    {"action":"INPUT_EMOTE_GREET", "key":"0x48", "contexts":["0xbf0250a2"],
+     "records":[["0x2298","0x96d04da8","0x3007"]], "evidence":"Enum 552; both local hashes and option 0x7fe57b52 identify the greeting emote."},
+    {"action":"INPUT_EMOTE_COMM", "key":"0x43", "contexts":["0xbf0250a2"],
+     "records":[["0x22b0","0x96d04da8","0x3006"]], "evidence":"Enum 553; both local hashes and option 0x9be542f2 identify communications emote."}
+  ]
+}

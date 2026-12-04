@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "940dfdd59d5701c07ee818c019c55bb2e426185f23a2811d1a98b24f78a0dbd9",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "940dfdd59d5701c07ee818c019c55bb2e426185f23a2811d1a98b24f78a0dbd9",
+    "action_table_sha256": "b4be2674d6560428785ebfb0a303635c03d77b6595011fcd44686187c9a1a06e",
+    "index_sha256": "9a3b888ad56deccaeaa260f80fc4bedfdd38672f8feb0309cab2cd72aa055ccd"
+  },
+  "actions": [
+    {
+      "action": "INPUT_MINIGAME_QUIT", "key": "0x2e",
+      "contexts": ["0x03ff5588", "0x19591f0e", "0x1ff0ee37", "0x21193d88", "0x27d8df74", "0x28cdc578", "0x2bd032ed", "0x38b9baac", "0x3b627f96", "0x419e209e", "0x483532c3", "0x4aef07bb", "0x4d5ddfae", "0x52c25ae5", "0x58d7da3c", "0x62e5ca01", "0x674c40dd", "0x716ae484", "0x731f46f7", "0x74b4cb2f", "0x77c664c7", "0x7e3776ab", "0x7fb807a3", "0x85cc2f50", "0x8f9c561c", "0x929e0a34", "0x93115be1", "0x947a35e5", "0x94e64ada", "0x956d3cae", "0x9f0fb819", "0x9fd6c80b", "0xa21d5243", "0xad326389", "0xb452c1da", "0xb8a70c2e", "0xbf89d293", "0xc3914fe8", "0xd5647db9", "0xdb310406", "0xf1252c90"],
+      "records": [["0x2814", "0x96d04da8", "0x3005"]],
+      "evidence": "Enum 650; two local hashes, the original option 0x5b38252b, and multiple script input readers identify the shared minigame quit action. This does not identify a bench-specific stand-up or lift input."
+    }
+  ]
+}

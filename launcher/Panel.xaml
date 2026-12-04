@@ -1,0 +1,112 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="VIctory · GTA VI 启动器"
+        Width="674" Height="568" MinWidth="604" MinHeight="485" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Background="#FAFAF8" Foreground="#212824"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#E8ECE8"/><Setter Property="Foreground" Value="#25382F"/>
+      <Setter Property="BorderBrush" Value="#CDD5D0"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="13,7"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.8"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#277857"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.46"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Padding" Value="8,5"/>
+    </Style>
+    <Style x:Key="PictureButton" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border Name="Face" BorderThickness="1" CornerRadius="4" Margin="0,0,5,0" Padding="4,9"
+                Background="#FFFFFF" BorderBrush="#AAB7AE">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="Face" Property="Background" Value="#23573E"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#237CC3"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.55"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="Auto" MinHeight="75"/></Grid.RowDefinitions>
+    <Border Background="#182920" Padding="28,0"><DockPanel LastChildFill="True">
+      <TextBlock VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#D3F39A" Text="VIctory"/>
+      <Border Width="1" Height="24" Background="#637567" Margin="19,0" VerticalAlignment="Center"/>
+      <TextBlock VerticalAlignment="Center" Foreground="#FFFFFF" FontSize="20" Text="GTA VI 启动器"/>
+      <Button Name="Guide" HorizontalAlignment="Right" VerticalAlignment="Center"
+              Padding="12,7" Background="#D3F39A" BorderBrush="#D3F39A" Foreground="#182920"
+              FontWeight="SemiBold" Content="使用说明" ToolTip="打开互动改键插件与帧生成说明"/>
+    </DockPanel></Border>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,15,28,6">
+      <TextBlock FontWeight="SemiBold" Text="游戏目录"/>
+      <DockPanel Margin="0,6,0,0">
+        <Button Name="Browse" DockPanel.Dock="Right" Margin="8,0,0,0" Content="浏览…" ToolTip="选择包含游戏主程序的文件夹"/>
+        <TextBox Name="GameDir" Padding="8,6" VerticalContentAlignment="Center" BorderBrush="#9EADA3" BorderThickness="1" ToolTip="可粘贴文件夹或 game_scarlett_master.exe 的完整路径"/>
+      </DockPanel>
+      <StackPanel Name="DisplayOptions" Margin="0,14,0,12">
+        <TextBlock FontWeight="SemiBold" Margin="0,0,0,7" Text="显示模式"/>
+        <UniformGrid Rows="1" Columns="2">
+          <RadioButton Name="Windowed" Style="{StaticResource PictureButton}" Content="窗口"/>
+          <RadioButton Name="Borderless" Style="{StaticResource PictureButton}" Content="无边框"/>
+        </UniformGrid>
+      </StackPanel>
+      <StackPanel Name="PictureOptions" Margin="0,0,0,16">
+        <DockPanel Margin="0,0,0,7"><TextBlock FontWeight="SemiBold" Text="渲染分辨率"/>
+          <TextBlock Name="OutputSummary" HorizontalAlignment="Right" Foreground="#55645B" FontSize="12">
+            <TextBlock.Style><Style TargetType="TextBlock">
+              <Setter Property="Text" Value="Series S · 1920 × 1080 输出"/>
+              <Style.Triggers><DataTrigger Binding="{Binding IsChecked, ElementName=Picture1440}" Value="True">
+                <Setter Property="Text" Value="1484 × 835 渲染 · 2560 × 1440 输出"/>
+              </DataTrigger>
+              <DataTrigger Binding="{Binding IsChecked, ElementName=Picture1080}" Value="True">
+                <Setter Property="Text" Value="Series X · DLAA · 2560 × 1440 输出"/>
+              </DataTrigger></Style.Triggers>
+            </Style></TextBlock.Style>
+          </TextBlock></DockPanel>
+        <UniformGrid Rows="1" Columns="5">
+          <RadioButton Name="Picture1440" Style="{StaticResource PictureButton}" Content="1440p" ToolTip="Series X · DLSS 均衡"/>
+          <RadioButton Name="Picture1080" Style="{StaticResource PictureButton}" Content="1080p DLAA"/>
+          <RadioButton Name="Picture720" Style="{StaticResource PictureButton}" Content="720p 质量"/>
+          <RadioButton Name="Picture626" Style="{StaticResource PictureButton}" Content="626p 均衡"/>
+          <RadioButton Name="Picture540" Style="{StaticResource PictureButton}" Content="540p 性能"/>
+        </UniformGrid>
+      </StackPanel>
+      <StackPanel Margin="0,0,0,15">
+        <TextBlock FontWeight="SemiBold" Text="帧生成" Margin="0,0,0,7"/>
+        <CheckBox Name="NvidiaMfg" MinHeight="32" VerticalContentAlignment="Center"
+                  ToolTip="不勾选使用原生 2×；仅勾选时加载 MFG Unlock 插件并请求 4×。">
+          <TextBlock Text="RTX 40 系多帧生成（20、30 系不用勾选）" TextWrapping="Wrap"/>
+        </CheckBox>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="-7,2,0,0">
+        <Button Style="{StaticResource Link}" Name="Saves" Content="存档位置"/>
+        <Button Style="{StaticResource Link}" Name="ReplaceSave" Content="替换存档"/>
+        <Button Style="{StaticResource Link}" Name="SaveBackups" Content="存档备份"/>
+        <Button Style="{StaticResource Link}" Name="Logs" Content="运行日志"/>
+      </StackPanel>
+    </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="#EFF3EE" BorderBrush="#D8DFD9" BorderThickness="0,1,0,0" Padding="28,5">
+      <DockPanel><Button DockPanel.Dock="Right" Name="Launch" Content="启动游戏" MinWidth="122" Height="43"
+                        FontWeight="SemiBold" Background="#23573E" BorderBrush="#23573E" Foreground="White" Margin="14,0,0,0"/>
+        <StackPanel VerticalAlignment="Center"><TextBlock Name="Status" FontWeight="SemiBold" Text="等待选择游戏目录"/>
+          <TextBlock Name="Detail" TextWrapping="Wrap" FontSize="12" Margin="0,3,0,0" Foreground="#546158"/>
+          <ProgressBar Name="StartupBar" Visibility="Collapsed" Height="6" Margin="0,5,0,0"
+                       Foreground="#23573E" Background="#D1DBD3" BorderThickness="0" AutomationProperties.Name="当前启动阶段进度"/></StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x2178",
+      "action": "INPUT_MELEE_GRAPPLE_RELEASE",
+      "gesture": "0x43a647ae",
+      "previous_sources": [["0x300c", 0]],
+      "physical_code": "0x52",
+      "evidence": "The original standard group 0x9df26a06 uses RT for all four grapple lifecycle actions at 0x216c, 0x2178, 0x2184 and 0x2190. The base already routes initiation and automatic grab to R. Match the release source to R in the held-opponent context 0x7b73cede while keeping the original RELEASED gesture. This PSIN row also belongs to the experimental layout; the left-handed row is separate. No existing R action directly subscribes to the held-opponent context."
+    },
+    {
+      "offset": "0x2184",
+      "action": "INPUT_MELEE_GRAPPLE_HOLD_ON",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300c", 0]],
+      "physical_code": "0x52",
+      "evidence": "This is the level-triggered partner in the same stock RT grapple group. Restore the common R source and retain the native hold and release lifecycle. The only R subscribers in its direct contexts are the matching grapple initiation and automatic grab actions."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "c6388a363bd3f546b49534a26f7aceb71c13a96d2b75266d34a710092fbd007f",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "property_packing": {
+    "equal_size_swaps": [["0x410", "0x280"]],
+    "halve_empty_buckets": ["0x230"],
+    "expected_psin_sha256": "19238ff00479c677a4b46662ce1631ebdd3d91f60e816ba472c331c900a01701"
+  },
+  "reviewed_profile": {
+    "archive_sha256": "c6388a363bd3f546b49534a26f7aceb71c13a96d2b75266d34a710092fbd007f",
+    "action_table_sha256": "dfa9aff0dede3880fefd1c0ab9bc1cb0af8a0d38682fd256f35882f50297c89e",
+    "index_sha256": "54ad9a18f120190678568d1428bd47e9e04c35de3a679bb976de29f2ec56fda1"
+  },
+  "actions": [
+    {"action":"INPUT_REGULAR_RADAR", "key":"0x4e", "contexts":["0x3053af51"],
+     "records":[["0x21d8","0x7a235616","0x300e"]], "evidence":"Enum 134; both local hashes and option 0x4ac0ee4b identify restoring the regular radar in the expanded HUD."},
+    {"action":"INPUT_HUD_QUICK_SELECT_ENTER_MODIFY_MODE", "key":"0x49", "contexts":["0x632df0af"],
+     "records":[["0x2e20","0x96d04da8","0x3006"]], "evidence":"Enum 782; both local hashes distinguish entering the wheel modification mode from ordinary confirmation."},
+    {"action":"INPUT_HUD_QUICK_SELECT_STOW_TARGET", "key":"0x59", "contexts":["0x632df0af"],
+     "records":[["0x2e74","0x96d04da8","0x3007"]], "evidence":"Enum 790; both local hashes identify stowing the selected target in the wheel, not the ordinary weapon holster action."},
+    {"action":"INPUTHC_0xcc3e622d", "key":"0x52", "contexts":["0x38b9baac","0x3b627f96","0xd5647db9"],
+     "records":[["0x2898","0x96d04da8","0x3007"]], "evidence":"Enum 651; option 0x42b6b5c7 has the Retry label and the drone race callback ends flight and resets its interaction context."}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "be1ee654f85a27d73e310d0a73e1e1fe7f6d7fb36a8e188f4f0af8b9334eed90",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "be1ee654f85a27d73e310d0a73e1e1fe7f6d7fb36a8e188f4f0af8b9334eed90",
+    "action_table_sha256": "ae630ab547a3442a837286d233decfb41c07324c9cd5d1cedeab53d2bb8ecd1a",
+    "index_sha256": "ed0baad47c2f54f1ed5890027fdaaaa078169533a9966ef5fe750bf06ab4db26"
+  },
+  "source_keys": {"0x200b": ["0xc0"]},
+  "actions": [
+    {
+      "action": "INPUTHC_0xb727b129", "key": "0x25",
+      "contexts": ["0xb452c1da", "0xc91d76e7"],
+      "records": [["0x2640", "0x672f4642", "0x3003"]],
+      "shared_with": ["INPUTHC_0xe4fba92e"],
+      "evidence": "Enum 852 and the original radio callback distinguish cycling the active station from restoring the prior station. Retain the original single-press gesture and the common direction with enum 853."
+    },
+    {
+      "action": "INPUTHC_0xe4fba92e", "key": "0x25",
+      "contexts": ["0xb452c1da", "0xc91d76e7"],
+      "records": [["0x264c", "0xb5a8e5e0", "0x3003"]],
+      "shared_with": ["INPUTHC_0xb727b129"],
+      "evidence": "Enum 853 and the original toggle callback identify opening or closing personal radio. Preserve the original three-step gesture and keep the same physical key as enum 852."
+    }
+  ]
+}

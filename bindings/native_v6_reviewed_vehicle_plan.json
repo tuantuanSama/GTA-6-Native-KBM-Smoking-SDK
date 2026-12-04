@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "368e29aaa89e7ddf7e4539efbccf3b81fa0c46319e3c491ba9f7558d1c5a9ffb",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "368e29aaa89e7ddf7e4539efbccf3b81fa0c46319e3c491ba9f7558d1c5a9ffb",
+    "action_table_sha256": "79f27cfb696b4357b1050373620bb52c8d6837f3867d7c61519a092eb9800f1e",
+    "index_sha256": "98294d38e800b2c1b0b50a564032383341f817a3a00cdf78d4fb8ec0bba56ed3"
+  },
+  "actions": [
+    {
+      "action": "INPUT_VEH_SHUFFLE", "key": "0x56",
+      "contexts": ["0x48e3a629", "0x6125abba"],
+      "records": [["0x2940", "0x96d04da8", "0x3003"]],
+      "shared_with": ["INPUTHC_0x7d7cf35a"],
+      "evidence": "Enum 194; option 0xe126c5ba and both local name hashes identify the seat change. Retain source sharing with the lean-out action, using V to avoid the existing drive-assist Left key."
+    },
+    {
+      "action": "INPUTHC_0x7d7cf35a", "key": "0x56",
+      "contexts": ["0x48e3a629", "0x6125abba"],
+      "records": [["0x2538", "0x7a235616", "0x3003"]],
+      "shared_with": ["INPUT_VEH_SHUFFLE"],
+      "evidence": "Enum 197; the native interaction option is labelled Lean Out. Retain the distinct original gesture and the same source as seat change. The additional option's trigger remains unconfirmed."
+    },
+    {
+      "action": "INPUT_PICKUP_CARRIABLE", "key": "0x43",
+      "contexts": ["0x8eb0cfeb"],
+      "records": [["0x3f78", "0x96d04da8", "0x3007"]],
+      "evidence": "Enum 589; options 0xe8372de6 and 0xf819f594 and both local hashes identify picking up a carryable object. It is distinct from generic pickup or Interact."
+    }
+  ]
+}

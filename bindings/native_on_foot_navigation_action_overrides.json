@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x2340",
+      "action": "INPUTHC_0x0f39b3d4",
+      "gesture": "0x9c275d02",
+      "previous_sources": [["0x3002", 0]],
+      "physical_code": "0x28",
+      "evidence": "Native keyboard target row 21 requests holding Down Arrow. The stock Quick Navigation preview is in holdInputs. Enum 130 follows Reveal HUD (129); both use stock D-pad Down and share 18 direct contexts, including OnFoot. This record has the same stock 250 ms hold gesture as the Up Arrow phone-scanner action. Keep both original gesture variants and the shared action groups."
+    },
+    {
+      "offset": "0x30a8",
+      "action": "INPUTHC_0x0f39b3d4",
+      "gesture": "0x6735d26f",
+      "previous_sources": [["0x3002", 0]],
+      "physical_code": "0x28",
+      "evidence": "Alternate stock input-group option for the same Quick Navigation action. Keep its distinct gesture; the tap remains on the separate Reveal HUD record."
+    }
+  ]
+}

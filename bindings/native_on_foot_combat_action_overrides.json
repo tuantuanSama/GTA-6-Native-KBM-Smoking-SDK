@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "offset": "0x2cc4",
+      "action": "INPUT_MELEE_ATTACK_HOLD_ON",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "previous_candidate_sources": [["0x1000", 0]],
+      "physical_code": "0x200f",
+      "evidence": "Default-only B-path melee hold partner. The runner supplies left mouse ordinarily and Shift plus right mouse plus left mouse for aimed firearm melee. Preserve the stock level gesture."
+    },
+    {
+      "offset": "0x2cd0",
+      "action": "INPUT_MELEE_ATTACK",
+      "gesture": "0x7a235616",
+      "previous_sources": [["0x3005", 0]],
+      "previous_candidate_sources": [["0x1000", 0]],
+      "physical_code": "0x200f",
+      "evidence": "The default control diagram assigns the On Foot Aim melee command to the B path. Use the same contextual source as the held partner while keeping the stock press gesture and standard-only layout membership."
+    },
+    {
+      "offset": "0x2154",
+      "action": "INPUT_MELEE_FIRE",
+      "gesture": "0x7a235616",
+      "previous_sources": [["0x300c", 0]],
+      "previous_candidate_sources": [["0x1000", 0]],
+      "physical_code": "0x2010",
+      "evidence": "Stock RT-path melee fire shares RT with ordinary attack. The runner supplies its left-mouse state unless an aimed firearm melee press owns that particular input. Preserve the stock press gesture."
+    },
+    {
+      "offset": "0x2160",
+      "action": "INPUT_MELEE_FIRE_HOLD_ON",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300c", 0]],
+      "previous_candidate_sources": [["0x1000", 0]],
+      "physical_code": "0x2010",
+      "evidence": "Use the same contextual left-mouse source as the adjacent RT fire edge, with its separate stock hold gesture."
+    },
+    {
+      "offset": "0x2754",
+      "action": "INPUT_ATTACK",
+      "gesture": "0xe68a4a98",
+      "previous_sources": [["0x300c", 0]],
+      "previous_candidate_sources": [["0x1000", 0]],
+      "physical_code": "0x2010",
+      "evidence": "Keep the title's analog attack gesture and original standard/experimental shared membership. The runner reads left mouse for this source and suppresses it only during a qualified standard-layout aimed firearm melee press."
+    }
+  ]
+}

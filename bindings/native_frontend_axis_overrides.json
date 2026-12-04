@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "offset": "0x30",
+      "action": "INPUT_FRONTEND_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3012", 2]],
+      "physical_code": "0x2004",
+      "evidence": "The left-handed frontend uses the same signed horizontal source as MOVE_LR in their shared contexts. Reuse the native A/D axis and retain the stock continuous gesture."
+    },
+    {
+      "offset": "0x3c",
+      "action": "INPUT_FRONTEND_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3013", 2]],
+      "physical_code": "0x2005",
+      "evidence": "The left-handed frontend uses the same signed vertical source as MOVE_UD in their shared context. Reuse the native W/S axis and retain the stock continuous gesture."
+    },
+    {
+      "offset": "0x2394",
+      "action": "INPUT_FRONTEND_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3010", 2]],
+      "physical_code": "0x2004",
+      "evidence": "The standard and experimental layouts use the corresponding signed horizontal movement source. Reuse the native A/D axis without changing the D-pad navigation actions."
+    },
+    {
+      "offset": "0x23a0",
+      "action": "INPUT_FRONTEND_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3011", 2]],
+      "physical_code": "0x2005",
+      "evidence": "The standard and experimental layouts use the corresponding signed vertical movement source. Reuse the native W/S axis without changing the D-pad navigation actions."
+    }
+  ]
+}

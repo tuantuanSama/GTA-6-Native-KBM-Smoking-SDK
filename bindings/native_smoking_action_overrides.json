@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "offset": "0x25a4",
+      "action": "INPUTHC_0x7e29e406",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300b", 0]],
+      "physical_code": "0x51",
+      "evidence": "Enum 692 is emitted alongside enum 683 while holding a lit cigarette. The native right bumper is the puff source in the default layout. Keep the stock action and gesture and bind the keyboard Q."
+    },
+    {
+      "offset": "0x3438",
+      "action": "INPUTHC_0xa9f2f468",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x58",
+      "evidence": "Enum 683 is emitted alongside enum 692 while holding a lit cigarette. The default layout uses the controller east button for this action. Bind keyboard X for discarding the cigarette and retain the stock gesture."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "b13260fa82c9c89946adc3b5052ee439bd85b5fa707bfb375882e90af0be349a",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "action_group_packing": {
+    "swaps": [["0x6870f58e", "0xd7f0c7c8"], ["0xfbf67b65", "0xbcf03fc1"]],
+    "sort_logical_dictionary": true,
+    "expected_psin_sha256": "89acb6c02c1f598bf09b88c37f2db28ac6d9e7e4e3e045d6166b89bdc183aa12"
+  },
+  "reviewed_profile": {
+    "archive_sha256": "b13260fa82c9c89946adc3b5052ee439bd85b5fa707bfb375882e90af0be349a",
+    "action_table_sha256": "ecb8b542e949611b206792b82305cb430610b3d7f1cecdb26a60999db103f75e",
+    "index_sha256": "deda9b4141824e4f7b1e227582c318531c3ee7b985a09a40271d0de7fc16968c"
+  },
+  "actions": [
+    {"action":"INPUT_GAME_MENU_DECREASE_AMOUNT", "key":"0x42", "contexts":["0x099f0fed","0x76854af7","0x81b00dfb","0xe1b6886f"],
+     "records":[["0x1b6c","0x96d04da8","0x3003"]], "evidence":"Enum 457; both local hashes and option 0x601da73c identify decreasing a selected amount. The general navigation and photo slider actions use distinct records."},
+    {"action":"INPUT_GAME_MENU_INCREASE_AMOUNT", "key":"0x50", "contexts":["0x099f0fed","0x76854af7","0x81b00dfb","0xe1b6886f"],
+     "records":[["0x1b60","0x96d04da8","0x3001"]], "evidence":"Enum 456; both local hashes and option 0xef15df43 identify increasing a selected amount. Preserve its original gesture and all native subscriptions."}
+  ]
+}

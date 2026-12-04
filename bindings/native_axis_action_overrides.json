@@ -1,0 +1,135 @@
+{
+  "records": [
+    {
+      "offset": "0x108",
+      "action": "INPUT_GAME_MENU_RIGHT_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3010",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "evidence": "Menu right horizontal axis, original action enum 449 and the same stick source already shared with camera horizontal axis in all layouts. Translate to native mouse X."
+    },
+    {
+      "offset": "0x114",
+      "action": "INPUT_GAME_MENU_RIGHT_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3011",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "evidence": "Menu right vertical axis, original action enum 450 and the same stick source already shared with camera vertical axis in all layouts. Translate to native mouse Y."
+    },
+    {
+      "offset": "0x528",
+      "action": "INPUT_MINIGAME_FISHING_RIGHT_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3010",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "evidence": "Fishing right horizontal axis, original action enum 658, directly subscribed only by 0xe12bdd1b. Stock input source is the same active stick used by LOOK_LR. Translate to native mouse X."
+    },
+    {
+      "offset": "0x534",
+      "action": "INPUT_MINIGAME_FISHING_RIGHT_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3011",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "evidence": "Fishing right vertical axis, original action enum 659, directly subscribed only by 0xe12bdd1b. Stock input source is the same active stick used by LOOK_UD. Translate to native mouse Y."
+    },
+    {
+      "offset": "0x1344",
+      "action": "INPUT_SNIPER_ZOOM_IN_SECONDARY",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3000",
+          0
+        ]
+      ],
+      "physical_code": "0x1008",
+      "evidence": "Original action enum 82 matches secondary zoom-in input. Wheel-up was unclaimed by other directly co-subscribed native input actions."
+    },
+    {
+      "offset": "0x1350",
+      "action": "INPUT_SNIPER_ZOOM_OUT_SECONDARY",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3002",
+          0
+        ]
+      ],
+      "physical_code": "0x1009",
+      "evidence": "Original action enum 83 matches secondary zoom-out input. Wheel-down was unclaimed by other directly co-subscribed native input actions."
+    },
+    {
+      "offset": "0x246c",
+      "action": "INPUT_GAME_MENU_RIGHT_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3012",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "evidence": "Menu right horizontal axis, original action enum 449 and the same stick source already shared with camera horizontal axis in all layouts. Translate to native mouse X."
+    },
+    {
+      "offset": "0x2478",
+      "action": "INPUT_GAME_MENU_RIGHT_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3013",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "evidence": "Menu right vertical axis, original action enum 450 and the same stick source already shared with camera vertical axis in all layouts. Translate to native mouse Y."
+    },
+    {
+      "offset": "0x2898",
+      "action": "INPUT_MINIGAME_FISHING_RIGHT_AXIS_X",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3012",
+          2
+        ]
+      ],
+      "physical_code": "0x100a",
+      "evidence": "Fishing right horizontal axis, original action enum 658, directly subscribed only by 0xe12bdd1b. Stock input source is the same active stick used by LOOK_LR. Translate to native mouse X."
+    },
+    {
+      "offset": "0x28a4",
+      "action": "INPUT_MINIGAME_FISHING_RIGHT_AXIS_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3013",
+          2
+        ]
+      ],
+      "physical_code": "0x100b",
+      "evidence": "Fishing right vertical axis, original action enum 659, directly subscribed only by 0xe12bdd1b. Stock input source is the same active stick used by LOOK_UD. Translate to native mouse Y."
+    }
+  ],
+  "verification": "Stock action identity, gesture, analog/non-analog flags, and exact chain read back. Live dispatch remains unverified."
+}

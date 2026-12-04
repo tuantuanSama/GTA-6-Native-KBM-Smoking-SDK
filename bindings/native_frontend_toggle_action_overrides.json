@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "offset": "0x15cc",
+      "action": "INPUT_FRONTEND_Y",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3004", 0]],
+      "physical_code": "0x59",
+      "evidence": "InputContextStyleStore 0x1c29c000 routes FRONTEND_CORE Toggle and RenameLoadout through this action. The Y key has no other direct subscriber in the stock action's seven contexts and is already the map extra-option key. The account screen has an independent F route to OpenAccountPicker and its own keycap selection."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "512db8c7cb9b59648b1f741f6dfc4f85e145ce3c87cbdce747bf4a1b6b8ff79f",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "action_group_packing": {
+    "swaps": [["0x189f16d7", "0xf3412305"], ["0x646b4e1d", "0x4c5e39a0"]],
+    "expected_psin_sha256": "e333136d7075cc4789681dc432bcbd62dbf7118b51a760ebac9a2e2f05819c7b"
+  },
+  "reviewed_profile": {
+    "archive_sha256": "512db8c7cb9b59648b1f741f6dfc4f85e145ce3c87cbdce747bf4a1b6b8ff79f",
+    "action_table_sha256": "89acb6c02c1f598bf09b88c37f2db28ac6d9e7e4e3e045d6166b89bdc183aa12",
+    "index_sha256": "86b383f45453e446a30e0a580df7e4bb439aae304d014315420abd15981bd4f3"
+  },
+  "actions": [
+    {"action":"INPUT_HUD_QUICK_SELECT_EXIT_MODIFY_MODE", "key":"0x42", "contexts":["0x632df0af"],
+     "records":[["0x255c","0x96d04da8","0x3005"]], "evidence":"Enum 783; both local hashes identify the exit action in quick-select modification mode. Leave generic Back and the existing enter-modify action unchanged."},
+    {"action":"INPUT_HUD_QUICK_SELECT_AUDIO_PLAY_PAUSE", "key":"0x59", "contexts":["0x2fa3a5a7"],
+     "records":[["0x4194","0x7a235616","0x300d"]], "evidence":"Enum 801; both local hashes identify playback toggling in the audio wheel. Retain the original gesture and keep the two volume buttons separate."}
+  ]
+}

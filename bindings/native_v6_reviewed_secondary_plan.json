@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "c1a623a75dbe4f5520601d233aeb1b809a68959bc154221e793b3098f2242a50",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "c1a623a75dbe4f5520601d233aeb1b809a68959bc154221e793b3098f2242a50",
+    "action_table_sha256": "bab2392f3f81455062b922b28383df7cf3f7eaa4688561f72f103aed24a5ffed",
+    "index_sha256": "67c28dda19705929dc168c864c631528a07620aef488c139ed23e73a0439d125"
+  },
+  "actions": [
+    {"action":"INPUTHC_0xe288acc5", "key":"0x48", "contexts":["0xd05cfe46"],
+     "records":[["0x3c48","0xc3d155ca","0x300a"]], "shared_with":["INPUTHC_0x419eb3f7"],
+     "evidence":"Enum 202; the sustain branch reads this input and advances the configured secondary quick ability to its next state. Preserve the stock hold gesture and shared source."},
+    {"action":"INPUTHC_0x419eb3f7", "key":"0x48", "contexts":["0xd05cfe46"],
+     "records":[["0x3c54","0x8585e370","0x300a"]], "shared_with":["INPUTHC_0xe288acc5"],
+     "evidence":"Enum 203; the trigger branch reads this input and sends it to the configured secondary quick-ability dispatcher. Preserve its distinct hold gesture and shared source."}
+  ]
+}

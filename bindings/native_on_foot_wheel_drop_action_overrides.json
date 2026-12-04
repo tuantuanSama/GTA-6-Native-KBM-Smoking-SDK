@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "offset": "0x1f98",
+      "action": "INPUT_HUD_QUICK_SELECT_QUICK_USE_RRIGHT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "previous_candidate_sources": [["0x47", 0]],
+      "physical_code": "0x2008",
+      "evidence": "The weapon-wheel RBF at 0x11e94000 and 0x11e77000 uses WheelQuickRight only for backPrompt. Restore the separate Ctrl return route so G dispatches only the two native drop actions in this wheel context. Preserve the original gesture."
+    },
+    {
+      "offset": "0x1fc8",
+      "action": "INPUT_HUD_QUICK_SELECT_DROP_TARGET",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x47",
+      "evidence": "Native target row 57 requests G. The game displays action hash 0xea422238 during the wheel replay. The exact action name matches title enum 784, and the weapon-wheel RBF uses WheelDropTarget for dropPrompt. Only context 0x632df0af directly subscribes to this action."
+    },
+    {
+      "offset": "0x1fd4",
+      "action": "INPUT_HUD_QUICK_SELECT_DROP_TARGET_LOOT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3005", 0]],
+      "physical_code": "0x47",
+      "evidence": "Stock enum 785 is the native loot variant with the same source, gesture and sole wheel context as DropTarget. The weapon-wheel RBF routes dropLootPrompt through WheelDropTargetLoot. Preserve the title's eligibility and target distinction."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "offset": "0x1d58",
+      "action": "INPUT_PHONE_CAMERA",
+      "gesture": "0x9c275d02",
+      "previous_sources": [["0x3000", 0]],
+      "physical_code": "0x26",
+      "evidence": "OnFoot 0xf5a638b9 and phone child 0x282e07df subscribe to both phone actions. Both stock sources are D-pad Up. Share keyboard Up with INPUT_PHONE while preserving the camera action's 250 ms hold."
+    },
+    {
+      "offset": "0x600",
+      "action": "INPUT_SWITCH_CHARACTER",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3008", 0]],
+      "physical_code": "0x49",
+      "evidence": "Left-handed second-step character action. The I key has its own extended-atlas icon and no other binding in the four direct character action groups. The separate Z menu hold is preserved."
+    },
+    {
+      "offset": "0x2970",
+      "action": "INPUT_SWITCH_CHARACTER",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x300b", 0]],
+      "physical_code": "0x49",
+      "evidence": "Standard and experimental second-step character action. Share the new I key with the corresponding left-handed layout record. The separate Z menu hold is preserved."
+    }
+  ]
+}

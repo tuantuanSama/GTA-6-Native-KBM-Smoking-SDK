@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "offset": "0xeb8",
+      "action": "INPUT_PARACHUTE_DEPLOY",
+      "gesture": "0x96d04da8",
+      "previous_sources": [["0x3006", 0]],
+      "physical_code": "0x20",
+      "evidence": "The stock settings diagram at 0x9ef2000 lists PARACHUTE_OPEN as a press in all three layouts. The vehicle workbook row 84 and the existing Space settings glyph agree on Space. The stock action is subscribed directly in 0x5b5d91fd, 0x97c38d5d and 0xa75093ed. Its parent 0x5da2a411 also subscribes to JUMP, which already shares the stock controller source in the experimental and left-handed layouts."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "9d217df2614a561b2ebcb792fa206fe6edddf3c1793c4e629649ab71ba0ca1d6",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "reviewed_profile": {
+    "archive_sha256": "9d217df2614a561b2ebcb792fa206fe6edddf3c1793c4e629649ab71ba0ca1d6",
+    "action_table_sha256": "32b4f855dea0fc482ee77e5c36793b4dbbe2d389f928bd62c51e7322c5577a60",
+    "index_sha256": "5fa4d98f8a1fe5773aa1e3494ea29d0738c68c78844268c520d9680b864952cd"
+  },
+  "actions": [
+    {"action":"INPUT_CINEMATIC_CAM_EXIT", "key":"0x08", "contexts":["0x003e63b8","0x27d8df74","0x8f9c561c","0x913c1546","0x9f0fb819","0xf791597a"],
+     "records":[["0x2b2c","0x96d04da8","0x3002"],["0x3b34","0x96d04da8","0x3008"]],
+     "evidence":"Enum 139; tutorial 0x574c325f and option 0xfcfe5d14 distinguish cinematic exit from generic back. Preserve both of its standard layout records."},
+    {"action":"INPUT_STUNT_JUMP_CANCEL_CINEMATIC_CAMERA", "key":"0x54", "contexts":["0xfd4ccf6d"],
+     "records":[["0x2bf8","0x96d04da8","0x300d"]],
+     "evidence":"Enum 361; tutorial 0x74f8852d and option 0x63f7b8d0 identify the independent cinematic cancel during stunt jumps."},
+    {"action":"INPUT_CINEMATIC_CAM_HOLD", "key":"0x2e", "contexts":["0x913c1546","0xf791597a"],
+     "records":[["0x3d38","0x96d04da8","0x300d"]], "shared_with":["INPUT_CINEMATIC_CAM_CHANGE_SHOT"],
+     "evidence":"Enum 140; both local hashes and option 0x68cacb26 identify holding the cinematic view. Preserve the shared physical source and existing gesture."},
+    {"action":"INPUT_CINEMATIC_CAM_CHANGE_SHOT", "key":"0x2e", "contexts":["0x913c1546","0xf791597a"],
+     "records":[["0x3d2c","0x96d04da8","0x300d"]], "shared_with":["INPUT_CINEMATIC_CAM_HOLD"],
+     "evidence":"Enum 141; both local hashes and option 0x18fe098f identify changing the cinematic shot. Preserve the shared physical source and existing gesture."}
+  ]
+}

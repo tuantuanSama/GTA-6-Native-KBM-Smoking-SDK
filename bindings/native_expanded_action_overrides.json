@@ -1,0 +1,692 @@
+{
+  "records": [
+    {
+      "offset": "0x90",
+      "action": "INPUT_FRONTEND_LS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x48",
+      "evidence": "Localized help explicitly combines frontend left click with frontend right click. H remains independent of J."
+    },
+    {
+      "offset": "0x9c",
+      "action": "INPUT_FRONTEND_RS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0x4a",
+      "evidence": "Localized help references frontend right click alone and with left click. J avoids collision between mouse middle look-behind and frontend right click."
+    },
+    {
+      "offset": "0xd8",
+      "action": "INPUT_FOCUS_CAM",
+      "gesture": "0x672f4642",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0x4c",
+      "evidence": "Localized tutorials lock camera onto a target vehicle or turbine. L avoids menu right stick, look behind, and aiming input."
+    },
+    {
+      "offset": "0x258",
+      "action": "INPUT_INTERACT_LOCKON_STUDY_BINOCULARS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3008",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Three localized binoculars tutorials indicate a held scan. Q is consistent with the project scan target key and does not overlap native action records in its four direct contexts."
+    },
+    {
+      "offset": "0x3f0",
+      "action": "INPUT_DRAW_WEAPON",
+      "gesture": "0xe68a4a98",
+      "previous_sources": [
+        [
+          "0x3009",
+          0
+        ]
+      ],
+      "physical_code": "0x43",
+      "evidence": "Localized setting explains right aim plus draw last equipped weapon. C is unused by co-subscribed actions in this scope."
+    },
+    {
+      "offset": "0x6a8",
+      "action": "INPUT_MINIGAME_ARCADE_HUNTER_WEAPON_NEXT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3008",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Localized Hunter Switch Weapon and only direct stock context 0x21193d88. Q avoids native shoot/aim and X context action."
+    },
+    {
+      "offset": "0x6b4",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3008",
+          0
+        ]
+      ],
+      "physical_code": "0x52",
+      "evidence": "Localized Twinshooter reload and stock contexts 0xa21d5243/0xb8a70c2e. R uses normal reload convention, with INPUT_RELOAD absent from these direct contexts."
+    },
+    {
+      "offset": "0x6d8",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300c",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Chronos Power, stock contexts 0xa21d5243 and 0xb8a70c2e. E is unused with sprint, aim, attack and separate reload/switch controls."
+    },
+    {
+      "offset": "0x6e4",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300b",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Localized Twinshooter Switch Weapon. Q is independent of aim, attack, Shift, F and X in both direct contexts."
+    },
+    {
+      "offset": "0x6f0",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_SPRINT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0xa0",
+      "evidence": "Localized Survivor stamina toggle sprint and direct context 0xc8a2cac4. Shift uses the existing sprint convention and normal sprint is not subscribed in this context."
+    },
+    {
+      "offset": "0xec4",
+      "action": "INPUT_PARACHUTE_SMOKE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3006",
+          0
+        ]
+      ],
+      "physical_code": "0x58",
+      "evidence": "Localized smoke-trail tutorial and stock Parachute context 0x5b5d91fd. X is unused by the other direct parachute action records."
+    },
+    {
+      "offset": "0xef4",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0xc3c59df7",
+      "previous_sources": [
+        [
+          "0x300e",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0xf00",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    },
+    {
+      "offset": "0x114c",
+      "action": "INPUT_DANCE_FLOURISH",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3007",
+          0
+        ]
+      ],
+      "physical_code": "0x48",
+      "evidence": "Localized dance flourish lesson. H is unused among co-subscribed action records."
+    },
+    {
+      "offset": "0x12cc",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0x672f4642",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0x12d8",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0x672f4642",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    },
+    {
+      "offset": "0x13d4",
+      "action": "INPUT_CONTEXT_B",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3005",
+          0
+        ]
+      ],
+      "physical_code": "0x8",
+      "evidence": "Localized Cancel Interact and Back out while inspecting. Backspace is distinct from Ctrl menu cancel in four co-subscribed contexts."
+    },
+    {
+      "offset": "0x1608",
+      "action": "INPUT_FRONTEND_SELECT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300e",
+          0
+        ]
+      ],
+      "physical_code": "0x50",
+      "evidence": "Localized standalone frontend select icon. P is unused in these specific frontend contexts."
+    },
+    {
+      "offset": "0x1704",
+      "action": "INPUT_FRONTEND_DELETE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3007",
+          0
+        ]
+      ],
+      "physical_code": "0x2e",
+      "evidence": "Localized Location Added to Map uses this delete action. Delete is unused in the stock subscribed menu contexts."
+    },
+    {
+      "offset": "0x177c",
+      "action": "INPUT_VEH_DROP_PROJECTILE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3006",
+          0
+        ]
+      ],
+      "physical_code": "0x47",
+      "evidence": "Localized plane cargo drop tutorial and dedicated contexts 0x48e3a629/0x6125abba. G avoids primary projectile or weapon input."
+    },
+    {
+      "offset": "0x17f4",
+      "action": "INPUT_WEAPON_SPECIAL",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3000",
+          0
+        ]
+      ],
+      "physical_code": "0x55",
+      "evidence": "Localized toggle while aiming. U avoids aiming, firing, reload, special ability, target tag and other dedicated bindings."
+    },
+    {
+      "offset": "0x180c",
+      "action": "INPUT_WEAPON_SPECIAL_THREE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3003",
+          0
+        ]
+      ],
+      "physical_code": "0x4e",
+      "evidence": "Localized hold to toggle night-vision goggles. N is unused in stock co-subscribed action records."
+    },
+    {
+      "offset": "0x195c",
+      "action": "INPUT_SCRIPT_LT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3009",
+          0
+        ]
+      ],
+      "physical_code": "0x4a",
+      "evidence": "Localized task LT uses include drill pressure and holding both triggers to breathe or secure a failsafe. J is separate from K and existing mouse aim/fire. Keyboard gives full-value input, so partial pressure is not established."
+    },
+    {
+      "offset": "0x1968",
+      "action": "INPUT_SCRIPT_RT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300c",
+          0
+        ]
+      ],
+      "physical_code": "0x4b",
+      "evidence": "Localized task RT uses include drill pressure and holding both triggers to breathe or secure a failsafe. K is separate from J and existing mouse aim/fire. Keyboard gives full-value input, so partial pressure is not established."
+    },
+    {
+      "offset": "0x1aac",
+      "action": "INPUT_MINIGAME_FISHING_MANUAL_REEL_IN",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3007",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized hold or repeatedly tap reel-in and sole direct context 0xe12bdd1b. X was an old candidate, but already triggers negative interaction here. E has no direct or explicitly allowed action collision."
+    },
+    {
+      "offset": "0x1b24",
+      "action": "INPUT_RACE_RESPAWN",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300e",
+          0
+        ]
+      ],
+      "physical_code": "0x52",
+      "evidence": "Localized hold to reposition and separate stock race action in contexts 0x97c38d5d/0xd05cfe46. R is distinct from quit and boost."
+    },
+    {
+      "offset": "0x1b30",
+      "action": "INPUT_RACE_QUIT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3004",
+          0
+        ]
+      ],
+      "physical_code": "0x58",
+      "evidence": "Localized hold to forfeit and stock race contexts 0x97c38d5d/0xd05cfe46. X is unused by co-subscribed action records. Hold behavior remains with existing title gameplay logic."
+    },
+    {
+      "offset": "0x1c68",
+      "action": "INPUT_NEXT_CAMERA",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3007",
+          0
+        ]
+      ],
+      "physical_code": "0x56",
+      "evidence": "Localized first-person camera tutorial pairs Down with this action. V is a separate camera key and unused by co-subscribed actions."
+    },
+    {
+      "offset": "0x1cb0",
+      "action": "INPUT_CINEMATIC_CAM",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300f",
+          0
+        ]
+      ],
+      "physical_code": "0x42",
+      "evidence": "Cinematic transition tutorial pairs Down with this action. B is an unused key in the original subscribed contexts and the native modified records."
+    },
+    {
+      "offset": "0x1de8",
+      "action": "INPUT_TAG_TARGET",
+      "gesture": "0xac1d2ebd",
+      "previous_sources": [
+        [
+          "0x3001",
+          0
+        ]
+      ],
+      "physical_code": "0x54",
+      "evidence": "Localized enemy-tagging tutorial. T is unused among directly co-subscribed action records."
+    },
+    {
+      "offset": "0x1eb4",
+      "action": "INPUT_MINIGAME_ARCADE_HUNTER_WEAPON_NEXT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300b",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Localized Hunter Switch Weapon and only direct stock context 0x21193d88. Q avoids native shoot/aim and X context action."
+    },
+    {
+      "offset": "0x1ed8",
+      "action": "INPUT_MINIGAME_ARCADE_PAUSE",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300e",
+          0
+        ]
+      ],
+      "physical_code": "0x50",
+      "evidence": "Localized pause arcade or console game and shared arcade context 0x31a0baf6. Escape already drives frontend pause in this context, so P is independent."
+    },
+    {
+      "offset": "0x2274",
+      "action": "INPUT_DANCE_FLOURISH",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3004",
+          0
+        ]
+      ],
+      "physical_code": "0x48",
+      "evidence": "Localized dance flourish lesson. H is unused among co-subscribed action records."
+    },
+    {
+      "offset": "0x23f4",
+      "action": "INPUT_FRONTEND_LS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0x48",
+      "evidence": "Localized help explicitly combines frontend left click with frontend right click. H remains independent of J."
+    },
+    {
+      "offset": "0x2400",
+      "action": "INPUT_FRONTEND_RS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x4a",
+      "evidence": "Localized help references frontend right click alone and with left click. J avoids collision between mouse middle look-behind and frontend right click."
+    },
+    {
+      "offset": "0x243c",
+      "action": "INPUT_FOCUS_CAM",
+      "gesture": "0x672f4642",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x4c",
+      "evidence": "Localized tutorials lock camera onto a target vehicle or turbine. L avoids menu right stick, look behind, and aiming input."
+    },
+    {
+      "offset": "0x25bc",
+      "action": "INPUT_INTERACT_LOCKON_STUDY_BINOCULARS",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300b",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Three localized binoculars tutorials indicate a held scan. Q is consistent with the project scan target key and does not overlap native action records in its four direct contexts."
+    },
+    {
+      "offset": "0x2760",
+      "action": "INPUT_DRAW_WEAPON",
+      "gesture": "0xe68a4a98",
+      "previous_sources": [
+        [
+          "0x300c",
+          0
+        ]
+      ],
+      "physical_code": "0x43",
+      "evidence": "Localized setting explains right aim plus draw last equipped weapon. C is unused by co-subscribed actions in this scope."
+    },
+    {
+      "offset": "0x2a30",
+      "action": "INPUT_MINIGAME_ARCADE_HUNTER_WEAPON_NEXT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300b",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Localized Hunter Switch Weapon and only direct stock context 0x21193d88. Q avoids native shoot/aim and X context action."
+    },
+    {
+      "offset": "0x2a3c",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300b",
+          0
+        ]
+      ],
+      "physical_code": "0x52",
+      "evidence": "Localized Twinshooter reload and stock contexts 0xa21d5243/0xb8a70c2e. R uses normal reload convention, with INPUT_RELOAD absent from these direct contexts."
+    },
+    {
+      "offset": "0x2a48",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3009",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Chronos Power, stock contexts 0xa21d5243 and 0xb8a70c2e. E is unused with sprint, aim, attack and separate reload/switch controls."
+    },
+    {
+      "offset": "0x2a54",
+      "action": "INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x3008",
+          0
+        ]
+      ],
+      "physical_code": "0x51",
+      "evidence": "Localized Twinshooter Switch Weapon. Q is independent of aim, attack, Shift, F and X in both direct contexts."
+    },
+    {
+      "offset": "0x2a84",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_SPRINT",
+      "gesture": "0x96d04da8",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ]
+      ],
+      "physical_code": "0xa0",
+      "evidence": "Localized Survivor stamina toggle sprint and direct context 0xc8a2cac4. Shift uses the existing sprint convention and normal sprint is not subscribed in this context."
+    },
+    {
+      "offset": "0x2dc0",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0x54631318",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0x2dcc",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0x54631318",
+      "previous_sources": [
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    },
+    {
+      "offset": "0x2f88",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0x2f94",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    },
+    {
+      "offset": "0x2fb8",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0xc3c59df7",
+      "previous_sources": [
+        [
+          "0x300e",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0x2fc4",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    },
+    {
+      "offset": "0x34f8",
+      "action": "INPUT_SPECIAL_ABILITY",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x59",
+      "evidence": "Localized focus, slow-time and task highlight tutorials use this original ability. Y is unused among co-subscribed native records. Preserve all original per-layout gesture definitions."
+    },
+    {
+      "offset": "0x3504",
+      "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT",
+      "gesture": "0xfbe1582a",
+      "previous_sources": [
+        [
+          "0x300a",
+          0
+        ],
+        [
+          "0x300d",
+          0
+        ]
+      ],
+      "physical_code": "0x45",
+      "evidence": "Localized Survivor Use Med Kit and direct context 0xc8a2cac4. E is unused by co-subscribed action records. Preserve each stock gesture on the key, including records formerly using both stick clicks."
+    }
+  ],
+  "verification": "Stock action hash, record offset, full original input chain and gesture read back. Keyboard choices are desktop defaults after comparing directly co-subscribed native action codes and are pending gameplay verification."
+}

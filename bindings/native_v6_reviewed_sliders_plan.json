@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "e158e4d5140ac45767e254120b66535a6b8dace7f2e993bfe1430df1fc56c467",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "e158e4d5140ac45767e254120b66535a6b8dace7f2e993bfe1430df1fc56c467",
+    "action_table_sha256": "a54518cbf89ffbc65b53499136054f1f139733f60ca80521f6401f1bf510f2d3",
+    "index_sha256": "82e3e9b9d9761bdc1fc1563f915971df25edaff57716df4ffd73e25fa47cf662"
+  },
+  "actions": [
+    {"action":"INPUT_GAME_MENU_DECREASE_SLIDER", "key":"0x4a", "contexts":["0xe1b6886f"],
+     "records":[["0x2388","0xdf2290a9","0x3003"]], "evidence":"Enum 459 and both local hashes identify decreasing the selected photo-mode slider. Keep generic menu navigation and amount selection unchanged."},
+    {"action":"INPUT_GAME_MENU_INCREASE_SLIDER", "key":"0x4c", "contexts":["0xe1b6886f"],
+     "records":[["0x237c","0xdf2290a9","0x3001"]], "evidence":"Enum 458 and both local hashes identify increasing the selected photo-mode slider. Preserve the original repeat gesture and ordinary arrows."}
+  ]
+}

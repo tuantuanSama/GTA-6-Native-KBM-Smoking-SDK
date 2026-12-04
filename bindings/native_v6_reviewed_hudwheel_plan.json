@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "14506af0e7103255120ffcddacb5654effe8f7d06afe8f6bb5ce5e1865dc4770",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "14506af0e7103255120ffcddacb5654effe8f7d06afe8f6bb5ce5e1865dc4770",
+    "action_table_sha256": "88a255ce47ff6a833942e7920910ea176aef6c8c22358278b1b1403e2b12bc2e",
+    "index_sha256": "9ba3afeafa50450a25a876cb305d6286e77cf1f99c242dfd69370c97c10f242e"
+  },
+  "actions": [
+    {"action":"INPUT_HUD_QUICK_SELECT_AUDIO_VOLUME_INCREASE", "key":"0x26", "contexts":["0x2fa3a5a7"],
+     "records":[["0x4278","0x96d04da8","0x300b"]], "evidence":"Enum 826; the local name and secondary hash resolve to volume increase in the audio quick-select context."},
+    {"action":"INPUT_HUD_QUICK_SELECT_AUDIO_VOLUME_DECREASE", "key":"0x28", "contexts":["0x2fa3a5a7"],
+     "records":[["0x426c","0x96d04da8","0x3008"]], "evidence":"Enum 825; the local name and secondary hash resolve to volume decrease in the audio quick-select context."},
+    {"action":"INPUT_HUD_QUICK_SELECT_TRAY_LEFT", "key":"0x25", "contexts":["0x632df0af"],
+     "records":[["0x2e80","0x96d04da8","0x3003"]], "evidence":"Enum 791; the wheel-specific left-tray action matches both local hashes. No general navigation record is changed."},
+    {"action":"INPUT_HUD_QUICK_SELECT_TRAY_RIGHT", "key":"0x27", "contexts":["0x632df0af"],
+     "records":[["0x2e8c","0x96d04da8","0x3001"]], "evidence":"Enum 792; the wheel-specific right-tray action matches both local hashes. No general navigation record is changed."},
+    {"action":"INPUT_HUD_QUICK_SELECT_CHANGE_AMMO", "key":"0x52", "contexts":["0x632df0af"],
+     "records":[["0x2e50","0x96d04da8","0x3006"]], "evidence":"Enum 786; this action resolves to changing the ammo type within quick-select only."},
+    {"action":"INPUT_HUD_QUICK_SELECT_TOGGLE_FLASHLIGHT", "key":"0x48", "contexts":["0x632df0af"],
+     "records":[["0x2e5c","0x96d04da8","0x3000"]], "evidence":"Enum 787; this action resolves to toggling the flashlight within quick-select only."}
+  ]
+}

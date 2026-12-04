@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "9443102d769a5e4a6e2e97c8b9fb5619560eccb48a4e2b548421959cea348c41",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "9443102d769a5e4a6e2e97c8b9fb5619560eccb48a4e2b548421959cea348c41",
+    "action_table_sha256": "df8ef985061f73bba91a5b821aa2577ed935fb24bf8ed57ad29b3c6ff67f3c83",
+    "index_sha256": "ab660ab38000326335d782890deb66bc9050af3a5919dcd446609d4c20baa7fb"
+  },
+  "actions": [
+    {"action":"INPUTHC_0x59e9dc49", "key":"0x08", "contexts":["0x376b7fd9"],
+     "records":[["0x2bbc","0x96d04da8","0x3000"]],
+     "evidence":"Enum 57; the street-race meetup script consumes the press to end its active scripted camera and return to gameplay."},
+    {"action":"INPUTHC_0xb0141808", "key":"0x20", "contexts":["0x4c3e62d7"],
+     "records":[["0x2c94","0x96d04da8","0x3006"]],
+     "evidence":"Enum 802; the partner free-roam introduction state checks this input and advances from the partner-driver choice to entering the vehicle."},
+    {"action":"INPUTHC_0xed3bb0ff", "key":"0x42", "contexts":["0xc543aa59","0xcfc482fe"],
+     "records":[["0x2f04","0x96d04da8","0x3005"]],
+     "evidence":"Enum 839; the mission script reads the press while viewing the phone message, stops the animation and advances its state."}
+  ]
+}
