@@ -1,0 +1,699 @@
+{
+  "archive_sha256": "abe05e11c8dfad7077fc49e59a3d58eb0a68dc242d1652f0540f20799ab03cd9",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "installed_profile": {
+    "archive_sha256": "2ba9189af706ded09b26926128b0b0f002c91803e057e4d76e19fc3c46938845",
+    "action_table_sha256": "d7f96351e92e62874c601f678616a65fb06822edece1dff1e9fe6200efdb46c2",
+    "index_sources": [
+      {
+        "action": "INPUT_CONTEXT",
+        "physical_code": "0x2011"
+      },
+      {
+        "action": "INPUT_ENTER",
+        "physical_code": "0x2012"
+      },
+      {
+        "action": "INPUT_VEH_EXIT",
+        "physical_code": "0x2012"
+      },
+      {
+        "action": "INPUT_AMBIENT_INSPECT",
+        "physical_code": "0x2016"
+      },
+      {
+        "action": "INPUT_VEH_ACCELERATE",
+        "physical_code": "0x2017"
+      },
+      {
+        "action": "INPUT_VEH_CAR_ACCELERATE",
+        "physical_code": "0x2017"
+      },
+      {
+        "action": "INPUT_VEH_BRAKE",
+        "physical_code": "0x2018"
+      },
+      {
+        "action": "INPUT_VEH_CAR_BRAKE",
+        "physical_code": "0x2018"
+      },
+      {
+        "action": "INPUT_VEH_HANDBRAKE",
+        "physical_code": "0x2019"
+      },
+      {
+        "action": "INPUT_VEH_HORN",
+        "physical_code": "0x201a"
+      }
+    ],
+    "fallback_rows": [
+      [
+        "INPUT_AMBIENT_INSPECT",
+        "0x2016",
+        "0x49"
+      ],
+      [
+        "INPUT_VEH_ACCELERATE",
+        "0x2017",
+        "0x57"
+      ],
+      [
+        "INPUT_VEH_CAR_ACCELERATE",
+        "0x2017",
+        "0x57"
+      ],
+      [
+        "INPUT_VEH_BRAKE",
+        "0x2018",
+        "0x53"
+      ],
+      [
+        "INPUT_VEH_CAR_BRAKE",
+        "0x2018",
+        "0x53"
+      ],
+      [
+        "INPUT_VEH_HANDBRAKE",
+        "0x2019",
+        "0x20"
+      ],
+      [
+        "INPUT_VEH_HORN",
+        "0x201a",
+        "0xa2"
+      ]
+    ]
+  },
+  "reviewed_profile": {
+    "archive_sha256": "abe05e11c8dfad7077fc49e59a3d58eb0a68dc242d1652f0540f20799ab03cd9",
+    "action_table_sha256": "5a4f7c14f24ac472807aeca020a0da4f70b5547a3a6ec83acc3f41aee3ae01ba",
+    "index_sha256": "0eda96822f80861d0ffc71af35e27b209072bcd33a9222f6f7e96c82ff479791",
+    "prior_fixed_and_private_sources": [
+      {
+        "action": "INPUT_LADDER_SLIDE",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0x1fea780a",
+        "physical_code": "0x55"
+      },
+      {
+        "action": "INPUTHC_0xc231bb0f",
+        "physical_code": "0x201b"
+      },
+      {
+        "action": "INPUTHC_0x28ca46bf",
+        "physical_code": "0x201c"
+      },
+      {
+        "action": "INPUT_VEH_DRIVE_ASSIST",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUTHC_0x5e38baeb",
+        "physical_code": "0x58"
+      },
+      {
+        "action": "INPUTHC_0x18d32fbe",
+        "physical_code": "0x58"
+      },
+      {
+        "action": "INPUTHC_0x085e9ac1",
+        "physical_code": "0x20"
+      },
+      {
+        "action": "INPUTHC_0x72e56985",
+        "physical_code": "0x20"
+      },
+      {
+        "action": "INPUT_MINIGAME_BARBECUE_PRESS",
+        "physical_code": "0x58"
+      },
+      {
+        "action": "INPUT_MINIGAME_BARBECUE_FLOURISH",
+        "physical_code": "0x59"
+      },
+      {
+        "action": "INPUT_MINIGAME_BARBECUE_SERVE",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_MINIGAME_POOL_SET_CUE_BALL_POSITION",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUT_MINIGAME_POOL_RESET_SPIN",
+        "physical_code": "0x52"
+      },
+      {
+        "action": "INPUTHC_0x83a3cd53",
+        "physical_code": "0x54"
+      },
+      {
+        "action": "INPUTHC_0xb727b129",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUTHC_0xe4fba92e",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUT_VEH_SHUFFLE",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUTHC_0x7d7cf35a",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUT_PICKUP_CARRIABLE",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0xf45318fb",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUT_SHOP_CHANGE_CURRENCY",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUTHC_0x088cf0eb",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0x7358e790",
+        "physical_code": "0x27"
+      },
+      {
+        "action": "INPUTHC_0xea083a83",
+        "physical_code": "0x59"
+      },
+      {
+        "action": "INPUTHC_0x6951805b",
+        "physical_code": "0x50"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_RESET_CAST",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_RELEASE_FISH",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_KEEP_FISH",
+        "physical_code": "0x46"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_MANUAL_REEL_OUT_MODIFER",
+        "physical_code": "0x46"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_QUICK_EQUIP",
+        "physical_code": "0x51"
+      },
+      {
+        "action": "INPUT_MINIGAME_FISHING_CHANGE_LURE",
+        "physical_code": "0x59"
+      },
+      {
+        "action": "INPUT_MINIGAME_QUIT",
+        "physical_code": "0x2e"
+      },
+      {
+        "action": "INPUT_MINIGAME_ARCADE_BEAT_EM_UP_PICKUP",
+        "physical_code": "0x45"
+      },
+      {
+        "action": "INPUT_MINIGAME_ARCADE_BEAT_EM_UP_DROP",
+        "physical_code": "0x45"
+      },
+      {
+        "action": "INPUT_MINIGAME_ARCADE_BEAT_EM_UP_DEFEND",
+        "physical_code": "0x47"
+      },
+      {
+        "action": "INPUT_MINIGAME_ARCADE_SURVIVOR_PICKUP",
+        "physical_code": "0x46"
+      },
+      {
+        "action": "INPUT_EMOTE_DANCE",
+        "physical_code": "0x5a"
+      },
+      {
+        "action": "INPUT_DANCE_LOCK_STATE",
+        "physical_code": "0x47"
+      },
+      {
+        "action": "INPUT_DANCE_MOVE_A",
+        "physical_code": "0x47"
+      },
+      {
+        "action": "INPUT_DANCE_MOVE_C",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUT_DANCE_MOVE_D",
+        "physical_code": "0x51"
+      },
+      {
+        "action": "INPUT_DANCE_MOVE_E",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_VEH_BOAT_STRAFE",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUT_VEH_BOAT_STRAFE_LEFT",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUT_VEH_BOAT_STRAFE_RIGHT",
+        "physical_code": "0x27"
+      },
+      {
+        "action": "INPUT_VEH_HELI_STRAFE",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUT_CINEMATIC_CAM_EXIT",
+        "physical_code": "0x08"
+      },
+      {
+        "action": "INPUT_STUNT_JUMP_CANCEL_CINEMATIC_CAMERA",
+        "physical_code": "0x54"
+      },
+      {
+        "action": "INPUT_CINEMATIC_CAM_HOLD",
+        "physical_code": "0x2e"
+      },
+      {
+        "action": "INPUT_CINEMATIC_CAM_CHANGE_SHOT",
+        "physical_code": "0x2e"
+      },
+      {
+        "action": "INPUTHC_0x208e9128",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0xb81a7688",
+        "physical_code": "0x51"
+      },
+      {
+        "action": "INPUTHC_0xf3b879f1",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0x52be9169",
+        "physical_code": "0x27"
+      },
+      {
+        "action": "INPUTHC_0x7851fb31",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUT_SPORTS_ALTERNATE_ATTACK",
+        "physical_code": "0x20"
+      },
+      {
+        "action": "INPUTHC_0xe5840c9c",
+        "physical_code": "0x2e"
+      },
+      {
+        "action": "INPUTHC_0x59e9dc49",
+        "physical_code": "0x08"
+      },
+      {
+        "action": "INPUTHC_0xb0141808",
+        "physical_code": "0x20"
+      },
+      {
+        "action": "INPUTHC_0xed3bb0ff",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUTHC_0xe288acc5",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUTHC_0x419eb3f7",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_AUDIO_VOLUME_INCREASE",
+        "physical_code": "0x26"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_AUDIO_VOLUME_DECREASE",
+        "physical_code": "0x28"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_TRAY_LEFT",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_TRAY_RIGHT",
+        "physical_code": "0x27"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_CHANGE_AMMO",
+        "physical_code": "0x52"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_TOGGLE_FLASHLIGHT",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUT_POI_CARD_SWAP",
+        "physical_code": "0x58"
+      },
+      {
+        "action": "INPUT_REGULAR_RADAR",
+        "physical_code": "0x4e"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_ENTER_MODIFY_MODE",
+        "physical_code": "0x49"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_STOW_TARGET",
+        "physical_code": "0x59"
+      },
+      {
+        "action": "INPUTHC_0xcc3e622d",
+        "physical_code": "0x52"
+      },
+      {
+        "action": "INPUTHC_0x096672b2",
+        "physical_code": "0x25"
+      },
+      {
+        "action": "INPUTHC_0x841ef93b",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_GAME_MENU_DECREASE_SLIDER",
+        "physical_code": "0x4a"
+      },
+      {
+        "action": "INPUT_GAME_MENU_INCREASE_SLIDER",
+        "physical_code": "0x4c"
+      },
+      {
+        "action": "INPUT_OPEN_EMOTE_WHEEL",
+        "physical_code": "0x28"
+      },
+      {
+        "action": "INPUT_EMOTE_GROUP_LINK",
+        "physical_code": "0x50"
+      },
+      {
+        "action": "INPUT_EMOTE_TAUNT",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUT_EMOTE_GREET",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUT_EMOTE_COMM",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUT_VEH_TRAIN_DECOUPLE",
+        "physical_code": "0x27"
+      },
+      {
+        "action": "INPUTHC_0xeadf6a33",
+        "physical_code": "0x43"
+      },
+      {
+        "action": "INPUTHC_0xda3b1676",
+        "physical_code": "0x50"
+      },
+      {
+        "action": "INPUT_GAME_MENU_DECREASE_AMOUNT",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_GAME_MENU_INCREASE_AMOUNT",
+        "physical_code": "0x50"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_EXIT_MODIFY_MODE",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_AUDIO_PLAY_PAUSE",
+        "physical_code": "0x59"
+      },
+      {
+        "action": "INPUT_VEH_HEADLIGHT_NEXT",
+        "physical_code": "0x48"
+      },
+      {
+        "action": "INPUT_ITEM_HAND_SWAP",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUT_VEH_NEXT_RADIO",
+        "physical_code": "0x54"
+      },
+      {
+        "action": "INPUT_VEH_RADIO_ON_OFF",
+        "physical_code": "0x54"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_TOGGLE_SUPPRESSOR",
+        "physical_code": "0x55"
+      },
+      {
+        "action": "INPUT_HUD_QUICK_SELECT_TOGGLE_STATS",
+        "physical_code": "0x56"
+      },
+      {
+        "action": "INPUTHC_0xcfd5fc77",
+        "physical_code": "0x42"
+      },
+      {
+        "action": "INPUTHC_0x73ae2036",
+        "physical_code": "0x52"
+      }
+    ]
+  },
+  "source_keys": {
+    "0x2004": [
+      "0x41",
+      "0x44"
+    ],
+    "0x2005": [
+      "0x53",
+      "0x57"
+    ],
+    "0x2006": [
+      "0x20",
+      "0xa2"
+    ],
+    "0x2007": [
+      "0xd",
+      "0x20"
+    ],
+    "0x2008": [
+      "0xa2",
+      "0xa3"
+    ],
+    "0x200b": [
+      "0xc0"
+    ],
+    "0x200c": [
+      "0x9"
+    ],
+    "0x200d": [
+      "0x52",
+      "0x58"
+    ],
+    "0x200e": [
+      "0x52",
+      "0x58"
+    ],
+    "0x200f": [
+      "0xa0"
+    ],
+    "0x2011": [
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2012": [
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2013": [
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2014": [
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2015": [
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2016": [
+      "0x49",
+      "0x46",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2017": [
+      "0x57",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2018": [
+      "0x53",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x2019": [
+      "0x20",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x201a": [
+      "0xa2",
+      "0x45",
+      "0x47",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e",
+      "0x55"
+    ],
+    "0x201b": [
+      "0x42",
+      "0x4a",
+      "0x4b",
+      "0x4c"
+    ],
+    "0x201c": [
+      "0x50",
+      "0x4a",
+      "0x4b",
+      "0x4c"
+    ],
+    "0x201d": [
+      "0x55",
+      "0x4a",
+      "0x4b",
+      "0x4c",
+      "0x4e"
+    ],
+    "0x201e": [
+      "0x56",
+      "0x4d",
+      "0x4e",
+      "0x54",
+      "0x5a"
+    ]
+  },
+  "actions": [
+    {
+      "action": "INPUT_WEAPON_SUB_ACTION",
+      "key": "0x58",
+      "contexts": [
+        "0xad99af6e"
+      ],
+      "records": [
+        [
+          "0x3a50",
+          "0xa2280bf7",
+          "0x300b"
+        ]
+      ],
+      "evidence": "Gas can tutorial 0x9f8e03cc explicitly requires holding INPUT_WEAPON_SUB_ACTION to pour fuel. Preserve native 0xa2280bf7 hold gesture, all subscriptions and allow/deny restrictions. Reviewed saved files contain no final consumer path or gameplay validation."
+    },
+    {
+      "action": "INPUT_VEH_AUTODRIVE_TOGGLE",
+      "key": "0x43",
+      "contexts": [
+        "0x7437783c"
+      ],
+      "records": [
+        [
+          "0x4b24",
+          "0x96d04da8",
+          "0x3007"
+        ]
+      ],
+      "evidence": "Tutorial 0x68dd37e3: while using Cinematic Camera in a vehicle, hold to ENABLE Auto Drive toward a destination. Preserve stock 0x96d04da8; the hold threshold and its consuming path remain unresolved. Disable/toggle-back and general driving are unverified. Keep all subscriptions and allow/deny restrictions."
+    }
+  ],
+  "action_group_packing": {
+    "swaps": [
+      [
+        "0x3e64585d",
+        "0x9158b43f"
+      ],
+      [
+        "0xcda821a6",
+        "0xdee0a6f3"
+      ]
+    ],
+    "expected_psin_sha256": "f4676f372ad0b79b38d2748b49a2bd922acc4274207cbe80e898ae1db087eb27"
+  }
+}

@@ -1,6 +1,6 @@
 //! Workbench views, drawn at the swap chain's output resolution.
 use super::{Host, HostList, font::colours, menu::{Buffers, UPLOADS, focused, menu_zh}, workbench_art};
-use victory_core::{context_hotkey::{self as hot, PANEL_OPEN, PANEL_RIM, PANEL_ROWS, LINE_H, PanelLayout}, context_ui::{self, Entry, Layer, Nav, Page, Seat, Target}, drive_keys, native_keys, reviewed_keys, script_hud};
+use victory_core::{context_hotkey::{self as hot, PANEL_OPEN, PANEL_RIM, PANEL_ROWS, LINE_H, PanelLayout}, context_ui::{self, Entry, Layer, Nav, Page, Seat, Target}, drive_keys, native_keys, reviewed_keys, wheel_keys, script_hud};
 use windows::Win32::Graphics::{Direct3D12::ID3D12Resource, Dxgi::Common::{DXGI_FORMAT, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB}};
 use std::sync::OnceLock;
 
@@ -129,6 +129,10 @@ struct View {
     road: [u8; 4],
     reviewed: Option<[u8; 2]>,
     reviewed_offers: [bool; 2],
+    wheel: Option<[u8; 2]>,
+    wheel_offers: [bool; 2],
+    wheel_pending: bool,
+    wheel_save: wheel_keys::SaveStatus,
     pending: bool,
     seen: [Option<hot::SeenPrompt>; 4],
     seat: Seat,
@@ -195,7 +199,51 @@ impl View {
         out.push(Row::new(hint, Style::Quiet, Target::None));
         out.push(Row::new("返回列表", Style::Item, Target::Back));
     }
+    fn wheel_save_hint(&self) -> &'static str {
+        use wheel_keys::SaveStatus;
+        match (self.wheel_pending, self.wheel_save) {
+            (_, SaveStatus::Unchanged) => "",
+            (true, SaveStatus::Saving) => "松开按键后应用 · 正在保存",
+            (true, SaveStatus::Saved) => "已保存，松开按键后应用",
+            (true, SaveStatus::Failed) => "未保存，松开按键后当次生效",
+            (false, SaveStatus::Saving) => "当次已生效，正在保存",
+            (false, SaveStatus::Saved) => "新键已生效并已保存",
+            (false, SaveStatus::Failed) => "当次已生效但未保存",
+        }
+    }
+    fn detail_wheel(&self, out: &mut Vec<Row>, slot: u8, key: u8) {
+        let active = self.layer == Layer::Wheel && self.wheel_offers[usize::from(slot)];
+        let edit = active && context_ui::wheel_capture() == Some(slot);
+        let hash = wheel_keys::ACTIONS[usize::from(slot)];
+        let fallback = ["切换消音器", "切换详细数据"][usize::from(slot)];
+        out.push(Row::new("装备轮盘", Style::Tag, Target::None).right(if active { "当前可改" } else { "动作详情" }));
+        out.push(Row::new(hot::action_info(hash).map_or(fallback, |i| i.name.as_str()), Style::Item, Target::None));
+        out.push(Row::new("按场景独立绑定", Style::Quiet, Target::None));
+        out.push(Row::new("当前键帽", Style::Caps, Target::None).caps(vec![drive_keys::cap(key)]));
+        if active {
+            out.push(Row::new(if edit { "正在等待新键" } else { "改键" }, Style::Primary, Target::WheelEdit(slot)).right("Enter"));
+        } else {
+            out.push(Row::new("轮盘中出现此操作时可改键", Style::Quiet, Target::None));
+        }
+        let hint = match (edit, context_ui::wheel_result(), self.wheel_pending) {
+            (true, 2, _) => "此键不可用，请使用下方列出的键",
+            (true, 3, _) => "与另一个绑定冲突",
+            (true, _, _) if slot == 0 => "原键 U 或 J / K / L / N",
+            (true, _, _) => "原键 V 或 M / N / T / Z",
+            (false, _, _) if self.wheel_save != wheel_keys::SaveStatus::Unchanged => self.wheel_save_hint(),
+            (false, 1, true) => "松开按键后应用",
+            (false, 1, false) => "新键已生效",
+            _ => "点击「改键」才会捕获新键",
+        };
+        out.push(Row::new(hint, Style::Quiet, Target::None));
+        out.push(Row::new("返回列表", Style::Item, Target::Back).right("← / Backspace"));
+    }
     fn detail(&self, out: &mut Vec<Row>, entry: Entry) {
+        let hash = match entry { Entry::Catalog(h) => h, Entry::Seen(p) => p.action_hash(), Entry::Hud(p) => p.id, _ => 0 };
+        if let (Some(keys), Some(slot)) = (self.wheel, wheel_keys::action_slot(hash)) {
+            self.detail_wheel(out, slot, keys[usize::from(slot)]);
+            return;
+        }
         if let Entry::Hud(prompt) = entry {
             let info = script_hud::action(prompt.id);
             let source = match prompt.route { script_hud::Route::Text => "脚本 HUD", script_hud::Route::Meter => "脚本仪表" };
@@ -277,6 +325,15 @@ impl View {
     }
     fn current_entries(&self) -> Vec<Row> {
         let mut out: Vec<Row> = menu_guides(self.layer).iter().map(|&guide| guide.row()).collect();
+        if let Some(keys) = self.wheel {
+            for (slot, &key) in keys.iter().enumerate().filter(|(slot, _)| self.wheel_offers[*slot]) {
+                let hash = wheel_keys::ACTIONS[slot];
+                let fallback = ["切换消音器", "切换详细数据"][slot];
+                let title = hot::action_info(hash).map_or(fallback, |i| i.name.as_str());
+                out.push(Row::new(shorten(title, 18), Style::Item, Target::Detail(Entry::Catalog(hash)))
+                    .caps(vec![drive_keys::cap(key)]).right("详情"));
+            }
+        }
         if let Some(keys) = self.reviewed {
             for (slot, &key) in keys.iter().enumerate().filter(|(slot, _)| self.reviewed_offers[*slot]) {
                 let hash = reviewed_keys::ACTIONS[slot];
@@ -311,6 +368,8 @@ impl View {
             }
         }
         for &prompt in self.hud.iter().flatten() {
+            if self.wheel.is_some() && wheel_keys::action_slot(prompt.id)
+                .is_some_and(|i| self.wheel_offers[usize::from(i)]) { continue; }
             let duplicate = prompt.route == script_hud::Route::Text && self.hud.iter().flatten()
                 .any(|p| p.id == prompt.id && p.route == script_hud::Route::Meter);
             if duplicate { continue; }
@@ -319,6 +378,8 @@ impl View {
                 .caps(hud_caps(prompt)).right(match prompt.route {script_hud::Route::Text => "脚本 HUD", script_hud::Route::Meter => "脚本仪表"}));
         }
         for p in self.seen.iter().flatten() {
+            if self.wheel.is_some() && wheel_keys::action_slot(p.action_hash())
+                .is_some_and(|i| self.wheel_offers[usize::from(i)]) { continue; }
             if self.reviewed.is_some() && reviewed_keys::action_slot(p.action_hash())
                 .is_some_and(|i| self.reviewed_offers[usize::from(i)]) { continue; }
             if p.label().is_empty() && self.hud.iter().flatten().any(|a| a.id == p.action_hash()) { continue; }
@@ -379,7 +440,10 @@ impl View {
             } else { rows.push(Row::new("选择一项查看键帽与改键", Style::Quiet, Target::None)); }
         }
         rows.push(Row::new("关闭面板", Style::Item, Target::Close).right("Esc / 鼠标侧键"));
-        rows.push(Row::new("↑ ↓ 选择   ← → 切页   Enter 确认   Backspace 返回", Style::Footer, Target::None));
+        let footer = if self.wheel_save == wheel_keys::SaveStatus::Failed {
+            format!("轮盘改键：{}", self.wheel_save_hint())
+        } else { "↑ ↓ 选择   ← → 切页   Enter 确认   Backspace 返回".to_owned() };
+        rows.push(Row::new(footer, Style::Footer, Target::None));
         let mut index = self.nav.row;
         if rows.get(index).is_none_or(|r| r.target == Target::None) {
             index = rows.iter().enumerate().skip(3).find(|(_, r)| r.target != Target::None).map_or(1, |(i, _)| i);
@@ -409,7 +473,9 @@ impl ContextPanel {
             keys: [interact, vehicle, vehicle, native_keys::world_key().unwrap_or(0), native_keys::examine_key()],
             road: drive_keys::current(), reviewed: reviewed_keys::enabled().then(|| std::array::from_fn(|i| reviewed_keys::key(i, true))),
             reviewed_offers: std::array::from_fn(|i| reviewed_keys::offered(i as u8)),
-            pending: native_keys::pending() || drive_keys::pending() || reviewed_keys::pending(), seen: hot::observed_prompts(), seat: context_ui::seat(), layer: context_ui::layer(), workout: hot::workout_state(), hud: script_hud::snapshot() };
+            wheel: wheel_keys::enabled().then(wheel_keys::current), wheel_offers: std::array::from_fn(|i| wheel_keys::offered(i as u8)),
+            wheel_pending: wheel_keys::pending(), wheel_save: wheel_keys::save_status(),
+            pending: native_keys::pending() || drive_keys::pending() || reviewed_keys::pending() || wheel_keys::pending(), seen: hot::observed_prompts(), seat: context_ui::seat(), layer: context_ui::layer(), workout: hot::workout_state(), hud: script_hud::snapshot() };
         let rows = view.rows();
         if rows != self.rows {
             let rgba = matches!(format, DXGI_FORMAT_R8G8B8A8_UNORM | DXGI_FORMAT_R8G8B8A8_UNORM_SRGB);
@@ -445,7 +511,8 @@ mod tests {
     use super::*;
     fn view() -> View {
         View { nav: context_ui::nav(), state: PANEL_OPEN | 18, offers: 18,
-            keys: [b'F',b'F',b'F',0,b'I'], road: drive_keys::DEFAULTS, reviewed: None, reviewed_offers: [false; 2],
+            keys: [b'F',b'F',b'F',0,b'I'], road: drive_keys::DEFAULTS, reviewed: None, reviewed_offers: [false; 2], wheel: None, wheel_offers: [false; 2],
+            wheel_pending: false, wheel_save: wheel_keys::SaveStatus::Unchanged,
             pending: false, seen: [None; 4], seat: Seat::Driver, layer: Layer::Play, workout: 0, hud: [None;8] }
     }
     #[test]
@@ -465,6 +532,72 @@ mod tests {
         assert_eq!(rows[6].target, Target::Edit(4));
         v.offers = 0;
         assert_eq!(v.rows()[6].target, Target::None);
+    }
+
+    #[test]
+    fn wheel_entries_show_live_keys_and_only_edit_an_observed_wheel_action() {
+        let mut v = view();
+        v.layer = Layer::Wheel;
+        v.wheel = Some([b'J', b'V']);
+        v.wheel_offers = [true, false];
+        let hash = wheel_keys::ACTIONS[0];
+        let entries = v.current_entries();
+        let row = entries.iter().find(|r| r.target == Target::Detail(Entry::Catalog(hash))).unwrap();
+        assert_eq!(row.caps, vec!["J"]);
+        assert!(!entries.iter().any(|r| r.target == Target::Detail(Entry::Catalog(wheel_keys::ACTIONS[1]))));
+        v.nav.detail = Some(Entry::Hud(script_hud::Prompt {id: hash, route: script_hud::Route::Text, glyphs: [109,0,0,0,0,0]}));
+        assert_eq!(v.rows()[5].caps, vec!["J"]);
+        assert_eq!(v.rows()[6].target, Target::WheelEdit(0));
+        v.wheel_offers[0] = false;
+        assert_eq!(v.rows()[6].target, Target::None);
+        v.wheel_offers[0] = true;
+        v.layer = Layer::Play;
+        assert_eq!(v.rows()[6].target, Target::None);
+    }
+
+    #[test]
+    fn wheel_save_hints_distinguish_release_from_persistence() {
+        use wheel_keys::SaveStatus;
+        let mut v = view();
+        for (status, pending, hint) in [
+            (SaveStatus::Unchanged, false, ""),
+            (SaveStatus::Saving, true, "松开按键后应用 · 正在保存"),
+            (SaveStatus::Saved, true, "已保存，松开按键后应用"),
+            (SaveStatus::Failed, true, "未保存，松开按键后当次生效"),
+            (SaveStatus::Saving, false, "当次已生效，正在保存"),
+            (SaveStatus::Saved, false, "新键已生效并已保存"),
+            (SaveStatus::Failed, false, "当次已生效但未保存"),
+        ] {
+            v.wheel_save = status;
+            v.wheel_pending = pending;
+            // another binding's pending release cannot change wheel feedback.
+            v.pending = !pending;
+            assert_eq!(v.wheel_save_hint(), hint);
+        }
+    }
+
+    #[test]
+    fn wheel_save_failure_survives_navigation_and_clears_after_success() {
+        use wheel_keys::SaveStatus;
+        let mut v = view();
+        v.wheel = Some(wheel_keys::DEFAULTS);
+        v.wheel_save = SaveStatus::Failed;
+        v.nav.detail = Some(Entry::Catalog(wheel_keys::ACTIONS[0]));
+        let rows = v.rows();
+        assert_eq!(rows[7].text, "当次已生效但未保存");
+        assert_eq!(rows.last().unwrap().text, "轮盘改键：当次已生效但未保存");
+        v.nav.detail = None;
+        v.nav.page = Page::Categories;
+        let rows = v.rows();
+        assert!(rows.len() <= PANEL_ROWS);
+        assert_eq!(rows.last().unwrap().text, "轮盘改键：当次已生效但未保存");
+        v.wheel_pending = true;
+        assert_eq!(v.rows().last().unwrap().text, "轮盘改键：未保存，松开按键后当次生效");
+        v.wheel_pending = false;
+        v.wheel_save = SaveStatus::Saved;
+        assert_eq!(v.rows().last().unwrap().text, "↑ ↓ 选择   ← → 切页   Enter 确认   Backspace 返回");
+        v.nav.detail = Some(Entry::Catalog(wheel_keys::ACTIONS[0]));
+        assert_eq!(v.rows()[7].text, "新键已生效并已保存");
     }
 
     #[test]

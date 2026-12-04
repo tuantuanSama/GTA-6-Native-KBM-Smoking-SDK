@@ -8,7 +8,14 @@ pub const LIST_ROWS: usize = 6;
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum Layer { #[default] Unknown, Play, Pause, Map, Settings, Saves, Photo, Shop, Phone, Scanner, Wheel, Radio, Trunk }
 static LAYER: AtomicU8 = AtomicU8::new(0);
-pub fn set_layer(layer: Layer) { LAYER.store(layer as u8, Relaxed); }
+pub fn set_layer(layer: Layer) {
+    LAYER.store(layer as u8, Relaxed);
+    if layer != Layer::Wheel { crate::wheel_keys::clear(); }
+    if wheel_capture().is_some_and(|slot| !crate::wheel_keys::offered(slot)) {
+        WHEEL_EDIT.store(0, Relaxed);
+        WHEEL_RESULT.store(0, Relaxed);
+    }
+}
 pub fn layer() -> Layer {
     [Layer::Unknown, Layer::Play, Layer::Pause, Layer::Map, Layer::Settings, Layer::Saves,
         Layer::Photo, Layer::Shop, Layer::Phone, Layer::Scanner, Layer::Wheel, Layer::Radio, Layer::Trunk]
@@ -57,7 +64,7 @@ pub enum Entry { Live(u8), Drive(u8), Guide(u8), Hud(crate::script_hud::Prompt),
 pub enum Page { Live, Categories, Category(u16) }
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum Target {
-    #[default] None, Live, Library, Category(u16), Detail(Entry), Edit(u8), DriveEdit(u8), ReviewedEdit(u8), Back, Close, Prev, Next,
+    #[default] None, Live, Library, Category(u16), Detail(Entry), Edit(u8), DriveEdit(u8), ReviewedEdit(u8), WheelEdit(u8), Back, Close, Prev, Next,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Nav { pub page: Page, pub detail: Option<Entry>, pub offset: usize, pub row: usize }
@@ -87,18 +94,42 @@ static DRIVE_EDIT: AtomicU8 = AtomicU8::new(0);
 static DRIVE_RESULT: AtomicU8 = AtomicU8::new(0);
 static REVIEWED_EDIT: AtomicU8 = AtomicU8::new(0);
 static REVIEWED_RESULT: AtomicU8 = AtomicU8::new(0);
+static WHEEL_EDIT: AtomicU8 = AtomicU8::new(0);
+static WHEEL_RESULT: AtomicU8 = AtomicU8::new(0);
 fn clear_edit() {
     DRIVE_EDIT.store(0, Relaxed);
     DRIVE_RESULT.store(0, Relaxed);
     REVIEWED_EDIT.store(0, Relaxed);
     REVIEWED_RESULT.store(0, Relaxed);
+    WHEEL_EDIT.store(0, Relaxed);
+    WHEEL_RESULT.store(0, Relaxed);
 }
 pub fn drive_capture() -> Option<u8> { DRIVE_EDIT.load(Relaxed).checked_sub(1) }
 pub fn drive_result() -> u8 { DRIVE_RESULT.load(Relaxed) }
 pub fn reviewed_capture() -> Option<u8> { REVIEWED_EDIT.load(Relaxed).checked_sub(1) }
 pub fn reviewed_result() -> u8 { REVIEWED_RESULT.load(Relaxed) }
-pub fn local_capture() -> bool { drive_capture().is_some() || reviewed_capture().is_some() }
+pub fn wheel_capture() -> Option<u8> { WHEEL_EDIT.load(Relaxed).checked_sub(1) }
+pub fn wheel_result() -> u8 { WHEEL_RESULT.load(Relaxed) }
+// The window thread prunes expired capture before deciding whether navigation owns a key.
+fn refresh_wheel_edit(edit: &AtomicU8, result: &AtomicU8, standard: bool, offered: impl FnOnce(u8) -> bool) -> Option<u8> {
+    let slot = edit.load(Relaxed).checked_sub(1)?;
+    if standard && offered(slot) { return Some(slot); }
+    edit.store(0, Relaxed);
+    result.store(0, Relaxed);
+    None
+}
+pub fn local_capture(standard: bool) -> bool {
+    let wheel = refresh_wheel_edit(&WHEEL_EDIT, &WHEEL_RESULT, standard, crate::wheel_keys::offered);
+    drive_capture().is_some() || reviewed_capture().is_some() || wheel.is_some()
+}
 pub fn local_key(vk: u8, standard: bool) -> bool {
+    if let Some(slot) = refresh_wheel_edit(&WHEEL_EDIT, &WHEEL_RESULT, standard, crate::wheel_keys::offered) {
+        if vk == 0x1b { clear_edit(); return true; }
+        let result = crate::wheel_keys::request(slot, vk);
+        if result == 1 { WHEEL_EDIT.store(0, Relaxed); }
+        WHEEL_RESULT.store(result, Relaxed);
+        return true;
+    }
     if let Some(slot) = reviewed_capture() {
         if vk == 0x1b || !standard || !crate::reviewed_keys::offered(slot) { clear_edit(); return true; }
         let result = crate::reviewed_keys::request(slot, vk);
@@ -129,6 +160,12 @@ pub fn activate(target: Target) {
             REVIEWED_EDIT.store(i + 1, Relaxed);
         }
         Target::ReviewedEdit(_) => {},
+        Target::WheelEdit(i) if crate::wheel_keys::offered(i) => {
+            hot::cancel_edit();
+            clear_edit();
+            WHEEL_EDIT.store(i + 1, Relaxed);
+        }
+        Target::WheelEdit(_) => {},
         Target::Close => hot::close_panel(),
         Target::None => {},
         _ => { hot::cancel_edit(); clear_edit(); NAV.lock().unwrap_or_else(|err| err.into_inner()).go(target); hot::set_layout(None); }
@@ -228,6 +265,22 @@ mod tests {
         nav.go(Target::Detail(Entry::Live(4)));
         assert_eq!(horizontal(nav,6,false,false,false), Target::Back);
     }
+    #[test]
+    fn expired_capture_releases_navigation_and_does_not_reappear_with_a_new_prompt() {
+        let edit = AtomicU8::new(1);
+        let result = AtomicU8::new(3);
+        assert_eq!(refresh_wheel_edit(&edit, &result, true, |slot| slot == 0), Some(0));
+        assert_eq!(refresh_wheel_edit(&edit, &result, true, |_| false), None);
+        assert_eq!(edit.load(Relaxed), 0);
+        assert_eq!(result.load(Relaxed), 0);
+        assert_eq!(refresh_wheel_edit(&edit, &result, true, |_| true), None);
+        // A new explicit edit is required even if the native prompt returns.
+        edit.store(2, Relaxed);
+        assert_eq!(refresh_wheel_edit(&edit, &result, true, |slot| slot == 1), Some(1));
+        assert_eq!(refresh_wheel_edit(&edit, &result, false, |_| true), None);
+        assert_eq!(edit.load(Relaxed), 0);
+    }
+
     #[test]
     fn keyboard_selection_skips_labels() {
         let rows = [Target::None, Target::Live, Target::None, Target::Edit(4), Target::Close];

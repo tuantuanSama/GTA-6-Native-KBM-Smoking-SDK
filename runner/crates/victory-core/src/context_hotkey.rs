@@ -190,7 +190,7 @@ pub fn side(button: u32) -> bool {
     context_ui::reset();
     true
 }
-pub fn clear() { crate::script_hud::clear(); crate::reviewed_keys::clear(); WORKOUT_CONTEXT.store(false, Relaxed); WORLD_SEEN.store(0, Relaxed); EXAMINE_SEEN.store(0, Relaxed); event(6, 0); set_layout(None); context_ui::reset(); context_ui::set_seat(context_ui::Seat::Unknown); context_ui::set_layer(context_ui::Layer::Unknown); *ACTIVITY.lock().unwrap_or_else(|e| e.into_inner()) = Activity::default(); *SEEN.lock().unwrap_or_else(|e| e.into_inner()) = [None; SHOWN_PROMPTS]; }
+pub fn clear() { crate::script_hud::clear(); crate::reviewed_keys::clear(); crate::wheel_keys::clear(); WORKOUT_CONTEXT.store(false, Relaxed); WORLD_SEEN.store(0, Relaxed); EXAMINE_SEEN.store(0, Relaxed); event(6, 0); set_layout(None); context_ui::reset(); context_ui::set_seat(context_ui::Seat::Unknown); context_ui::set_layer(context_ui::Layer::Unknown); *ACTIVITY.lock().unwrap_or_else(|e| e.into_inner()) = Activity::default(); *SEEN.lock().unwrap_or_else(|e| e.into_inner()) = [None; SHOWN_PROMPTS]; }
 
 pub const LINE_H: u32 = 28;
 pub const PANEL_ROWS: usize = 13;

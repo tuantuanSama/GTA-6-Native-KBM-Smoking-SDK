@@ -25,5 +25,8 @@
   "native_v6_reviewed_wheelcontrols_plan.json",
   "native_v6_reviewed_lights_hands_plan.json",
   "native_v6_reviewed_vehicle_radio_plan.json",
-  "native_v6_reviewed_wheel_options_plan.json"
+  "native_v6_reviewed_wheel_options_plan.json",
+  "native_v6_reviewed_throw_target_plan.json",
+  "native_v6_reviewed_oil_autodrive_plan.json",
+  "native_v6_reviewed_quickthrow_oar_plan.json"
 ]

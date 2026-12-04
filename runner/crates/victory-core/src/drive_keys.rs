@@ -68,7 +68,7 @@ pub fn source(code: u32) -> Option<u8> {
 pub fn request(row: u8, key: u8) -> u8 {
     let row = row as usize;
     if context_ui::seat() != Seat::Driver || !valid(row,key) { return 2; }
-    if crate::native_keys::reserves(key) || crate::reviewed_keys::reserves(key) { return 3; }
+    if crate::native_keys::reserves(key) || crate::reviewed_keys::reserves(key) || crate::wheel_keys::reserves(key) { return 3; }
     let state = state();
     let changed = state.requested.fetch_update(Relaxed, Relaxed, |bits| {
         let mut next = bits.to_le_bytes();

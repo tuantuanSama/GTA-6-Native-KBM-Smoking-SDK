@@ -156,6 +156,9 @@ pub unsafe fn install(
     if victory_core::reviewed_keys::enabled() && !reviewed_profile(&layout_bindings) {
         return Err(Refused::Bindings);
     }
+    if victory_core::wheel_keys::enabled() && !wheel_profile(&layout_bindings) {
+        return Err(Refused::Bindings);
+    }
     // SAFETY: the verified pointer is the original title entry with this ABI.
     let original = unsafe { std::mem::transmute::<usize, Resolver>(address) };
     let meter_address = image.code_address(METER_ICON_RESOLVER)?;
@@ -271,6 +274,14 @@ fn reviewed_profile(bindings: &BTreeMap<u32, Variants>) -> bool {
     })
 }
 
+fn wheel_profile(bindings: &BTreeMap<u32, Variants>) -> bool {
+    use victory_core::wheel_keys;
+    wheel_keys::ACTIONS.iter().zip(wheel_keys::SOURCES).all(|(action, source)| {
+        bindings.get(action).is_some_and(|row| !row.group && !row.by_button_option
+            && row.codes[0].is_empty() && row.codes[1] == [source] && row.codes[2].is_empty())
+    })
+}
+
 // The serialized front-end message routes list each group's individual
 // actions. Require those exact native sources before drawing a combined cap.
 fn group_glyphs(group: &str, bindings: &BTreeMap<u32, u32>) -> Option<&'static [u32]> {
@@ -323,7 +334,9 @@ fn action_glyphs(
 
 fn physical_glyphs(code: u32, menu_key: impl Fn(u32) -> u8, armed_melee: impl Fn() -> bool) -> Option<&'static [u32]> {
     let code = if victory_core::native_keys::SOURCES.contains(&code) { u32::from(menu_key(code)) } else { code };
-    let code = if let Some(slot) = victory_core::reviewed_keys::source_slot(code) {
+    let code = if let Some(slot) = victory_core::wheel_keys::source_slot(code) {
+        u32::from(victory_core::wheel_keys::key(slot, true))
+    } else if let Some(slot) = victory_core::reviewed_keys::source_slot(code) {
         u32::from(victory_core::reviewed_keys::key(slot, true))
     } else { code };
     let glyphs: &[u32] = match code {
@@ -485,6 +498,17 @@ impl State {
         }
     }
 
+    fn observe_wheel(&self, action: u32) {
+        use victory_core::wheel_keys;
+        if !wheel_keys::enabled() || (self.context.layout)() != Some(1) { return; }
+        if let Some(slot) = wheel_keys::action_slot(action)
+            && self.action_codes(action) == Some(&[wheel_keys::SOURCES[usize::from(slot)]])
+            && (self.context.gameplay)()
+        {
+            wheel_keys::observe(slot);
+        }
+    }
+
     fn observe_reviewed(&self, action: u32) {
         use victory_core::reviewed_keys;
         if !reviewed_keys::enabled() { return; }
@@ -545,6 +569,7 @@ unsafe extern "system" fn resolve_meter(prompt: *const MeterPrompt) -> u32 {
     if victory_core::context_hotkey::active() {
         for &hash in &*hashes {
             victory_core::context_hotkey::note_workout_prompt("", hash);
+            state.observe_wheel(hash);
             victory_core::script_hud::observe(hash, victory_core::script_hud::Route::Meter, glyph.as_slice());
         }
     }
@@ -625,6 +650,7 @@ unsafe extern "system" fn resolve(
             let part = strip_delimiters(part.trim());
             let hash = if part.starts_with("INPUTGROUP_") { Some(joaat(part)) } else { hashed_action(part) };
             if let Some(id) = hash {
+                state.observe_wheel(id);
                 // A composite cannot prove which of its keycaps belongs to an individual action.
                 let glyphs = if part == tokens && parts.peek().is_none() {
                     resolved.as_ref().and_then(|icons| icons.glyphs.get(..icons.count as usize)).unwrap_or_default()
@@ -777,6 +803,7 @@ unsafe extern "C" fn trace_context_prompt(regs: *mut Regs) {
             victory_core::context_hotkey::note_prompt(value.text(), action);
             victory_core::context_hotkey::note_workout_prompt(value.text(), action);
             state.observe_reviewed(action);
+            state.observe_wheel(action);
         }
         if let Some(value) = read_world_label(&second) {
             victory_core::context_hotkey::note_prompt(value.text(), 0);
@@ -830,6 +857,7 @@ unsafe extern "C" fn trace_token_format(regs: *mut Regs) {
         victory_core::context_hotkey::note_prompt(label.text(), action);
         victory_core::context_hotkey::note_workout_prompt(label.text(), action);
         state.observe_reviewed(action);
+        state.observe_wheel(action);
         // The same verified action may appear with different scene labels; keep its exact ID.
         if action == WORLD_ACTION { victory_core::context_hotkey::observe(3); }
         if action == EXAMINE_ACTION { victory_core::context_hotkey::observe(4); }
@@ -866,6 +894,23 @@ mod tests {
         let row = index.get_mut(&reviewed_keys::ACTIONS[1]).unwrap();
         row.codes[0] = row.codes[1].clone();
         assert!(!reviewed_profile(&index));
+    }
+
+    #[test]
+    fn wheel_profile_requires_each_private_source_only_in_the_default_layout() {
+        use victory_core::wheel_keys;
+        let mut index = wheel_keys::ACTIONS.into_iter().zip(wheel_keys::SOURCES)
+            .map(|(action, source)| (action, Variants { codes: [vec![], vec![source], vec![]],
+                by_button_option: false, group: false })).collect::<BTreeMap<_, _>>();
+        assert!(wheel_profile(&index));
+        for action in wheel_keys::ACTIONS {
+            let old = index.remove(&action).unwrap();
+            assert!(!wheel_profile(&index));
+            index.insert(action, old);
+        }
+        let row = index.get_mut(&wheel_keys::ACTIONS[0]).unwrap();
+        row.codes[2] = row.codes[1].clone();
+        assert!(!wheel_profile(&index));
     }
 
     #[test]

@@ -176,6 +176,17 @@ impl LeftPress {
 }
 
 impl Physical {
+    // Capture owns a key through its release even if navigation becomes active meanwhile.
+    fn picker_key(&mut self, vk: u8, scan: u32, released: bool, repeat: bool, enabled: bool) -> bool {
+        let word = &mut self.context_keys[usize::from(vk) / 64];
+        let bit = 1_u64 << (vk % 64);
+        if *word & bit != 0 {
+            if released { *word &= !bit; }
+            return true;
+        }
+        self.picker_navigation(vk, scan, released, repeat, enabled)
+    }
+
     fn picker_navigation(&mut self, vk: u8, scan: u32, released: bool, repeat: bool, enabled: bool) -> bool {
         let cmd = picker_ui::navigation_command(vk, scan);
         if cmd == 0 { return false; }
@@ -557,7 +568,7 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
         let mut state = lock(&DEVICES);
         if state.window == hwnd as usize {
             release_clip(&mut state);
-            if cursor_clip_enabled() {
+            if cursor_clip_enabled() || picker::active() {
                 // SAFETY: this window owns the timer registered for raw input below.
                 unsafe { wm::KillTimer(hwnd, CURSOR_TIMER); }
             }
@@ -573,29 +584,29 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
         return None;
     }
     let clip = cursor_clip_enabled();
-    let clip_timer = clip && msg == wm::WM_TIMER && wp == CURSOR_TIMER;
+    let input_timer = (clip || picker::active()) && msg == wm::WM_TIMER && wp == CURSOR_TIMER;
     let geometry = clip && matches!(msg, wm::WM_MOVE | wm::WM_SIZE | wm::WM_EXITSIZEMOVE);
     let picker_input = picker::active() && matches!(msg, wm::WM_MOUSEFIRST..=wm::WM_MOUSELAST | wm::WM_KEYFIRST..=wm::WM_KEYLAST);
-    if !clip_timer && !geometry && !picker_input
+    if !input_timer && !geometry && !picker_input
         && !matches!(msg,wm::WM_INPUT|wm::WM_SETFOCUS|wm::WM_ACTIVATE|wm::WM_MOUSEMOVE|wm::WM_KEYDOWN|wm::WM_SETCURSOR|wm::WM_PAINT)
     {
         return None;
     }
     let menu_open = victory_gpu::SETTINGS_MENU_OPEN.load(Ordering::Relaxed);
-    if clip_timer || geometry {
+    if input_timer || geometry {
         let mut state = lock(&DEVICES);
         if state.window == hwnd as usize {
             let panel_open = picker::panel_open();
-            if panel_open && clip_timer {
+            if panel_open && input_timer {
                 let layer = native_audit::picker_layer();
                 picker_ui::set_layer(layer);
                 picker_ui::set_seat(if matches!(layer, picker_ui::Layer::Play | picker_ui::Layer::Wheel | picker_ui::Layer::Radio) {
                     native_audit::picker_seat()
                 } else { picker_ui::Seat::Unknown });
             }
-            update_clip(hwnd, &mut state, menu_open || panel_open);
+            if clip { update_clip(hwnd, &mut state, menu_open || panel_open); }
         }
-        return clip_timer.then_some(0);
+        return input_timer.then_some(0);
     }
     // SAFETY: a foreground-window query, no input injection.
     if unsafe { wm::GetForegroundWindow() } != hwnd { return None; }
@@ -612,11 +623,11 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
         }
         state.window = hwnd as usize;
         native_audit::set_game_window(state.window);
-        if clip {
-            // SAFETY: create a message-only timer on the current window thread.
+        if clip || picker::active() {
+            // SAFETY: refresh picker state on the window thread even when cursor clipping is off.
             let timer = unsafe { wm::SetTimer(hwnd, CURSOR_TIMER, CURSOR_INTERVAL_MS, None) };
-            if timer == 0 { tracing::warn!("raw mouse cursor timer unavailable"); }
-            else { update_clip(hwnd, &mut state, menu_open); }
+            if timer == 0 { tracing::warn!("raw input refresh timer unavailable"); }
+            else if clip { update_clip(hwnd, &mut state, menu_open); }
         }
     }
     if menu_open && !state.paused {
@@ -653,10 +664,8 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
         let vk = wp as u8;
         let scan = ((lp >> 16) & 0xff) as u32 | if lp & (1 << 24) != 0 { 0xe000 } else { 0 };
         let released = matches!(msg, wm::WM_KEYUP | wm::WM_SYSKEYUP);
-        let capture = (picker::snapshot() >> 4) & 7 != 0 || picker_ui::local_capture();
-        let bit = 1_u64 << (vk % 64);
-        if state.context_keys[usize::from(vk) / 64] & bit != 0 { return Some(0); }
-        if state.picker_navigation(vk, scan, released, lp & (1 << 30) != 0, panel_open && !capture) { return Some(0); }
+        let capture = (picker::snapshot() >> 4) & 7 != 0 || picker_ui::local_capture(native_audit::prompt_layout() == Some(1));
+        if state.picker_key(vk, scan, released, lp & (1 << 30) != 0, panel_open && !capture) { return Some(0); }
     }
     if menu_open || msg != wm::WM_INPUT { return None; }
     let mut raw = RAWINPUT::default();
@@ -678,24 +687,18 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
                 };
                 let released = k.Flags & 1 != 0;
                 if picker::active() {
-                    let capture = (picker::snapshot() >> 4) & 7 != 0 || picker_ui::local_capture();
-                    if state.picker_navigation(vk, scan, released, false, panel_open && !capture) {
-                        // SAFETY: this input packet is consumed by the picker rather than the title.
+                    let capture = (picker::snapshot() >> 4) & 7 != 0 || picker_ui::local_capture(native_audit::prompt_layout() == Some(1));
+                    if state.picker_key(vk, scan, released, false, panel_open && !capture) {
+                        // SAFETY: raw input owned by capture or navigation needs foreground cleanup.
                         return Some(unsafe { wm::DefWindowProcW(hwnd,msg,wp,lp) });
                     }
                     let index = usize::from(vk) / 64;
                     let bit = 1_u64 << (vk % 64);
-                    let swallowed = state.context_keys[index] & bit != 0;
-                    if swallowed {
-                        if released { state.context_keys[index] &= !bit; }
-                        // SAFETY: raw input still needs its standard foreground cleanup.
-                        return Some(unsafe { wm::DefWindowProcW(hwnd,msg,wp,lp) });
-                    }
                     if panel_open && !released && !state.keyboard.iter().any(|key| key.virtual_key == vk) {
                         let capture = (picker::snapshot() >> 4) & 7;
                         let standard = native_audit::prompt_layout() == Some(1);
                         let eligible = matches!(capture, 4 | 5) || (capture != 0 && standard);
-                        let routed = (picker_ui::local_capture() || eligible || vk == 0x1b) && picker::key(vk, standard);
+                        let routed = (picker_ui::local_capture(native_audit::prompt_layout() == Some(1)) || eligible || vk == 0x1b) && picker::key(vk, standard);
                         if routed {
                             state.context_keys[index] |= bit;
                             if !picker::panel_open() {
@@ -782,6 +785,31 @@ pub(crate) fn message(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LR
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn captured_navigation_release_clears_ownership_before_navigation_can_resume() {
+        for (vk, scan) in [(0x26, 0xe048), (0x28, 0xe050), (0x25, 0xe04b), (0x27, 0xe04d), (0x0d, 0x1c)] {
+            let mut state = Physical::default();
+            let index = usize::from(vk) / 64;
+            let bit = 1_u64 << (vk % 64);
+            state.context_keys[index] |= bit;
+            // A rejected captured key remains owned while held. The offer then expires.
+            assert!(state.picker_key(vk, scan, false, true, false));
+            assert!(state.picker_key(vk, scan, true, false, true));
+            assert_eq!(state.context_keys[index] & bit, 0);
+            // The other input channel's duplicate up must not restore ownership.
+            assert!(state.picker_key(vk, scan, true, false, true));
+            assert_eq!(state.picker_nav_held, 0);
+            assert!(state.picker_key(vk, scan, false, false, true));
+            assert_ne!(state.picker_nav_held, 0);
+            assert!(state.picker_key(vk, scan, true, false, true));
+            assert_eq!(state.picker_nav_held, 0);
+            // Closing the panel leaves the next ordinary key available to the title.
+            assert!(!state.picker_key(vk, scan, false, false, false));
+            assert!(state.key(vk, scan, false));
+            assert!(state.key(vk, scan, true));
+        }
+    }
 
     #[test]
     fn cursor_is_confined_only_in_focused_gameplay() {

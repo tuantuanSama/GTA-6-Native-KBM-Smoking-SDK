@@ -804,6 +804,7 @@ pub fn run(
             victory_core::native_keys::prepare_context_profile();
             victory_core::drive_keys::prepare();
             victory_core::reviewed_keys::prepare();
+            victory_core::wheel_keys::prepare();
             println!("controls       contextual hotkey plugin loaded");
         }
         let context = victory_game::prompts::native::PromptContext {

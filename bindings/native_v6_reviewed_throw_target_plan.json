@@ -1,0 +1,52 @@
+{
+  "archive_sha256": "56fe2333df1a5b1d484b9163187f89d1758cffd8acc7f6eec79d49cc31888385",
+  "context_sha256": "110e1e0e50af383e72074a4586658d80d9abb52636d30446769428355a3152e9",
+  "check_parent_contexts": true,
+  "preserve_packing": true,
+  "reviewed_profile": {
+    "archive_sha256": "56fe2333df1a5b1d484b9163187f89d1758cffd8acc7f6eec79d49cc31888385",
+    "action_table_sha256": "51b440a4ec0464ccceb3176e5e37e4fee8270ec052bc4e881e5fd8afe5842bd0",
+    "index_sha256": "0029435d55bb6f779be9e9b5e83be3977490ab4ea62e94ca8b814d7d16960833"
+  },
+  "actions": [
+    {
+      "action": "INPUTHC_0xcfd5fc77",
+      "key": "0x42",
+      "contexts": [
+        "0xad99af6e"
+      ],
+      "records": [
+        [
+          "0x264c",
+          "0x96d04da8",
+          "0x3005"
+        ]
+      ],
+      "evidence": "Enum 118; existing option 0xed2fca03 and saved native paths 0x36a3c20/0x36a3c50/0x40fbb1f identify switching Underarm/Overarm. Original name is unresolved. Preserve stock gesture, subscriptions and layout restrictions. Sources: native_action_script_findings_zh.json /0xcfd5fc77; build-cache/native-default-action-meanings-20261203.json /54."
+    },
+    {
+      "action": "INPUTHC_0x73ae2036",
+      "key": "0x52",
+      "contexts": [
+        "0x5b9ae1ea"
+      ],
+      "records": [
+        [
+          "0x2640",
+          "0x96d04da8",
+          "0x3003"
+        ]
+      ],
+      "evidence": "Enum 835; option 0x3580482b and saved request/query/exclude-current/commit paths 0x369fad0/0x35281fd/0x3528456/0x3528598/0x35285cd identify reselecting an eligible aircraft weapon target. Original name and screen-left selection are not established. Preserve stock gesture, subscriptions and layout restrictions. Sources: native_action_script_findings_zh.json /0x73ae2036; build-cache/native-default-action-meanings-20261203.json /397."
+    }
+  ],
+  "action_group_packing": {
+    "swaps": [
+      [
+        "0xa72e043b",
+        "0x20e2c12e"
+      ]
+    ],
+    "expected_psin_sha256": "5a4f7c14f24ac472807aeca020a0da4f70b5547a3a6ec83acc3f41aee3ae01ba"
+  }
+}

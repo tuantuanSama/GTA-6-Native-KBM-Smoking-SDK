@@ -317,7 +317,7 @@ internal sealed class Launcher
         return Path.Combine(root, "runtime", runtime, frames == 4 ? "nvidia-mfg" : "nvidia");
     }
 #if REVIEWED_PROFILE
-    static readonly Lazy<string> ReviewedRuntime = new Lazy<string>(() => {
+    static readonly Lazy<XElement> ReviewedProfile = new Lazy<XElement>(() => {
         using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("ReviewedProfile.xml")) {
             if (stream == null) throw new InvalidDataException("缺少测试包的运行配置。");
             var settings = XElement.Load(stream);
@@ -325,10 +325,18 @@ internal sealed class Launcher
             if (settings.Name != "reviewed-package" || runtime.Length > 80 ||
                 !System.Text.RegularExpressions.Regex.IsMatch(runtime, @"\Acontext-hotkey-reviewed-[a-z0-9]+(?:-[a-z0-9]+)*-sdr\z"))
                 throw new InvalidDataException("测试包的运行目录无效。");
-            return runtime;
+            ReviewedWheelHotkeys(settings);
+            return settings;
         }
     });
+    static readonly Lazy<string> ReviewedRuntime = new Lazy<string>(() => (string)ReviewedProfile.Value.Attribute("runtime"));
 #endif
+    internal static bool ReviewedWheelHotkeys(XElement settings) {
+        string value = settings == null ? null : (string)settings.Attribute("wheel-hotkeys");
+        if (value == null || value == "0") return false;
+        if (value == "1") return true;
+        throw new InvalidDataException("测试包的轮盘改键开关无效；wheel-hotkeys 只能为 0 或 1。");
+    }
     void CheckRuntime(int frames) {
         var runtime = RuntimePath(frames);
         foreach (var file in frames == 4 ? new[] { "victory.exe", "dxgi.dll", "renodx-mfgunlock.addon64", "ReShade.ini" } : new[] { "victory.exe" })
@@ -343,6 +351,15 @@ internal sealed class Launcher
     }
     internal static string PlayArguments(string game, int picture, int frames) {
         if (frames != 2 && frames != 4) throw new ArgumentOutOfRangeException("frames");
+#if REVIEWED_PROFILE
+        return PlayArguments(game, picture, frames, ReviewedProfile.Value);
+#else
+        return PlayArguments(game, picture, frames, null);
+#endif
+    }
+    // The shared argument builder also lets smoke cases exercise profiles without replacing the embedded resource.
+    internal static string PlayArguments(string game, int picture, int frames, XElement reviewedProfile) {
+        if (frames != 2 && frames != 4) throw new ArgumentOutOfRangeException("frames");
         string resolution = picture == 0 ? " --res 1440" : picture == 1 ? " --res 1080to1440" : " --series-s";
         string fg = frames == 4 ? " --framegen 4 --fg-type dlss" : " --framegen 2 --fg-type auto";
 #if REVIEWED_HOTKEYS || REVIEWED_MINIGAMES || REVIEWED_RADIO || REVIEWED_VEHICLES || REVIEWED_SHOP || REVIEWED_PROFILE
@@ -352,7 +369,8 @@ internal sealed class Launcher
 #endif
         return "play \"" + Path.Combine(game, GameExe) + "\"" + resolution + " --dlss " + Modes[picture] + fg +
             " --set VICTORY_DLSS_RR=0 --set VICTORY_MENU_ZH=1 --set VICTORY_PC_CONTROLS=1 --set VICTORY_NATIVE_HOT_KEYS=1 --set VICTORY_NATIVE_CONTEXT_PLUGIN=1" +
-            " --set VICTORY_HDR=0 --set VICTORY_MOUSE_SENS=0.00045 --set VICTORY_NATIVE_CURSOR_CLIP=1" + reviewed;
+            " --set VICTORY_HDR=0 --set VICTORY_MOUSE_SENS=0.00045 --set VICTORY_NATIVE_CURSOR_CLIP=1" + reviewed +
+            (ReviewedWheelHotkeys(reviewedProfile) ? " --set VICTORY_NATIVE_WHEEL_KEYS=1" : "");
     }
     internal ProcessStartInfo BroadsideCommand(string game, string args, int frames) {
         var runtime = RuntimePath(frames);

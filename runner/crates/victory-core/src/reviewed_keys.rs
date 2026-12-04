@@ -103,7 +103,7 @@ pub fn reserves(key: u8) -> bool {
 pub fn request(slot: u8, key: u8) -> u8 {
     if !offered(slot) || !valid(usize::from(slot), key) { return 2; }
     let keys = state();
-    if old_binding(key) || !keys.request(usize::from(slot), key) { return 3; }
+    if old_binding(key) || crate::wheel_keys::reserves(key) || !keys.request(usize::from(slot), key) { return 3; }
     if let Some(writer) = &keys.writer { let _ = writer.send(keys.requested.load(Relaxed).to_le_bytes()); }
     1
 }

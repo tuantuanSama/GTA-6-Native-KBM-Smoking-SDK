@@ -51,8 +51,8 @@
 
 ### Progress & Roadmap
 
-- **Completed**: `96` native KBM action mappings imported across core on-foot, vehicle, wheel, menu, and minigame contexts.
-- **In Progress**: Completing the remaining `333` default mapping gaps (including analog axes, gestures, and conditional inputs) and finalizing live wheel hotkey remapping (`U` / `V`).
+- **Verified offline**: `103` native KBM action mappings in the latest candidate; the installed baseline contains `96`. Candidate additions still need live gameplay checks.
+- **In Progress**: Completing the remaining `326` default mapping gaps (including analog axes, gestures, and conditional inputs). Wheel hotkey remapping (`U` / `V`) requires a matching resource build and remains off by default.
 
 ### Prerequisites & Build (Windows)
 
@@ -107,8 +107,8 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 ### 当前进度与路线图
 
-- **已完成**：已补入 **96 项** 原生键鼠动作映射，覆盖步行、载具、轮盘、菜单与小游戏等核心场景。
-- **进行中**：持续补齐剩余 **333 项** 默认映射缺口（含摇杆轴、手势及条件输入），并完善装备轮盘热改键（`U` / `V`）。
+- **离线验证**：最新候选累计补入 **103 项** 原生键鼠动作映射；现装基线为 **96 项**。候选新增项仍待实际游戏操作验证。
+- **进行中**：持续补齐剩余 **326 项** 默认映射缺口（含摇杆轴、手势及条件输入）。装备轮盘热改键（`U` / `V`）需要配套资源构建，默认保持关闭。
 
 ### 环境要求与构建步骤（Windows）
 

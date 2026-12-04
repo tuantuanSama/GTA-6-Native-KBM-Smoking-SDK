@@ -82,7 +82,7 @@ pub fn enabled() -> bool {
 }
 
 pub fn request(row: usize, value: &str) -> bool {
-    parse(value).is_some_and(|key| !crate::reviewed_keys::reserves(key) && keys().request(row, key))
+    parse(value).is_some_and(|key| !crate::reviewed_keys::reserves(key) && !crate::wheel_keys::reserves(key) && keys().request(row, key))
 }
 
 fn parse_examine(text: &str) -> Option<u8> { if text == "I" { Some(STOCK_EXAMINE) } else { parse(text) } }
@@ -97,7 +97,7 @@ pub fn reserves(key: u8) -> bool {
 }
 
 pub fn request_code(row: usize, key: u8) -> bool {
-    if !valid_key(row, key) || crate::drive_keys::reserves(key) || crate::reviewed_keys::reserves(key)
+    if !valid_key(row, key) || crate::drive_keys::reserves(key) || crate::reviewed_keys::reserves(key) || crate::wheel_keys::reserves(key)
         || !keys().request(row, key) { return false; }
     if let Some(writer) = writer() {
         let pair = keys().requested.load(Relaxed).to_le_bytes();

@@ -14,6 +14,7 @@ pub mod drive_keys;
 pub mod logging;
 pub mod native_keys;
 pub mod reviewed_keys;
+pub mod wheel_keys;
 pub mod pad;
 pub mod policy;
 

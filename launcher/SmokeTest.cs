@@ -12,6 +12,43 @@ internal static class SmokeTest
         if (!ok) throw new InvalidOperationException(message);
     }
 
+    static void WheelProfileValidation() {
+        var legacy = new XElement("reviewed-package", new XAttribute("runtime", "context-hotkey-reviewed-smoke-sdr"));
+        Check(!Launcher.ReviewedWheelHotkeys(null), "No reviewed profile keeps wheel hotkeys off");
+        Check(!Launcher.ReviewedWheelHotkeys(legacy), "A legacy profile without the attribute keeps wheel hotkeys off");
+        var disabled = new XElement(legacy.Name, legacy.Attributes(), new XAttribute("wheel-hotkeys", "0"));
+        var enabled = new XElement(legacy.Name, legacy.Attributes(), new XAttribute("wheel-hotkeys", "1"));
+        Check(!Launcher.ReviewedWheelHotkeys(disabled), "Only an exact 1 opts in");
+        Check(Launcher.ReviewedWheelHotkeys(enabled), "An exact 1 opts in");
+        foreach (var value in new[] { "", "2", "-1", "+1", "01", "true", "false", " 1", "1 ", " 0", "0 ", "1\t", "1\n" }) {
+            var invalid = new XElement(legacy.Name, legacy.Attributes(), new XAttribute("wheel-hotkeys", value));
+            bool rejected = false;
+            try { Launcher.ReviewedWheelHotkeys(invalid); }
+            catch (InvalidDataException) { rejected = true; }
+            Check(rejected, "Reject invalid wheel-hotkeys: [" + value + "]");
+        }
+    }
+
+    static void WheelProfileArguments(string game, int picture, int frames) {
+        var legacy = new XElement("reviewed-package", new XAttribute("runtime", "context-hotkey-reviewed-smoke-sdr"));
+        string unchanged = Launcher.PlayArguments(game, picture, frames, null);
+        Check(!unchanged.Contains("VICTORY_NATIVE_WHEEL_KEYS"), "No profile does not emit a wheel override");
+        Check(Launcher.PlayArguments(game, picture, frames, legacy) == unchanged, "Legacy profile keeps every launch argument unchanged");
+        Check(Launcher.PlayArguments(game, picture, frames, new XElement(legacy.Name, legacy.Attributes(), new XAttribute("wheel-hotkeys", "0"))) == unchanged,
+            "An explicit 0 keeps every launch argument unchanged");
+        Check(Launcher.PlayArguments(game, picture, frames, new XElement(legacy.Name, legacy.Attributes(), new XAttribute("wheel-hotkeys", "1"))) ==
+            unchanged + " --set VICTORY_NATIVE_WHEEL_KEYS=1", "Opt-in only appends the wheel override in either frame mode");
+    }
+
+    static System.Diagnostics.ProcessStartInfo CommandWithoutInheritedWheel(Launcher launcher, string game, string cli, int picture, int frames) {
+        string previous = Environment.GetEnvironmentVariable("VICTORY_NATIVE_WHEEL_KEYS");
+        try {
+            Environment.SetEnvironmentVariable("VICTORY_NATIVE_WHEEL_KEYS", "1");
+            Check(Launcher.PlayArguments(game, picture, frames) == cli, "Inherited wheel settings do not affect profile arguments");
+            return launcher.BroadsideCommand(game, cli, frames);
+        } finally { Environment.SetEnvironmentVariable("VICTORY_NATIVE_WHEEL_KEYS", previous); }
+    }
+
     [STAThread]
     public static int Main(string[] args) {
         try { return Test(args[0], args.Length > 1 ? args[1] : null); }
@@ -23,6 +60,15 @@ internal static class SmokeTest
     }
 
     static int Test(string work, string reviewedRuntime) {
+        WheelProfileValidation();
+        XElement reviewedProfile = null;
+#if REVIEWED_PROFILE
+        using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("ReviewedProfile.xml")) {
+            Check(stream != null, "The reviewed profile must be embedded");
+            reviewedProfile = XElement.Load(stream);
+        }
+#endif
+        bool expectedWheelHotkeys = reviewedProfile != null && (string)reviewedProfile.Attribute("wheel-hotkeys") == "1";
         var launcher = new Launcher(work, Path.Combine(work, "Panel"));
         var field = typeof(Launcher).GetField("window", BindingFlags.Instance | BindingFlags.NonPublic);
         var window = (Window)field.GetValue(launcher);
@@ -46,8 +92,14 @@ internal static class SmokeTest
         var game = Path.Combine(work, "Game With Spaces");
         int cases = 0;
         foreach (var frames in new[]{2, 4}) foreach (var picture in Enumerable.Range(0, 5)) {
+            WheelProfileArguments(game, picture, frames);
             string cli = Launcher.PlayArguments(game, picture, frames);
-            var command = launcher.BroadsideCommand(game, cli, frames);
+            Check(cli.Contains("--set VICTORY_NATIVE_WHEEL_KEYS=1") == expectedWheelHotkeys, "Wheel opt-in follows the embedded XML in either frame mode");
+            Check(cli.Split(' ').Count(word => word == "VICTORY_NATIVE_WHEEL_KEYS=1") == (expectedWheelHotkeys ? 1 : 0), "Emit the wheel override exactly once when opted in");
+            Check(expectedWheelHotkeys || !cli.Contains("VICTORY_NATIVE_WHEEL_KEYS"), "Disabled and legacy profiles emit no wheel override");
+            var command = CommandWithoutInheritedWheel(launcher, game, cli, picture, frames);
+            Check(command.EnvironmentVariables["VICTORY_NATIVE_WHEEL_KEYS"] == null, "Clear inherited wheel settings; the XML override is explicit on the command line");
+            Check(command.Arguments == cli, "Pass the exact profile arguments to the runner");
             string folder = frames == 4 ? "nvidia-mfg" : "nvidia";
 #if REVIEWED_PROFILE
             Check(!String.IsNullOrEmpty(reviewedRuntime), "Expected runtime must be supplied separately");

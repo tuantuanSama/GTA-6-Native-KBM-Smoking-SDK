@@ -4,7 +4,7 @@ use anyhow::{Result, ensure};
 use std::ffi::c_void;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
-use victory_core::{native_keys, reviewed_keys};
+use victory_core::{native_keys, reviewed_keys, wheel_keys};
 use windows_sys::Win32::System::{
     Diagnostics::Debug::FlushInstructionCache,
     Memory::{MEM_RELEASE, PAGE_EXECUTE_READWRITE, VirtualFree, VirtualProtect},
@@ -49,6 +49,7 @@ const NATIVE_EVENTS: [u32; 32] = [
     victory_core::drive_keys::SOURCES[2], victory_core::drive_keys::SOURCES[3],
 ];
 static REVIEWED_VALUES: Mutex<[f32; reviewed_keys::SOURCES.len()]> = Mutex::new([0.; reviewed_keys::SOURCES.len()]);
+static WHEEL_VALUES: Mutex<[f32; wheel_keys::SOURCES.len()]> = Mutex::new([0.; wheel_keys::SOURCES.len()]);
 type GuestQuery = unsafe extern "system" fn(*const c_void, u32, *mut u32) -> f32;
 type GuestPublish = unsafe extern "system" fn(*mut u8, *mut f32, u32, *const u32, f32);
 type MouseControl = fn(u32) -> (f32, u32);
@@ -380,6 +381,20 @@ unsafe extern "system" fn update_input(this: *mut u8, tick: u32) {
             unsafe { publish(this, last, code, &flags, value) };
         }
     }
+    if wheel_keys::enabled() {
+        if !(device.standard_layout)() { wheel_keys::clear(); }
+        // Two host-owned f32 values feed the title CPU's existing publisher.
+        // Only these eight host bytes change; no title buffers or GPU transfers are added.
+        let mut previous = WHEEL_VALUES.lock().unwrap_or_else(|e| e.into_inner());
+        for (&code, last) in wheel_keys::SOURCES.iter().zip(&mut *previous) {
+            let mut edges = 0;
+            // SAFETY: this live keyboard owns the verified private source and writable edge word.
+            let value = unsafe { read(device, this.cast(), code, &mut edges) };
+            let flags = if value == 0.0 { 11 } else { 7 };
+            // SAFETY: the existing publisher receives its original arguments and our prior-value slot.
+            unsafe { publish(this, last, code, &flags, value) };
+        }
+    }
     // The title's CPU owns the current/previous keyboard banks. Read at most
     // the old and new keys on pending changes, after the old bindings publish releases.
     let idle = |vk| {
@@ -391,6 +406,7 @@ unsafe extern "system" fn update_input(this: *mut u8, tick: u32) {
     native_keys::settle(idle);
     if victory_core::context_hotkey::active() { victory_core::drive_keys::settle(idle); }
     reviewed_keys::settle(idle);
+    wheel_keys::settle(idle);
 }
 
 unsafe extern "system" fn query(this: *const c_void, code: u32, flags: *mut u32) -> f32 {
@@ -403,6 +419,18 @@ unsafe extern "system" fn query(this: *const c_void, code: u32, flags: *mut u32)
 }
 
 unsafe fn read(device: Device, this: *const c_void, code: u32, flags: *mut u32) -> f32 {
+    if let Some(slot) = wheel_keys::source_slot(code) {
+        // SAFETY: the verified native slot identifies this title's keyboard device.
+        let keyboard = unsafe { ((device.image + DEVICE_SLOT_ZERO) as *const *const c_void).read() };
+        if this != keyboard || !wheel_keys::enabled() || !(device.standard_layout)() {
+            // SAFETY: flags is the caller's writable edge output.
+            unsafe { flags.write(0); }
+            return 0.0;
+        }
+        let key = wheel_keys::key(slot, true);
+        // SAFETY: the original device accepts this verified physical virtual key and output word.
+        return unsafe { (device.original)(this, u32::from(key), flags) };
+    }
     if let Some(slot) = reviewed_keys::source_slot(code) {
         // SAFETY: the verified pointer identifies the keyboard; controllers never consume these sources.
         let keyboard = unsafe { ((device.image + DEVICE_SLOT_ZERO) as *const *const c_void).read() };
