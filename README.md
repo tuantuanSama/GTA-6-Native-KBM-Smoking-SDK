@@ -9,7 +9,6 @@
 ![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat-square)
 ![Rust](https://img.shields.io/badge/Runner-Rust%20MSVC-DEA584?style=flat-square&logo=rust)
 ![Python](https://img.shields.io/badge/Bindings-Python%203-3776AB?style=flat-square&logo=python)
-![WPF](https://img.shields.io/badge/Launcher-C%23%20WPF-512BD4?style=flat-square&logo=dotnet)
 
 [English](#english) · [简体中文](#简体中文)
 
@@ -35,14 +34,13 @@
 
 > **Status: Work in Progress** — This project is still under active development and not yet completely finished; some bindings, edge cases, and scenes are still being completed and verified.
 >
-> **Launcher Compatibility**: You can launch the included `victory.exe` runtime from `launcher.exe` or any other frontend/launcher (`.cmd` scripts, Playnite, Steam, etc.) as long as `victory.toml` (or `VICTORY_GAME_DIR`) points to your game directory. It does **not** apply to completely different emulators/compatibility layers outside `VIctory`.
+> **Launcher Compatibility**: You can launch the included `victory.exe` runtime from any frontend or script (`.cmd` scripts, Playnite, Steam, etc.) as long as `victory.toml` (or `VICTORY_GAME_DIR`) points to your game directory. It does **not** apply to completely different emulators/compatibility layers outside `VIctory`.
 
 ### Repository Structure
 
 | Directory | Description |
 |---|---|
 | `runner/` | Rust runtime, native input bridge, and keybinding plugins |
-| `launcher/` | C# WPF desktop launcher (`Launcher.cs`, `Panel.xaml`, etc.) |
 | `bindings/` | Context-specific binding overrides, keycap tools, and verification tests |
 | `tools/` | Build, staging, and package verification scripts |
 
@@ -70,9 +68,6 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 # 2. Build the runner & stage bindings
 ./tools/build.ps1 -Mode build
-
-# 3. Build the WPF launcher
-./launcher/build.ps1 -Output ./launcher.exe
 ```
 
 ### License & Asset Policy
@@ -93,14 +88,13 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 > **当前状态：持续开发中（尚未彻底完善）** — 本项目仍在积极迭代完善中，部分场景键位映射、边界情况及实机验证仍在持续补全。
 >
-> **启动器兼容性**：除了自带的 `launcher.exe`，也可以用其他第三方启动器或脚本（如 `.cmd` 批处理、Playnite、Steam 等）来拉起本仓库编译出的 `victory.exe`（只需在 `victory.toml` 或环境变量 `VICTORY_GAME_DIR` 中指定游戏目录）；但**不能**直接套用到 `VIctory` 之外的完全不同的模拟器/兼容层上。
+> **启动器兼容性**：本仓库仅提供核心运行器与源码，可以用任意第三方启动器或脚本（如 `.cmd` 批处理、Playnite、Steam 等）来拉起编译出的 `victory.exe`（只需在 `victory.toml` 或环境变量 `VICTORY_GAME_DIR` 中指定游戏目录）；但**不能**直接套用到 `VIctory` 之外的完全不同的模拟器/兼容层上。
 
 ### 目录结构
 
 | 目录 | 说明 |
 |---|---|
 | `runner/` | Rust 运行器、原生输入桥接与改键插件 |
-| `launcher/` | C# WPF 桌面启动器（`Launcher.cs`、`Panel.xaml` 等） |
 | `bindings/` | 分场景键位覆盖配置、键帽工具与校验测试 |
 | `tools/` | 构建、打包与校验脚本 |
 
@@ -128,9 +122,6 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 # 2. 构建运行器与键位配置
 ./tools/build.ps1 -Mode build
-
-# 3. 构建 WPF 启动器
-./launcher/build.ps1 -Output ./launcher.exe
 ```
 
 ### 许可与资源声明
