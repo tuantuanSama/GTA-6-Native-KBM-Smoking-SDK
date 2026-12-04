@@ -2,12 +2,12 @@
 
 # Smoking-SDK
 
-**Native Keyboard & Mouse (KBM) Companion Add-on for [VIctory](runner/README.md)**
+**Pure Native Keyboard & Mouse (KBM) & Workbench Source Add-on for VIctory**
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows)
 ![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat-square)
 ![Upstream](https://img.shields.io/badge/Add--on%20for-VIctory-6E40C9?style=flat-square)
-![Rust](https://img.shields.io/badge/Runner-Rust%20MSVC-DEA584?style=flat-square&logo=rust)
+![Rust](https://img.shields.io/badge/Core-Rust-DEA584?style=flat-square&logo=rust)
 ![Python](https://img.shields.io/badge/Bindings-Python%203-3776AB?style=flat-square&logo=python)
 
 </div>
@@ -24,19 +24,32 @@
 
 ### Overview
 
-**Smoking-SDK** is a companion repository built on top of the **[VIctory](runner/README.md)** runtime, providing **Native Keyboard & Mouse (KBM)** input bridging, context-aware scene detection, keycap atlas tooling, and an in-game keybinding workbench on Windows.
+**Smoking-SDK** is a lightweight, source-only add-on repository for **VIctory**-based runtimes, containing only our **Native Keyboard & Mouse (KBM)** input bridge, context-aware scene detection, keycap atlas tooling, and in-game keybinding workbench source code (without unrelated emulator/HDR/launcher bloat).
 
 > **Status: Work in Progress** — This project is under active development and not yet complete; additional scene mappings, edge cases, and live-title verifications are still ongoing.
 >
-> **Launcher Compatibility**: This repository provides the core runtime and source tooling only. It works with any `VIctory`-based launcher, derivative, or script (such as `coolfox`, custom `.cmd` launchers, or other `VIctory` frontends) as long as it runs the compiled `victory.exe` with `victory.toml` (or `VICTORY_GAME_DIR`) pointing to your game directory. It does **not** apply to unrelated emulators outside `VIctory`.
+> **Compatibility**: Designed as a source add-on for `VIctory` and its derivatives (such as `coolfox` or other `VIctory`-based forks). Integrate `native-kbm/` into your `VIctory` source tree before building. It does **not** apply to unrelated emulators outside `VIctory`.
 
 ### Repository Structure
 
 | Directory | Description |
 |---|---|
-| `runner/` | VIctory Rust runtime, native input bridge, and keybinding plugins |
+| `native-kbm/` | Core Rust modules for native KBM input, context UI, wheel/drive/reviewed hotkeys, and workbench overlay (`victory-core`, `victory-loader`, `victory-game`, `victory-gpu`, `victory-app`) |
 | `bindings/` | Context-specific binding overrides, keycap tools, and verification tests |
-| `tools/` | Build, staging, and package verification scripts |
+| `tools/` | Binding staging, catalog generation, and package verification scripts |
+| `bindings.ini` | Default keybinding configuration template |
+
+### Integration into VIctory
+
+Map the files from `native-kbm/` into your `VIctory` workspace crates:
+
+| Source in `native-kbm/` | Target in `VIctory` |
+|---|---|
+| `native-kbm/victory-core/*` | `crates/victory-core/src/` |
+| `native-kbm/victory-loader/scarlett_mouse.rs` | `crates/victory-loader/src/scarlett_mouse.rs` |
+| `native-kbm/victory-game/prompts/native.rs` | `crates/victory-game/src/prompts/native.rs` |
+| `native-kbm/victory-gpu/host/*` | `crates/victory-gpu/src/host/` |
+| `native-kbm/victory-app/run.rs` | `apps/victory/src/run.rs` |
 
 ### Usage (Workbench)
 
@@ -48,24 +61,15 @@
 - **Completed**: `96` native KBM action mappings imported across core on-foot, vehicle, wheel, menu, and minigame contexts.
 - **In Progress**: Completing the remaining `333` default mapping gaps (including analog axes, gestures, and conditional inputs) and finalizing live wheel hotkey remapping (`U` / `V`).
 
-### Prerequisites & Build (Windows)
-
-- **Rust MSVC toolchain** & **Visual Studio C++ Build Tools**
-- **Python 3** with dependencies from `requirements.txt`
-
-Run in **Developer PowerShell for VS**:
+### Python Tooling Setup
 
 ```powershell
-# 1. Install Python dependencies and add bindings to PYTHONPATH
 pip install -r requirements.txt
 $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
-
-# 2. Build the runner & stage bindings
-./tools/build.ps1 -Mode build
 ```
 
 ### License & Asset Policy
 
-- Upstream VIctory runner license: [`runner/LICENSE`](runner/LICENSE)
-- BCPack constant table & asset policy: [`runner/docs/asset-policy.md`](runner/docs/asset-policy.md)
-- **Disclaimer**: This repository contains source code and tooling only. Game binaries and game assets are **not** included and must be provided by the user.
+- License: [`LICENSE`](LICENSE)
+- Asset policy: [`docs/asset-policy.md`](docs/asset-policy.md)
+- **Disclaimer**: This repository contains Native KBM source code and tooling only. Game binaries and game assets are **not** included and must be provided by the user.
