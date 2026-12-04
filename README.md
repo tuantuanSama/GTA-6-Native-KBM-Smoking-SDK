@@ -31,9 +31,11 @@
 
 ### Overview
 
-**Smoking-SDK** is a modular source repository for **Native Keyboard & Mouse (KBM)** input bridging, context-aware scene detection, keycap atlas tooling, and an in-game keybinding workbench on Windows.
+**Smoking-SDK** is a modular source repository for **Native Keyboard & Mouse (KBM)** input bridging, context-aware scene detection, keycap atlas tooling, and an in-game keybinding workbench on Windows, built as a **Native KBM derivative on top of the [VIctory](runner/README.md) runtime**.
 
 > **Status: Work in Progress** — This project is still under active development and not yet completely finished; some bindings, edge cases, and scenes are still being completed and verified.
+>
+> **Launcher Compatibility**: You can launch the included `victory.exe` runtime from `launcher.exe` or any other frontend/launcher (`.cmd` scripts, Playnite, Steam, etc.) as long as `victory.toml` (or `VICTORY_GAME_DIR`) points to your game directory. It does **not** apply to completely different emulators/compatibility layers outside `VIctory`.
 
 ### Repository Structure
 
@@ -87,9 +89,11 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 ### 项目简介
 
-**Smoking-SDK** 是面向 Windows 的**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台**完整源码仓库。
+**Smoking-SDK** 是基于 **[VIctory](runner/README.md) 运行器** 开发的**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台**衍生分支源码仓库。
 
 > **当前状态：持续开发中（尚未彻底完善）** — 本项目仍在积极迭代完善中，部分场景键位映射、边界情况及实机验证仍在持续补全。
+>
+> **启动器兼容性**：除了自带的 `launcher.exe`，也可以用其他第三方启动器或脚本（如 `.cmd` 批处理、Playnite、Steam 等）来拉起本仓库编译出的 `victory.exe`（只需在 `victory.toml` 或环境变量 `VICTORY_GAME_DIR` 中指定游戏目录）；但**不能**直接套用到 `VIctory` 之外的完全不同的模拟器/兼容层上。
 
 ### 目录结构
 
