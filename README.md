@@ -31,7 +31,7 @@
 
 ### Overview
 
-**Smoking-SDK** is a lightweight, source-only add-on repository for **VIctory**-based runtimes, containing only our **Native Keyboard & Mouse (KBM)** input bridge, context-aware scene detection, keycap atlas tooling, and in-game keybinding workbench source code (without unrelated emulator/HDR/launcher bloat).
+**Smoking-SDK** is a lightweight, source-only add-on repository for **VIctory**-based runtimes, providing our **Native Keyboard & Mouse (KBM)** input bridge, context-aware scene detection, keycap atlas tooling, and in-game keybinding workbench source code.
 
 > **True Native Game-Level Input (Not Windows-Level Emulation)**: Unlike external Windows-level tools that merely simulate virtual Xbox controller sticks/buttons from keyboard and mouse, this project hooks directly into the game's native input actions, context states, and in-game keycap prompts.
 >
@@ -92,7 +92,7 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 
 ### 项目简介
 
-**Smoking-SDK** 是面向 **VIctory** 运行器的轻量级纯源码附属仓库，仅保留我们编写的**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台核心源码**（不包含无关的模拟器本体、HDR 或启动器杂项）。
+**Smoking-SDK** 是面向 **VIctory** 运行器的轻量级纯源码附属仓库，提供**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台核心源码**。
 
 > **游戏直接的原生级映射（非 Windows 层面模拟手柄）**：不同于在 Windows 系统外层把键鼠硬模拟成虚拟 Xbox 手柄或宏映射，本项目直接接入游戏底层的原生动作、场景状态与游戏内键帽提示。
 >
