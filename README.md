@@ -37,7 +37,7 @@
 >
 > **Status: Work in Progress** — This project is under active development and not yet complete; additional scene mappings, edge cases, and live-title verifications are still ongoing.
 >
-> **Compatibility**: This repository provides the core runtime and source tooling only. It works with any `VIctory`-based launcher, derivative, or script (such as `coolfox`, custom `.cmd` launchers, or other `VIctory` frontends) as long as it runs the compiled `victory.exe` with `victory.toml` (or `VICTORY_GAME_DIR`) pointing to your game directory. It does **not** apply to unrelated emulators outside `VIctory`.
+> **Compatibility**: Works with any VIctory-based fork, launcher, or derivative (such as coolfox, Darner, or custom scripts) after integrating `native-kbm/` into the runtime source and pointing `victory.toml` (or `VICTORY_GAME_DIR`) to your game directory. Does **not** apply to unrelated emulators.
 
 ### Repository Structure
 
@@ -98,7 +98,7 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 >
 > **当前状态：持续开发中（尚未彻底完善）** — 本项目仍在积极迭代完善中，部分场景键位映射、边界情况及实机验证仍在持续补全。
 >
-> **兼容性说明**：本仓库仅提供核心输入桥与工具源码。只要是基于 `VIctory` 的启动器、衍生分支或脚本（如 `coolfox`、自定义 `.cmd` 启动器等），将 `native-kbm/` 合入对应 `VIctory` 源码编译并在 `victory.toml`（或 `VICTORY_GAME_DIR`）中指向游戏目录即可使用；**不适用于** `VIctory` 之外的其他不相关模拟器。
+> **兼容性说明**：支持任意基于 VIctory 的衍生分支或启动器（如 coolfox、Darner 或自定义脚本），将 `native-kbm/` 合入对应运行器源码编译并在配置中指向游戏目录即可使用；**不适用于** VIctory 之外的不相关模拟器。
 
 ### 目录结构
 
