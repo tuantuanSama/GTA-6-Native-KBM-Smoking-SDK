@@ -1,8 +1,8 @@
 <div align="center">
 
-# Smoking-SDK
+# VIctory · Smoking-SDK
 
-**Pure Native Keyboard & Mouse (KBM) & Workbench Source Add-on for VIctory**
+**Native Keyboard & Mouse (KBM) & Workbench Source Add-on for [VIctory](https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK)**
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square&logo=windows)
 ![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat-square)
