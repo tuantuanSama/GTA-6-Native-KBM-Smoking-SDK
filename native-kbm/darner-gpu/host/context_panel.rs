@@ -259,6 +259,19 @@ impl View {
         out.push(Row::new(hint, Style::Quiet, Target::None));
         out.push(Row::new("返回列表", Style::Item, Target::Back).right("← / Backspace"));
     }
+    fn hud_label(&self, prompt: script_hud::Prompt) -> String {
+        let fallback = match prompt.route {
+            script_hud::Route::Text => "未命名提示",
+            script_hud::Route::Meter => "未命名仪表提示",
+        };
+        let name = script_hud::action(prompt.id).map_or(fallback, |info| info.name.as_str());
+        if prompt.route == script_hud::Route::Text {
+            if let Some(seen) = self.seen.iter().flatten().find(|p| p.action_hash() == prompt.id && !p.label().is_empty()) {
+                return chinese_prompt_label(seen.label(), name);
+            }
+        }
+        name.to_owned()
+    }
     fn detail(&self, out: &mut Vec<Row>, entry: Entry) {
         let hash = match entry { Entry::Catalog(h) => h, Entry::Seen(p) => p.action_hash(), Entry::Hud(p) => p.id, _ => 0 };
         if let (Some(keys), Some(slot)) = (self.wheel, wheel_keys::action_slot(hash)) {
@@ -267,9 +280,9 @@ impl View {
         }
         if let Entry::Hud(prompt) = entry {
             let info = script_hud::action(prompt.id);
-            let source = match prompt.route { script_hud::Route::Text => "脚本提示", script_hud::Route::Meter => "脚本仪表" };
+            let source = match prompt.route { script_hud::Route::Text => "游戏提示", script_hud::Route::Meter => "脚本仪表" };
             out.push(Row::new(info.map_or(source, |i| i.family.as_str()), Style::Tag, Target::None).right(source));
-            out.push(Row::new(shorten(info.map_or("未命名提示", |i| i.name.as_str()), 24), Style::Item, Target::None));
+            out.push(Row::new(shorten(&self.hud_label(prompt), 24), Style::Item, Target::None));
             out.push(Row::new(format!("动作 {:08x} · 仅代表刚收到的提示", prompt.id), Style::Quiet, Target::None));
             let caps = hud_caps(prompt);
             out.push(Row::new(if caps.is_empty() { "未核对键帽" } else { "提示键帽" }, Style::Caps, Target::None).caps(caps));
@@ -391,19 +404,20 @@ impl View {
         for &prompt in self.hud.iter().flatten() {
             if self.wheel.is_some() && wheel_keys::action_slot(prompt.id)
                 .is_some_and(|i| self.wheel_offers[usize::from(i)]) { continue; }
+            if self.reviewed.is_some() && reviewed_keys::action_slot(prompt.id)
+                .is_some_and(|i| self.reviewed_offers[usize::from(i)]) { continue; }
             let duplicate = prompt.route == script_hud::Route::Text && self.hud.iter().flatten()
                 .any(|p| p.id == prompt.id && p.route == script_hud::Route::Meter);
             if duplicate { continue; }
-            let name = script_hud::action(prompt.id).map_or("未命名仪表提示", |i| i.name.as_str());
-            out.push(Row::new(shorten(name, 17), Style::Item, Target::Detail(Entry::Hud(prompt)))
-                .caps(hud_caps(prompt)).right(match prompt.route {script_hud::Route::Text => "脚本提示", script_hud::Route::Meter => "脚本仪表"}));
+            out.push(Row::new(shorten(&self.hud_label(prompt), 17), Style::Item, Target::Detail(Entry::Hud(prompt)))
+                .caps(hud_caps(prompt)).right(match prompt.route {script_hud::Route::Text => "游戏提示", script_hud::Route::Meter => "脚本仪表"}));
         }
         for p in self.seen.iter().flatten() {
             if self.wheel.is_some() && wheel_keys::action_slot(p.action_hash())
                 .is_some_and(|i| self.wheel_offers[usize::from(i)]) { continue; }
             if self.reviewed.is_some() && reviewed_keys::action_slot(p.action_hash())
                 .is_some_and(|i| self.reviewed_offers[usize::from(i)]) { continue; }
-            if p.label().is_empty() && self.hud.iter().flatten().any(|a| a.id == p.action_hash()) { continue; }
+            if self.hud.iter().flatten().any(|a| a.id == p.action_hash()) { continue; }
             if slot_for(p.action_hash()).is_some_and(|i| self.offers & (1 << i) != 0)
                 || (self.offers & 8 != 0 && p.action_hash() == 0 && matches!(p.label(), "关闭" | "Close")) { continue; }
             let text = chinese_prompt_label(p.label(), p.description().unwrap_or("未识别动作"));
@@ -678,6 +692,22 @@ mod tests {
         v.nav.detail = Some(Entry::Hud(prompt));
         assert_eq!(v.rows()[5].caps, vec!["Mouse1", "Mouse2"]);
         assert_eq!(v.rows()[6].target, Target::None);
+    }
+    #[test]
+    fn item_prompt_merges_localized_text_and_observed_keycap() {
+        let mut v = view();
+        let prompt = script_hud::Prompt { id: 33, route: script_hud::Route::Text, glyphs: [83, 0, 0, 0, 0, 0] };
+        v.seen[0] = Some(hot::SeenPrompt::new("Put down", prompt.id));
+        v.hud[0] = Some(prompt);
+        let rows = v.current_entries();
+        let items: Vec<_> = rows.iter().filter(|row| row.text == "放下").collect();
+        assert_eq!(items.len(), 1);
+        assert_eq!(items[0].caps, vec!["X"]);
+        assert_eq!(items[0].target, Target::Detail(Entry::Hud(prompt)));
+        let mut details = Vec::new();
+        v.detail(&mut details, Entry::Hud(prompt));
+        assert!(details.iter().any(|row| row.text == "放下"));
+        assert!(details.iter().any(|row| row.caps == vec!["X"]));
     }
     #[test]
     fn native_workout_context_names_the_state_without_inventing_a_get_up_key() {

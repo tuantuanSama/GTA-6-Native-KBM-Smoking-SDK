@@ -12,15 +12,29 @@ const SHOWN: usize = 8;
 const TTL_MS: u64 = 1_400;
 static ITEMS: Mutex<[Option<(Prompt,u64)>; SHOWN]> = Mutex::new([None; SHOWN]);
 
+fn prompt_actions(catalog: Option<&BTreeMap<u32, crate::context_hotkey::ActionInfo>>, text: &str) -> BTreeMap<u32, Action> {
+    let mut actions = BTreeMap::new();
+    if let Some(catalog) = catalog {
+        for (&id, info) in catalog {
+            actions.insert(id, Action { name: info.name.clone(), family: info.category.clone() });
+        }
+    }
+    actions.extend(text.lines().take(256).filter_map(|line| {
+        let mut cells = line.splitn(3, '\t');
+        let id = u32::from_str_radix(cells.next()?,16).ok()?;
+        Some((id, Action { family: cells.next()?.to_owned(), name: cells.next()?.to_owned() }))
+    }));
+    actions
+}
+
 pub(crate) fn init() {
     let _ = ACTIONS.get_or_init(|| {
-        let Some(path) = crate::context_hotkey::package_root().map(|p| p.join("plugins/script-hud.tsv")) else { return BTreeMap::new(); };
-        let Ok(text) = std::fs::read_to_string(path) else { return BTreeMap::new(); };
-        text.lines().take(256).filter_map(|line| {
-            let mut cells = line.splitn(3, '\t');
-            let id = u32::from_str_radix(cells.next()?,16).ok()?;
-            Some((id, Action { family: cells.next()?.to_owned(), name: cells.next()?.to_owned() }))
-        }).collect()
+        // Ordinary item/drop prompts also carry live native keycaps. The
+        // optional script list enriches metadata without restricting coverage.
+        let text = crate::context_hotkey::package_root()
+            .and_then(|p| std::fs::read_to_string(p.join("plugins/script-hud.tsv")).ok())
+            .unwrap_or_default();
+        prompt_actions(crate::context_hotkey::catalog(), &text)
     });
 }
 pub fn action(id: u32) -> Option<&'static Action> { ACTIONS.get()?.get(&id) }
@@ -55,6 +69,26 @@ pub fn cap(id: u16) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn item_metadata_is_kept_without_a_script_row_and_script_labels_take_priority() {
+        let catalog = BTreeMap::from([
+            (0xa9f2f468, crate::context_hotkey::ActionInfo {
+                name: "放下".into(), category: "物品与环境互动".into(), caps: vec!["X".into()],
+            }),
+            (123, crate::context_hotkey::ActionInfo {
+                name: "互动".into(), category: "环境".into(), caps: vec![],
+            }),
+        ]);
+        let actions = prompt_actions(Some(&catalog), "0000007b\t器材\t开始一组\n");
+        assert_eq!(actions[&0xa9f2f468].name, "放下");
+        assert_eq!(actions[&0xa9f2f468].family, "物品与环境互动");
+        assert_eq!(actions[&123].name, "开始一组");
+        assert!(!actions.contains_key(&0x35fe20e3));
+        let fallback = prompt_actions(Some(&catalog), "");
+        assert_eq!(fallback[&0xa9f2f468].name, "放下");
+        assert!(prompt_actions(None, "").is_empty());
+    }
+
     #[test]
     fn observations_refresh_replace_and_expire_without_inventing_keys() {
         let mut items = [None; 2];
