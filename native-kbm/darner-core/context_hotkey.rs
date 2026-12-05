@@ -174,6 +174,18 @@ pub fn workout_state() -> u8 {
 }
 fn workout_evidence(native: bool, prompt: u8) -> u8 { if native { 3 } else { prompt } }
 
+/// Scene changes invalidate observations immediately; catalog rows never renew them.
+pub(crate) fn invalidate_scene_prompts() {
+    crate::script_hud::clear();
+    crate::reviewed_keys::clear();
+    crate::wheel_keys::clear();
+    WORLD_SEEN.store(0, Relaxed);
+    EXAMINE_SEEN.store(0, Relaxed);
+    WORKOUT_CONTEXT.store(false, Relaxed);
+    *ACTIVITY.lock().unwrap_or_else(|e| e.into_inner()) = Activity::default();
+    *SEEN.lock().unwrap_or_else(|e| e.into_inner()) = [None; SHOWN_PROMPTS];
+}
+
 pub fn observed_prompts() -> [Option<SeenPrompt>; SHOWN_PROMPTS] {
     let now = clock();
     SEEN.lock().unwrap_or_else(|e| e.into_inner()).map(|entry| {

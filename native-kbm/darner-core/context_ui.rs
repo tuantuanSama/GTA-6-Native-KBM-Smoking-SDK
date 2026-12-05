@@ -9,7 +9,11 @@ pub const LIST_ROWS: usize = 6;
 pub enum Layer { #[default] Unknown, Play, Pause, Map, Settings, Saves, Photo, Shop, Phone, Scanner, Wheel, Radio, Trunk }
 static LAYER: AtomicU8 = AtomicU8::new(0);
 pub fn set_layer(layer: Layer) {
-    LAYER.store(layer as u8, Relaxed);
+    if LAYER.swap(layer as u8, Relaxed) != layer as u8 {
+        hot::invalidate_scene_prompts();
+        hot::cancel_edit();
+        clear_edit();
+    }
     if layer != Layer::Wheel { crate::wheel_keys::clear(); }
     if wheel_capture().is_some_and(|slot| !crate::wheel_keys::offered(slot)) {
         WHEEL_EDIT.store(0, Relaxed);
@@ -52,7 +56,14 @@ pub fn nav_edge(held: &mut u8, command: u8, released: bool, repeat: bool) -> boo
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum Seat { #[default] Unknown, Foot, Driver, Cycle, Passenger, Air, Parachute, Swim }
 static SEAT: AtomicU8 = AtomicU8::new(0);
-pub fn set_seat(seat: Seat) { SEAT.store(seat as u8, Relaxed); if seat != Seat::Driver { DRIVE_EDIT.store(0, Relaxed); } }
+pub fn set_seat(seat: Seat) {
+    if SEAT.swap(seat as u8, Relaxed) != seat as u8 {
+        hot::invalidate_scene_prompts();
+        hot::cancel_edit();
+        clear_edit();
+    }
+    if seat != Seat::Driver { DRIVE_EDIT.store(0, Relaxed); }
+}
 pub fn seat() -> Seat {
     [Seat::Unknown, Seat::Foot, Seat::Driver, Seat::Cycle, Seat::Passenger, Seat::Air, Seat::Parachute, Seat::Swim]
         .get(SEAT.load(Relaxed) as usize).copied().unwrap_or_default()
@@ -225,6 +236,32 @@ pub fn navigate(cmd: u8, layout: Option<hot::PanelLayout>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_layer_or_seat_change_expires_live_prompts_but_a_refresh_does_not() {
+        set_layer(Layer::Play);
+        set_seat(Seat::Foot);
+        hot::note_prompt("放下", 0xa9f2f468);
+        hot::observe(3);
+        crate::script_hud::observe(123, crate::script_hud::Route::Meter, &[83]);
+        set_layer(Layer::Play);
+        set_seat(Seat::Foot);
+        assert!(hot::world_offered());
+        assert!(hot::observed_prompts().iter().any(Option::is_some));
+        assert!(crate::script_hud::snapshot().iter().any(Option::is_some));
+        set_layer(Layer::Pause);
+        assert!(!hot::world_offered());
+        assert!(hot::observed_prompts().iter().all(Option::is_none));
+        assert!(crate::script_hud::snapshot().iter().all(Option::is_none));
+        set_layer(Layer::Play);
+        hot::note_prompt("放下", 0xa9f2f468);
+        hot::observe(3);
+        set_seat(Seat::Driver);
+        assert!(!hot::world_offered());
+        assert!(hot::observed_prompts().iter().all(Option::is_none));
+        set_seat(Seat::Unknown);
+        set_layer(Layer::Unknown);
+    }
+
     #[test]
     fn detail_back_keeps_the_category_page() {
         let mut n = Nav::new();

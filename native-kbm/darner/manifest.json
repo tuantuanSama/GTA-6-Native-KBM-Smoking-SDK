@@ -7,12 +7,12 @@
     {
       "source": "native-kbm/darner-core/context_hotkey.rs",
       "target": "crates/darner-core/src/context_hotkey.rs",
-      "sha256": "2df314355ec63f78dd2ec05705ab85b752a2770f7ddb9aa4d4dc3b7519ece5b7"
+      "sha256": "f904ef21ba815361e8a20ff4b2a651e56696d68cbe5a8071939257502f18d8f7"
     },
     {
       "source": "native-kbm/darner-core/context_ui.rs",
       "target": "crates/darner-core/src/context_ui.rs",
-      "sha256": "83fc97b2ff366974d10561c3a559ee588ec57a1ccefd585b47f20abf29966e71"
+      "sha256": "3b39802e8e837ca2dc8134568b51d74c667a9c53184416ce2bc41302d0e0fe6f"
     },
     {
       "source": "native-kbm/darner-core/drive_keys.rs",
