@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "variant": "darner",
+  "patch": "native-kbm/darner/integration.patch",
+  "patch_sha256": "2acb3b9c0e2d40da28cc3145e2ced37070b88c99409b4bcf1008829325f7b402",
+  "overlays": [
+    {
+      "source": "native-kbm/darner-core/context_hotkey.rs",
+      "target": "crates/darner-core/src/context_hotkey.rs",
+      "sha256": "2df314355ec63f78dd2ec05705ab85b752a2770f7ddb9aa4d4dc3b7519ece5b7"
+    },
+    {
+      "source": "native-kbm/darner-core/context_ui.rs",
+      "target": "crates/darner-core/src/context_ui.rs",
+      "sha256": "83fc97b2ff366974d10561c3a559ee588ec57a1ccefd585b47f20abf29966e71"
+    },
+    {
+      "source": "native-kbm/darner-core/drive_keys.rs",
+      "target": "crates/darner-core/src/drive_keys.rs",
+      "sha256": "4bc34a743edd923bb75fa150ee443bace42551d9a033a28e691672acfd971295"
+    },
+    {
+      "source": "native-kbm/darner-core/native_keys.rs",
+      "target": "crates/darner-core/src/native_keys.rs",
+      "sha256": "89930911eaa3da2d62459f4402bcc1bb3aa29e045ab6309b78283ae9276e2f67"
+    },
+    {
+      "source": "native-kbm/darner-core/reviewed_keys.rs",
+      "target": "crates/darner-core/src/reviewed_keys.rs",
+      "sha256": "d275c37e7204b7c501563034acdb5474e2505d2936b501094496236eecbdbf5d"
+    },
+    {
+      "source": "native-kbm/darner-core/script_hud.rs",
+      "target": "crates/darner-core/src/script_hud.rs",
+      "sha256": "71247ce99781639e14f2bccfc533f95973dfb17f9533b6715a4b79464ef11850"
+    },
+    {
+      "source": "native-kbm/darner-core/wheel_keys.rs",
+      "target": "crates/darner-core/src/wheel_keys.rs",
+      "sha256": "4323de061898973033890890c6652af29e0b465fcc079c0226593740f79a1633"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/driver_seat.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/driver_seat.rs",
+      "sha256": "64c89000fc6b237c480399f7961d8efe54a573b0515476c11d48ccde5817204b"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/frontend.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/frontend.rs",
+      "sha256": "c83c70a908964f1dc34b9aae69cdd9fd16ffd003333c4924d761a05e2fbd3807"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/native_audit.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/native_audit.rs",
+      "sha256": "c268879e534c8a2b3c3ccef7b53ea82d49c286d3fb8b7ae0824b3c2100087543"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/native_contexts.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/native_contexts.rs",
+      "sha256": "8075d2dc5782eaaf7a35db9933a8be4cbccf6614870df975b8d40051e48e1278"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/native_devices.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/native_devices.rs",
+      "sha256": "2ce4a8b4bf496d2cf4bda58c8ff33475f28804c70e22a8d4ccbcf85c1a47b653"
+    },
+    {
+      "source": "native-kbm/darner-hle/gameinput/wheel_state.rs",
+      "target": "crates/darner-hle/src/modules/gameinput/wheel_state.rs",
+      "sha256": "af355099fd30d7f76539d8457179f9a612baf1927dd7f2129e4815f447e1aa5b"
+    },
+    {
+      "source": "native-kbm/darner-gpu/host/context_panel.rs",
+      "target": "crates/darner-gpu/src/host/context_panel.rs",
+      "sha256": "93bd26bff3eaf18148a4fcc8245aa0f6cb1f5e6cfeec67f9e34c5b7de995767b"
+    },
+    {
+      "source": "native-kbm/darner-gpu/host/kbm_buffers.rs",
+      "target": "crates/darner-gpu/src/host/kbm_buffers.rs",
+      "sha256": "4e8c92a64f4609e454cb6474ef5f9499d7fb9ba8edd554906c6d4f9fae0a8b2a"
+    },
+    {
+      "source": "native-kbm/darner-gpu/host/workbench_art.rs",
+      "target": "crates/darner-gpu/src/host/workbench_art.rs",
+      "sha256": "2f72b8b2bb5852429ea0e96731062a3bc2c5d8e63e36d0e1e9bf5d028138c284"
+    },
+    {
+      "source": "native-kbm/darner-gpu/host/workbench_text.rs",
+      "target": "crates/darner-gpu/src/host/workbench_text.rs",
+      "sha256": "e3466f6c74cdc5e62a2ecbe7922ac351d2119bf143985a71483aee2060180774"
+    },
+    {
+      "source": "native-kbm/darner-app/native_kbm.rs",
+      "target": "apps/darner/src/native_kbm.rs",
+      "sha256": "ce3fbb4bb4bbe8c3e955faa512ac850f49830c74a99b36aea9a106faf0df9459"
+    },
+    {
+      "source": "native-kbm/darner-loader/scarlett_mouse.rs",
+      "target": "crates/darner-loader/src/scarlett_mouse.rs",
+      "sha256": "2c20bb615a36170a8566b4239196ab216178cf94d3b06780c40c1999e49d1497"
+    },
+    {
+      "source": "native-kbm/darner-plugin/context_hotkey.rs",
+      "target": "tools/context_hotkey.rs",
+      "sha256": "cefab5b94a96e848007a341246fb514fa8c3be817cc50d4c85939e31eb51146d"
+    },
+    {
+      "source": "native-kbm/darner-game/prompts/native.rs",
+      "target": "crates/darner-game/src/prompts/native.rs",
+      "sha256": "0492a0ae759810c18fe43a896465fc4171daf9676b363541f1fc1bdc6f6a5a4b"
+    }
+  ],
+  "patches": [
+    {
+      "target": "apps/darner/src/run.rs",
+      "before_sha256": "ddd9774d9d55e9f86858bdcd64f30758583709cc4fb473fa4ee685acd100fb23",
+      "after_sha256": "078653b78564dac0d235cd35ea3bf335f3414dcd3d45c8aa7c06a7672744addf"
+    },
+    {
+      "target": "crates/darner-core/src/lib.rs",
+      "before_sha256": "53d7f0a98a90554509893f665ba34e90d7fae4e30d8ffcc74883aea35b371b86",
+      "after_sha256": "1b070bd7712620914c01fe613dad9be3d4b260142ad9a897b426db3dc885e003"
+    },
+    {
+      "target": "crates/darner-formats/src/gfx.rs",
+      "before_sha256": "30a282844872b9be9c6d76ab4724d512979d8766487da4104ad41ee29420e83e",
+      "after_sha256": "b38418372e4bb2ec9de60ffa4e4327ff26cab9df6196dbd3494da5018530586b"
+    },
+    {
+      "target": "crates/darner-game/src/prompts/hook.rs",
+      "before_sha256": "57294d6dc707d47772ad6fd350d79e990eac146810e43ca9df6e391949c3af6a",
+      "after_sha256": "ae7520ce4136b8271fb6a3c47da51860c44ff2cb9cc536019130444da9b6e306"
+    },
+    {
+      "target": "crates/darner-game/src/prompts.rs",
+      "before_sha256": "764561592dbf737f5f6f39462ac7a77a2fc08dc44b13ecd1b0cc9ffcb77af18e",
+      "after_sha256": "526a1f994255afed237edef66272808c1c5a10495181d8c4674a940bbcb7a0c9"
+    },
+    {
+      "target": "crates/darner-gpu/src/frame.rs",
+      "before_sha256": "fe2311a3a557d46c5077f46450f2854cb33c69616e75f3c9ed95e7397ce0bf6c",
+      "after_sha256": "5f168490ff89b7a2b72537be3e22a59230732a85eed0dd4bcf0de38945525a2b"
+    },
+    {
+      "target": "crates/darner-gpu/src/host/menu.rs",
+      "before_sha256": "472e2f33a125703cba7fbc1eed8e873f485acb566989d8c4ba5c50cfdb51e035",
+      "after_sha256": "062d79233813839cde83053d713572c99126de863d513c827a6035ea22c28bf1"
+    },
+    {
+      "target": "crates/darner-gpu/src/host.rs",
+      "before_sha256": "af252c87fc02d105faa72b63d1ebcd4f012dc11a6e0c617e2e9932e34b3eb16b",
+      "after_sha256": "6a7d90634e7a8f5a8ac0e4011eafc6a9805eb83ad3d0e4b02c3a363bc88320be"
+    },
+    {
+      "target": "crates/darner-gpu/src/lib.rs",
+      "before_sha256": "41ca3ab931541360d7ed91cbcec75c431850c7d0ddd5b0f5b202cc51cbd5bc65",
+      "after_sha256": "88c41b133c47d5bfe7b8b3222ed2e3b389a89ec7780e17c4e3d5fb4489747d41"
+    },
+    {
+      "target": "crates/darner-gpu/src/streamline.rs",
+      "before_sha256": "64f7b10700f04517b25edeae58b41d0889b767c37beb841aed3377918e904d9e",
+      "after_sha256": "f89f9cb14d1c2014b68f9404fbd237b4a83facfd3682a360523dee33c49f4009"
+    },
+    {
+      "target": "crates/darner-hle/src/modules/files.rs",
+      "before_sha256": "63509d6de52cff7b354b7aeb8a2f6e263874b5aa89105ec69f73b7c9f4dd34f1",
+      "after_sha256": "4c65b566e861216145beca08628dd942d9b6baa3b25810627280e0e3ce12fe05"
+    },
+    {
+      "target": "crates/darner-hle/src/modules/gameinput.rs",
+      "before_sha256": "9155da63a261f7b537952ed533497e057449bac08494b897c4cadc0e615b3b6b",
+      "after_sha256": "4e8ec50f10a1c2a18f4fb6e2e95cc6477338fc95ddea5cfeb2675cb259fdf942"
+    },
+    {
+      "target": "crates/darner-loader/src/callhook.rs",
+      "before_sha256": "4e657643b54e044f7e6f2bbc3777fdc2641b708de4295e6f4296a0a67ba99457",
+      "after_sha256": "752e06a6d36f26bd0dfbf419769c4ad2691e010cbe297190c39b9d1b457336e6"
+    },
+    {
+      "target": "crates/darner-loader/src/windows.rs",
+      "before_sha256": "6acf8f3f5c41e115848bc6259885ae5aeb72f986492e66bbea4d99b1b566821f",
+      "after_sha256": "51418a8a4f57b75c6daa51c71e769cd1429bca625054b6466acb2f334761164a"
+    },
+    {
+      "target": "apps/darner/src/main.rs",
+      "before_sha256": "f40de95c41e266037ae7fef96a77e8adfd4316a11ff06718492d76f569181664",
+      "after_sha256": "4d501fa414f24930501bc4cdfbd2d36b3130dbc6d4e52f704843c75ee1df46eb"
+    },
+    {
+      "target": "apps/darner/src/play.rs",
+      "before_sha256": "c45ed88c0d851a6b8903be1478fac101afc84ddca2ceb29cbd703ccd452bef85",
+      "after_sha256": "201e144eb84089483b4c87320be94aad07a786a016e7d27139aeffcfa2def4ef"
+    },
+    {
+      "target": "crates/darner-hle/src/modules/lifecycle.rs",
+      "before_sha256": "2d809827d6075d44b7b6405e7b3f8645433250ce8f9c8a91a71adfedbbb7c863",
+      "after_sha256": "4f977dc9c515ee040a4d6fc7fe83755f9fd2945fbb96c9652cbb7335ed4f4bc6"
+    }
+  ]
+}

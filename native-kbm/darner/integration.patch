@@ -1,0 +1,1259 @@
+--- a/apps/darner/src/run.rs
++++ b/apps/darner/src/run.rs
+@@ -698,6 +698,69 @@
+     );
+     // The console's fixed drives: the package as `G:`, temporary files `T:`.
+     darner_hle::modules::files::mount_at('G', title_dir);
++    let native_keys = title.id == 0x7952987a
++        && std::env::var_os("DARNER_PC_CONTROLS").is_some_and(|value| value == "1");
++    let mut native_movie = None;
++    let mut native_binding_index = None;
++    if title.id == 0x7952987a {
++        let runner = std::env::current_exe()?;
++        let directory = std::env::var_os("DARNER_NATIVE_KBM_DIR").map(std::path::PathBuf::from)
++            .unwrap_or_else(|| runner.parent().unwrap_or(Path::new(".")).join("native-kbm"));
++        let ui = directory.join("phone-ui");
++        let digest = |path: &Path| -> std::io::Result<blake3::Hash> {
++            let mut hasher = blake3::Hasher::new();
++            std::io::copy(&mut std::fs::File::open(path)?, &mut hasher)?;
++            Ok(hasher.finalize())
++        };
++        if native_keys {
++            anyhow::ensure!(
++                digest(&title_dir.join("data.rpf"))?.to_hex().as_str() ==
++                    "11c46ae303c5ea177a7197b6d221b919270c5aa76575db98ee784cedf7e2c7b2",
++                "native keyboard/mouse package does not match the installed title archive"
++            );
++            // Name immutable packages by digest. Publishing the manifest switches both launch modes.
++            let manifest_path = ui.join("native-kbm.blake3");
++            let revision = std::fs::read_to_string(&manifest_path)
++                .with_context(|| format!("reading native input manifest {}", manifest_path.display()))?;
++            let mut entries = revision.split_whitespace();
++            let expected = blake3::Hash::from_hex(entries.next().context("missing native archive checksum")?)?;
++            let archive = ui.join(format!("data-native-{}.rpf", expected.to_hex()));
++            anyhow::ensure!(digest(&archive)? == expected, "native keyboard/mouse archive checksum mismatch");
++            if let Some(expected_movie) = entries.next() {
++                let hash = blake3::Hash::from_hex(expected_movie)?;
++                let path = ui.join(format!("input-icons-{}.gfx", hash.to_hex()));
++                use std::io::Read;
++                let mut bytes = Vec::new();
++                std::fs::File::open(&path).with_context(|| format!("reading {}", path.display()))?
++                    .take((256 << 10) + 1).read_to_end(&mut bytes)?;
++                anyhow::ensure!(bytes.len() <= 256 << 10, "native keyboard/mouse glyph movie is too large");
++                anyhow::ensure!(blake3::hash(&bytes) == hash, "native keyboard/mouse glyph movie checksum mismatch");
++                let indexed = darner_game::prompts::hook::read_native_atlas_from_rpf(&archive)?;
++                native_movie = Some((indexed, bytes.into_boxed_slice()));
++                let index_hash = entries.next().context("missing native binding index checksum")?;
++                let index_hash = blake3::Hash::from_hex(index_hash)?;
++                let path = ui.join(format!("key-bindings-{}.tsv", index_hash.to_hex()));
++                let mut index = String::new();
++                std::fs::File::open(&path).with_context(|| format!("reading {}", path.display()))?
++                    .take((256 << 10) + 1).read_to_string(&mut index)?;
++                anyhow::ensure!(index.len() <= 256 << 10 && blake3::hash(index.as_bytes()) == index_hash,
++                    "native keyboard/mouse binding index checksum mismatch");
++                native_binding_index = Some(index);
++            }
++            anyhow::ensure!(entries.next().is_none(), "unexpected native keyboard/mouse manifest entry");
++            darner_hle::modules::files::mount_phone_archive(&archive);
++            println!("controls       native keyboard/mouse archive {}", expected.to_hex());
++        } else {
++            let phone = ui.join("data.rpf");
++            if phone.is_file() && digest(&phone)?.to_hex().as_str() ==
++                "029e50f157cad20ec0e219620bf7c5e0ff9fbfe560531e29659bc528443c11e3"
++                && digest(&title_dir.join("data.rpf"))?.to_hex().as_str() ==
++                "11c46ae303c5ea177a7197b6d221b919270c5aa76575db98ee784cedf7e2c7b2"
++            {
++                darner_hle::modules::files::mount_phone_archive(&phone);
++            }
++        }
++    }
+     let temp = cfg.data_subdir(&format!("{:08X}/temp", title.id))?;
+     darner_hle::modules::files::mount_at('T', &temp);
+     // The F1 menu's save sharing, and an import it staged put in place before the title runs.
+@@ -786,7 +849,51 @@
+     // the start (unless DARNER_PROMPTS is xbox), the title's own Xbox
+     // pictures otherwise. (Keys used to be drawn unless DARNER_PROMPTS said
+     // otherwise, so players on a pad saw keys.)
+-    if execute && keyboard_selected() {
++    if execute && native_keys {
++        use darner_hle::modules::gameinput::native_audit;
++        anyhow::ensure!(native_audit::bind_image(image.base(), hash.as_str()),
++            "native context detection requires the verified Scarlett executable");
++        let plugin = darner_core::context_hotkey::initialize();
++        if std::env::var_os("DARNER_NATIVE_CONTEXT_PLUGIN").is_some_and(|v| v == "1") {
++            anyhow::ensure!(plugin, "the contextual hotkey plugin is missing or incompatible");
++            darner_core::native_keys::prepare_context_profile();
++            darner_core::drive_keys::prepare();
++            darner_core::reviewed_keys::prepare();
++            darner_core::wheel_keys::prepare();
++            println!("controls       contextual hotkey plugin loaded");
++        }
++        let context = darner_game::prompts::native::PromptContext {
++            menu_key: native_audit::prompt_menu_key,
++            account_screen: native_audit::prompt_account_screen,
++            layout: native_audit::prompt_layout,
++            button_option: native_audit::prompt_button_option,
++            armed_melee: native_audit::standard_armed_on_foot,
++            gameplay: native_audit::prompt_gameplay,
++        };
++        // SAFETY: the image matches the native profile and no title threads have run.
++        unsafe { darner_game::prompts::native::install(&image, &hash, native_binding_index.as_deref(), context) }?;
++        if let Some((indexed, movie)) = native_movie {
++            let offsets = build.context("native glyph movie requires a known title build")?.key_prompts;
++            // SAFETY: the title has not started and the movie was verified against the manifest.
++            unsafe { darner_game::prompts::hook::install_native_atlas(&image, offsets, indexed, movie) }
++                .map_err(|error| anyhow::anyhow!("native glyph movie: {error}"))?;
++            println!("prompts        prepared native glyph movie selected");
++        }
++        println!("prompts        native keyboard/mouse bindings and extended glyphs");
++        if native_keys {
++            use darner_hle::modules::gameinput;
++            anyhow::ensure!(unsafe { image.bind_scarlett_mouse(
++                gameinput::scarlett_mouse_control,
++                gameinput::native_audit::menu_key_selection,
++                gameinput::native_audit::menu_control_read,
++                gameinput::take_scarlett_account_press,
++                gameinput::scarlett_raw_input_seen,
++                || native_audit::prompt_layout() == Some(1),
++            ) }?,
++                "native mouse support requires the matching title executable");
++            println!("input          Scarlett physical mouse device bound");
++        }
++    } else if execute && keyboard_selected() {
+         redraw_prompts(&image, build, darner_game::prompts::Style::KeyCaps);
+     } else if execute && playstation_selected() {
+         redraw_prompts(&image, build, darner_game::prompts::Style::PlayStation);
+@@ -914,7 +1021,10 @@
+     darner_loader::note_at_crash(darner_hle::running_calls_at_crash);
+     darner_hle::runtime::use_console_timers();
+     // SAFETY: the title image is mapped and bound, and no title thread runs yet.
+-    unsafe { darner_hle::mousehook::install(image.base()) };
++    if !native_keys {
++        // SAFETY: the mapped image is bound and no title thread has started.
++        unsafe { darner_hle::mousehook::install(image.base()) };
++    }
+     #[cfg(feature = "diagnostics")]
+     diagnostics(&image, &cfg);
+     // In every build, so a release run can be timed on the game clock.
+--- a/crates/darner-core/src/lib.rs
++++ b/crates/darner-core/src/lib.rs
+@@ -7,6 +7,13 @@
+ //! * [`pad`]: the keys of the keyboard's stand-in gamepad.
+ 
+ pub mod config;
++pub mod context_hotkey;
++pub mod context_ui;
++pub mod script_hud;
++pub mod drive_keys;
++pub mod native_keys;
++pub mod reviewed_keys;
++pub mod wheel_keys;
+ pub mod folders;
+ pub mod i18n;
+ pub mod logging;
+--- a/crates/darner-formats/src/gfx.rs
++++ b/crates/darner-formats/src/gfx.rs
+@@ -368,6 +368,27 @@
+         Some(found)
+     }
+ 
++    /// The name and character ID of each entry in the movie's ExportAssets table.
++    #[must_use]
++    pub fn exports(&self) -> Option<Vec<(u16, &'a [u8])>> {
++        self.named_characters(56)
++    }
++
++    fn named_characters(&self, code: u16) -> Option<Vec<(u16, &'a [u8])>> {
++        let mut found = Vec::new();
++        for body in self.bodies(code) {
++            let mut rest = body.get(2..)?;
++            for _ in 0..u16_at(body, 0)? {
++                let id = u16_at(rest, 0)?;
++                let named = rest.get(2..)?;
++                let end = named.iter().position(|&byte| byte == 0)?;
++                found.push((id, named.get(..end)?));
++                rest = named.get(end + 1..)?;
++            }
++        }
++        Some(found)
++    }
++
+     /// A copy of the movie in which each body replaces the shape it names,
+     /// and every other tag is as it was. `None` when two bodies name one
+     /// shape, or a body names no `DefineShape3` or more than one.
+--- a/crates/darner-game/src/prompts/hook.rs
++++ b/crates/darner-game/src/prompts/hook.rs
+@@ -9,6 +9,10 @@
+ //! Nothing else about a request changes.
+ 
+ use std::cell::OnceCell;
++use std::collections::BTreeMap;
++use std::fs::File;
++use std::io::{self, Read, Seek, SeekFrom};
++use std::path::Path;
+ use std::ffi::{CString, c_char, c_void};
+ use std::mem::offset_of;
+ use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+@@ -35,6 +39,9 @@
+ /// Where the text starts in a string's block, after a size and a count
+ /// (seen there too).
+ const STRING_TEXT_OFFSET_BYTES: usize = 12;
++const NATIVE_ATLAS_RPF_OFFSET: u64 = 0x117d7000;
++const RPF_BLOCK_BYTES: usize = 64 << 10;
++const ATLAS_EXPORT: &[u8] = b"platform_xbsx.input_icons.Main_Button_";
+ 
+ /// A UI runtime string: a pointer to a block, with flags in its low bits.
+ #[repr(transparent)]
+@@ -84,6 +91,47 @@
+ }
+ 
+ static TITLE: OnceLock<Title> = OnceLock::new();
++static NATIVE_ATLAS: OnceLock<NativeAtlas> = OnceLock::new();
++
++struct NativeAtlas {
++    original: Box<[u8]>,
++    extended: Box<[u8]>,
++    exports: BTreeMap<u32, u16>,
++}
++
++impl NativeAtlas {
++    fn validate(original: Box<[u8]>, extended: Box<[u8]>) -> Result<Self, Refused> {
++        if original.get(..4) != Some(b"GFX*") || extended.get(..4) != Some(b"GFX*")
++            || extended.len() > LARGEST_MOVIE_BYTES {
++            return Err(Refused::NativeAtlas);
++        }
++        let source = atlas_exports(&original).ok_or(Refused::NativeAtlas)?;
++        let replacement = atlas_exports(&extended).ok_or(Refused::NativeAtlas)?;
++        if replacement.len() <= source.len()
++            || source.iter().any(|(number, character)| replacement.get(number) != Some(character)) {
++            return Err(Refused::NativeAtlas);
++        }
++        Ok(Self { original, extended, exports: replacement })
++    }
++}
++
++fn atlas_exports(bytes: &[u8]) -> Option<BTreeMap<u32, u16>> {
++    let movie = gfx::Movie::parse(bytes)?;
++    let sprites = movie.sprites()?;
++    let mut glyphs = BTreeMap::new();
++    for (character, name) in movie.exports()? {
++        if let Some(number) = name.strip_prefix(ATLAS_EXPORT) {
++            let number = std::str::from_utf8(number).ok()?.parse().ok()?;
++            if !sprites.iter().any(|sprite| sprite.id == character)
++                || glyphs.insert(number, character).is_some() {
++                return None;
++            }
++        }
++    }
++    (glyphs.contains_key(&4) && glyphs.contains_key(&30)).then_some(glyphs)
++}
++
++
+ 
+ /// What the icon movie is redrawn as, set once with the hook; key caps
+ /// until then.
+@@ -155,6 +203,8 @@
+     NotATitlePointer,
+     #[error("the hook is already placed")]
+     AlreadyPlaced,
++    #[error("the extended native atlas does not preserve the archive glyph exports")]
++    NativeAtlas,
+     #[error(transparent)]
+     Slot(#[from] SlotError),
+ }
+@@ -198,6 +248,50 @@
+     // SAFETY: no title thread runs, per the caller.
+     unsafe { image.write_pointer(slot, hook as usize) }?;
+     Ok(())
++}
++
++/// Read the indexed atlas at its verified Scarlett archive offset. The atlas
++/// occupies one zlib resource stream and expands to less than one RPF block.
++pub fn read_native_atlas_from_rpf(path: &Path) -> io::Result<Box<[u8]>> {
++    read_indexed_atlas(File::open(path)?, NATIVE_ATLAS_RPF_OFFSET)
++}
++
++fn read_indexed_atlas(mut source: impl Read + Seek, offset: u64) -> io::Result<Box<[u8]>> {
++    let mut magic = [0; 4];
++    source.read_exact(&mut magic)?;
++    if &magic != b"9FPR" {
++        return Err(io::Error::new(io::ErrorKind::InvalidData, "expected RPF9 archive"));
++    }
++    source.seek(SeekFrom::Start(offset))?;
++    let mut packed = Vec::new();
++    source.take(RPF_BLOCK_BYTES as u64).read_to_end(&mut packed)?;
++    let mut inflater = zlib_rs::Inflate::new(true, 15);
++    let mut movie = vec![0; RPF_BLOCK_BYTES];
++    let status = inflater.decompress(&packed, &mut movie, zlib_rs::InflateFlush::Finish)
++        .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "invalid atlas zlib stream"))?;
++    movie.truncate(inflater.total_out() as usize);
++    if status != zlib_rs::Status::StreamEnd || atlas_exports(&movie).is_none() {
++        return Err(io::Error::new(io::ErrorKind::InvalidData, "invalid indexed GFX atlas"));
++    }
++    Ok(movie.into_boxed_slice())
++}
++
++/// Install the atlas extension exclusively for the verified native profile.
++///
++/// # Safety
++/// The caller has checked the title and archive hashes, and no title thread runs yet.
++pub unsafe fn install_native_atlas(
++    image: &LoadedImage, offsets: HookOffsets, original: Box<[u8]>, extended: Box<[u8]>,
++) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
++    let atlas = NativeAtlas::validate(original, extended)?;
++    NATIVE_ATLAS.set(atlas).map_err(|_| Refused::AlreadyPlaced)?;
++    // SAFETY: forwarded from the caller.
++    unsafe { install(image, offsets, Style::KeyCaps) }?;
++    Ok(())
++}
++
++pub(super) fn has_native_atlas_glyph(number: u32) -> bool {
++    NATIVE_ATLAS.get().is_some_and(|atlas| atlas.exports.contains_key(&number))
+ }
+ 
+ /// A movie in memory, as the title's address text names it:
+@@ -374,8 +468,18 @@
+ ///
+ /// `memory` names bytes the title holds readable for this call.
+ unsafe fn keep(memory: &InMemory) {
+-    // SAFETY: forwarded from the caller.
+-    let redrawn = unsafe { copy_of(memory) }.and_then(redrawn);
++    let redrawn = if let Some(atlas) = NATIVE_ATLAS.get() {
++        if memory.len == atlas.original.len() {
++            // SAFETY: the archive store holds these bytes for this call.
++            let loaded = unsafe { std::slice::from_raw_parts(memory.address as *const u8, memory.len) };
++            (loaded == atlas.original.as_ref()).then_some(atlas.extended.as_ref())
++        } else {
++            None
++        }
++    } else {
++        // SAFETY: forwarded from the caller.
++        unsafe { copy_of(memory) }.and_then(redrawn)
++    };
+     let mut kept = kept();
+     kept.stored.retain(|stored| stored.tag != memory.tag);
+     let Some(redrawn) = redrawn else {
+@@ -670,3 +774,70 @@
+         assert_eq!(ask(3, &name, &two), served);
+     }
+ }
++
++#[cfg(test)]
++mod native_atlas_checks {
++    use super::*;
++    use std::io::Cursor;
++    use super::super::fixtures::{END, SYMBOL_CLASS, parts};
++    fn native_atlas(numbers: &[u32]) -> Box<[u8]> {
++        let icons: Vec<_> = numbers.iter().map(|&number| (number, vec![number as u16])).collect();
++        let mut parts = parts(&icons);
++        for ((_, name), number) in parts.classes.iter_mut().zip(numbers) {
++            *name = format!("platform_xbsx.input_icons.Main_Button_{number}");
++        }
++        let table_bytes = parts.classes.iter().map(|(_, name)| 3 + name.len()).sum::<usize>() + 2;
++        let mut movie = parts.movie();
++        let table_start = movie.len() - (6 + table_bytes + 6);
++        let original = ((SYMBOL_CLASS << 6) | 0x3f).to_le_bytes();
++        assert_eq!(movie[table_start..table_start + 2], original);
++        assert_eq!(movie[movie.len() - 6..][..2], ((END << 6) | 0x3f).to_le_bytes());
++        movie[table_start..table_start + 2].copy_from_slice(&((56u16 << 6) | 0x3f).to_le_bytes());
++        movie[3] = b'*';
++        movie.into_boxed_slice()
++    }
++
++    #[test]
++    fn native_extension_keeps_old_glyphs_and_adds_verified_exports() {
++        let indexed = native_atlas(&[4, 30]);
++        let extended = native_atlas(&[4, 30, 101]);
++        let atlas = NativeAtlas::validate(indexed.clone(), extended).unwrap();
++        assert!(atlas.exports.contains_key(&101));
++        assert!(!atlas.exports.contains_key(&102));
++        assert!(NativeAtlas::validate(indexed.clone(), native_atlas(&[101, 4, 30])).is_err());
++        assert!(NativeAtlas::validate(indexed, native_atlas(&[4, 30])).is_err());
++    }
++
++    #[test]
++    #[ignore = "requires the user's installed archive and extended atlas"]
++    fn supplied_native_atlas_preserves_exports_and_covers_remappable_keys() {
++        let archive = std::env::var_os("DARNER_TEST_NATIVE_ARCHIVE").expect("archive path");
++        let extension = std::env::var_os("DARNER_TEST_NATIVE_ATLAS").expect("atlas path");
++        let atlas = NativeAtlas::validate(
++            super::read_native_atlas_from_rpf(std::path::Path::new(&archive)).unwrap(),
++            std::fs::read(extension).unwrap().into_boxed_slice(),
++        ).unwrap();
++        for glyph in [80, 41, 87, 104, 105, 96, 106, 109] {
++            assert!(atlas.exports.contains_key(&glyph));
++        }
++    }
++
++    #[test]
++    fn indexed_atlas_accepts_zlib_and_stops_before_the_next_resource() {
++        let indexed = native_atlas(&[4, 30]);
++        let pack = |wrapped| {
++            let mut deflater = zlib_rs::Deflate::new(9, wrapped, 15);
++            let mut packed = vec![0; zlib_rs::compress_bound(indexed.len())];
++            assert_eq!(deflater.compress(&indexed, &mut packed, zlib_rs::DeflateFlush::Finish).unwrap(),
++                zlib_rs::Status::StreamEnd);
++            packed.truncate(deflater.total_out() as usize);
++            let mut archive = b"9FPR\0\0\0\0".to_vec();
++            archive.extend(packed);
++            archive.extend(b"following resource");
++            Cursor::new(archive)
++        };
++        assert_eq!(read_indexed_atlas(pack(true), 8).unwrap(), indexed);
++        assert_eq!(read_indexed_atlas(pack(false), 8).unwrap_err().kind(), std::io::ErrorKind::InvalidData);
++    }
++
++}
+--- a/crates/darner-game/src/prompts.rs
++++ b/crates/darner-game/src/prompts.rs
+@@ -26,6 +26,8 @@
+ #[cfg(windows)]
+ pub mod hook;
+ mod playstation;
++#[cfg(windows)]
++pub mod native;
+ 
+ /// What the icon movie's button pictures become.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+--- a/crates/darner-gpu/src/frame.rs
++++ b/crates/darner-gpu/src/frame.rs
+@@ -216,7 +216,8 @@
+ }
+ 
+ /// Frames begun so far (frame waits that ended).
+-pub(crate) fn current() -> u64 {
++/// Monotonic rendered frame number shared with the native input audit.
++pub fn current() -> u64 {
+     FRAME.load(Ordering::Relaxed)
+ }
+ 
+--- a/crates/darner-gpu/src/host/menu.rs
++++ b/crates/darner-gpu/src/host/menu.rs
+@@ -1575,7 +1575,7 @@
+     }
+ }
+ 
+-fn focused() -> bool {
++pub(super) fn focused() -> bool {
+     let mut process = 0;
+     // SAFETY: plain queries; room for the answer.
+     unsafe {
+--- a/crates/darner-gpu/src/host.rs
++++ b/crates/darner-gpu/src/host.rs
+@@ -9001,6 +9001,10 @@
+ pub use hdr::hdr_display_info;
+ pub(crate) use hdr::{hdr_active, paper_white, set_plane_color_space};
+ mod menu;
++mod context_panel;
++mod kbm_buffers;
++mod workbench_text;
++mod workbench_art;
+ pub use menu::{settings_pad_capture, settings_pad_key};
+ pub(crate) use menu::{followed as followed_link, merged_settings, presets as menu_presets, rows as menu_rows, settings_file, write_whole};
+ mod pace;
+@@ -18994,6 +18998,7 @@
+     advisor: panel::Advisor,
+     /// The F1 settings menu.
+     menu: menu::Menu,
++    context_panel: context_panel::ContextPanel,
+     /// The swap chain lets a frame be shown at once ([`tearing`]): its flags, kept for
+     /// ResizeBuffers, which may not change them.
+     tearing: bool,
+@@ -20476,6 +20481,9 @@
+             }
+             p.advisor.draw(self, copy, &back, (width, height), format, p.notice.showing());
+             p.menu.draw(self, copy, &back, (width, height), format);
++            if darner_core::context_hotkey::active() && !crate::SETTINGS_MENU_OPEN.load(Ordering::Relaxed) {
++                p.context_panel.draw(self, copy, &back, (width, height), format);
++            }
+             #[cfg(not(feature = "diagnostics"))]
+             let _ = frame;
+             if composed {
+@@ -20784,6 +20792,7 @@
+                 low_commit: low_commit::Watch::default(),
+                 advisor: panel::Advisor::new(),
+                 menu: menu::Menu::new(),
++                context_panel: context_panel::ContextPanel::default(),
+                 tearing,
+                 presents_tearing: tearing,
+                 present_refused: false,
+@@ -22117,7 +22126,11 @@
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
+-    // SAFETY: the default handling for our window.
++    if let Some(input) = crate::INPUT_WINDOW_HANDLER.get()
++        && let Some(result) = input(hwnd.0, message, wparam.0, lparam.0) {
++        return LRESULT(result);
++    }
++    // SAFETY: unhandled messages retain the normal window processing.
+     unsafe { DefWindowProcW(hwnd, message, wparam, lparam) }
+ }
+ 
+--- a/crates/darner-gpu/src/lib.rs
++++ b/crates/darner-gpu/src/lib.rs
+@@ -506,3 +506,9 @@
+         assert_eq!(parse_key_stick_menu(Some("7")), 1.0);
+     }
+ }
++
++/// Native device messages from the presentation window.
++#[cfg(windows)]
++pub type InputWindowHandler = fn(*mut std::ffi::c_void, u32, usize, isize) -> Option<isize>;
++#[cfg(windows)]
++pub static INPUT_WINDOW_HANDLER: std::sync::OnceLock<InputWindowHandler> = std::sync::OnceLock::new();
+--- a/crates/darner-gpu/src/streamline.rs
++++ b/crates/darner-gpu/src/streamline.rs
+@@ -3443,6 +3443,8 @@
+ static FG_PER: AtomicU64 = AtomicU64::new(FG_DISABLED);
+ 
+ fn framegen_wanted() -> u32 {
++    // The workbench is rendered at output resolution; restore the selected mode on close.
++    if darner_core::context_hotkey::panel_open() { return 0; }
+     match FG_WANTED.load(Relaxed) {
+         u32::MAX => framegen_times(),
+         n => n,
+--- a/crates/darner-hle/src/modules/files.rs
++++ b/crates/darner-hle/src/modules/files.rs
+@@ -40,6 +40,13 @@
+ /// Mounted drives: upper-case letter and host root (UTF-16, no trailing
+ /// separator, no NUL).
+ static DRIVES: Mutex<Vec<(u16, Vec<u16>)>> = Mutex::new(Vec::new());
++
++static PHONE_ARCHIVE: std::sync::OnceLock<Vec<u16>> = std::sync::OnceLock::new();
++
++/// A verified copy of the title archive containing native phone captions.
++pub fn mount_phone_archive(path: &Path) {
++    let _ = PHONE_ARCHIVE.set(path.as_os_str().encode_wide().chain([0]).collect());
++}
+ 
+ fn drives() -> MutexGuard<'static, Vec<(u16, Vec<u16>)>> {
+     DRIVES.lock().unwrap_or_else(|e| e.into_inner())
+@@ -196,6 +203,14 @@
+     let drives = drives();
+     let (_, root) = drives.iter().find(|(l, _)| *l == letter)?;
+     let tail = &rest[2..];
++    if letter == u16::from(b'G') && let Some(file) = PHONE_ARCHIVE.get() {
++        let name = tail.strip_prefix(&[u16::from(b'\\')])
++            .or_else(|| tail.strip_prefix(&[u16::from(b'/')])).unwrap_or(tail);
++        if name.len() == 8 && name.iter().zip(b"data.rpf").all(|(&a,b)|
++            u8::try_from(a).is_ok_and(|c| c.eq_ignore_ascii_case(b))) {
++            return Some(file.clone());
++        }
++    }
+     if prefix.is_empty() && root.len() + tail.len() >= LONG {
+         let mut out = verbatim(root, tail);
+         out.push(0);
+--- a/crates/darner-hle/src/modules/gameinput.rs
++++ b/crates/darner-hle/src/modules/gameinput.rs
+@@ -89,6 +89,43 @@
+         // Their readers send it with their next report.
+         std::thread::sleep(std::time::Duration::from_millis(100));
+     }
++}
++
++#[cfg(windows)]
++pub(crate) mod native_devices;
++#[cfg(windows)]
++pub mod native_audit;
++
++pub(crate) fn scarlett_pc_controls() -> bool {
++    static ENABLED: LazyLock<bool> = LazyLock::new(|| {
++        cfg!(windows) && std::env::var_os("DARNER_PC_CONTROLS").is_some_and(|value| value == "1")
++    });
++    *ENABLED
++}
++
++#[cfg(windows)]
++pub fn scarlett_mouse_control(code: u32) -> (f32, u32) {
++    let radio = code == native_devices::RADIO_BUTTON;
++    native_audit::device_query(if radio { KEYBOARD_KIND } else { MOUSE_KIND });
++    let (value, edges) = native_devices::title_mouse_control(code);
++    if edges != 0 {
++        if radio {
++            native_audit::menu_control_read(code, value != 0.0, edges, darner_gpu::frame::current());
++        } else {
++            native_audit::mouse_control_read(code, value != 0.0, edges);
++        }
++    }
++    (value, edges)
++}
++
++#[cfg(windows)]
++pub fn take_scarlett_account_press() -> Option<u8> {
++    native_devices::take_account_press()
++}
++
++#[cfg(windows)]
++pub fn scarlett_raw_input_seen() -> bool {
++    native_devices::raw_input_seen()
+ }
+ 
+ /// The documented errors.
+@@ -772,7 +809,9 @@
+ /// Whether `id` is one of our devices' (`APP_LOCAL_DEVICE_ID`), for
+ /// `XUserFindForDevice`.
+ pub(crate) fn is_device_id(id: &[u8; 32]) -> bool {
+-    (0..DEVICES).any(|i| Device::new(i).info.id == *id)
++    (0..DEVICES).any(|i| {
++        (!scarlett_pc_controls() || matches!(i, KEYBOARD | MOUSE)) && Device::new(i).info.id == *id
++    })
+ }
+ 
+ /// A device id of ours, for other modules' tests.
+@@ -938,14 +977,23 @@
+     shown_input: [bool; PADS],
+ }
+ 
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum HubRouting {
++    Native,
++    Legacy { one_pad: bool },
++}
++
++impl From<bool> for HubRouting {
++    fn from(one_pad: bool) -> Self { Self::Legacy { one_pad } }
++}
++
+ pub struct Hub {
+     object: Object,
+     devices: [Device; DEVICES],
+     /// Apart from the state: XInput can be slow, and the title reads
+     /// readings every frame.
+     source: Mutex<Box<dyn Source>>,
+-    /// The title sees one pad ([`one_pad`]).
+-    one_pad: bool,
++    routing: HubRouting,
+     state: Mutex<State>,
+     /// A device callback returned.
+     returned: Condvar,
+@@ -974,7 +1022,8 @@
+ }
+ 
+ impl Hub {
+-    fn new(source: Box<dyn Source>, one_pad: bool) -> &'static Hub {
++    fn new(source: Box<dyn Source>, routing: impl Into<HubRouting>) -> &'static Hub {
++        let routing = routing.into();
+         let hub = Box::into_raw(Box::new(Hub {
+             object: Object {
+                 vtable: &INPUT,
+@@ -982,7 +1031,7 @@
+             },
+             devices: std::array::from_fn(Device::new),
+             source: Mutex::new(source),
+-            one_pad,
++            routing,
+             state: Mutex::new(State {
+                 slots: Default::default(),
+                 callbacks: Vec::new(),
+@@ -1005,7 +1054,16 @@
+ 
+     /// A hub over the host's input, polled from now on.
+     fn start(source: Box<dyn Source>) -> &'static Hub {
+-        let hub = Hub::new(source, one_pad());
++        let routing = if scarlett_pc_controls() {
++            HubRouting::Native
++        } else {
++            HubRouting::Legacy { one_pad: one_pad() }
++        };
++        let hub = Hub::new(source, routing);
++        #[cfg(windows)]
++        if routing == HubRouting::Native {
++            native_devices::start(hub);
++        }
+         hub.poll();
+         std::thread::spawn(move || {
+             loop {
+@@ -1022,6 +1080,13 @@
+ 
+     /// Reads the host once; device callbacks run on the calling thread.
+     fn poll(&self) {
++        let HubRouting::Legacy { one_pad } = self.routing else {
++            #[cfg(windows)]
++            native_devices::poll_offscreen_keys(self);
++            let events = std::mem::take(&mut self.state().pending);
++            self.deliver(events);
++            return;
++        };
+         let (pads, keys, mouse, overlay, scripted) = {
+             let mut source = lock(&self.source);
+             let mut pads: [_; PADS] = std::array::from_fn(|slot| source.pad(slot));
+@@ -1043,7 +1108,7 @@
+             (pads, keys, mouse, overlay, scripted)
+         };
+         let routing = InputRouting {
+-            one_pad: self.one_pad,
++            one_pad,
+             pads_only: pads_only(),
+             menu_open: darner_gpu::SETTINGS_MENU_OPEN.load(Ordering::Relaxed),
+             scripted,
+@@ -1246,7 +1311,7 @@
+ #[cfg(windows)]
+ pub(crate) fn pads_only() -> bool {
+     // The device tests feed keys and a mouse whatever the switches say.
+-    !cfg!(test) && pads_only_for(controls(), mnk_on())
++    !cfg!(test) && !scarlett_pc_controls() && pads_only_for(controls(), mnk_on())
+ }
+ 
+ /// [`pads_only`] for a CONTROLS mode and MOUSE AND KEYBOARD.
+@@ -1262,7 +1327,7 @@
+ /// Whether the active input path uses the keys pictured by the stock prompt renderer.
+ #[cfg(windows)]
+ pub fn uses_stock_key_prompts() -> bool {
+-    stock_key_prompts_for(
++    !scarlett_pc_controls() && stock_key_prompts_for(
+         controls(), mnk_on(), native_mouse_enabled(),
+         std::env::var_os("DARNER_MNK_BINDINGS").is_some(),
+     )
+@@ -1290,7 +1355,7 @@
+ /// KEYBOARD, the opposite of [`pads_only`]. GAMEPAD and DUALSENSE never.
+ #[cfg(windows)]
+ pub fn key_prompts() -> bool {
+-    !pads_only_for(controls(), mnk_on())
++    scarlett_pc_controls() || !pads_only_for(controls(), mnk_on())
+ }
+ #[cfg(not(windows))]
+ pub fn key_prompts() -> bool {
+@@ -1301,7 +1366,7 @@
+ /// keyboard prompts; `None` while it is off or its file does not read.
+ #[cfg(windows)]
+ pub fn prompt_keys() -> Option<Vec<(darner_core::pad::PadControl, Vec<u8>)>> {
+-    mnk::prompt_keys()
++    if scarlett_pc_controls() { None } else { mnk::prompt_keys() }
+ }
+ #[cfg(not(windows))]
+ pub fn prompt_keys() -> Option<Vec<(darner_core::pad::PadControl, Vec<u8>)>> {
+@@ -1408,6 +1473,9 @@
+     out: Out,
+ ) -> HRESULT {
+     let hub = hub(this);
++    if out.is_null() {
++        return E_INVALIDARG;
++    }
+     let state = hub.state();
+     let newest = |i: usize| {
+         state.slots[i]
+@@ -1682,8 +1750,10 @@
+     }
+     // SAFETY: checked non-null; the title passes a device id.
+     let id = unsafe { &*id };
+-    match hub(this).devices.iter().find(|d| d.info.id == *id
+-        && (d.index != MOUSE || hub(this).state().slots[MOUSE].connected)) {
++    let hub = hub(this);
++    match hub.devices.iter().find(|d| d.info.id == *id
++        && (hub.routing != HubRouting::Native || matches!(d.index, KEYBOARD | MOUSE))
++        && (d.index != MOUSE || hub.state().slots[MOUSE].connected)) {
+         Some(device) => {
+             // SAFETY: checked non-null.
+             unsafe { out.write((device as *const Device).cast()) };
+@@ -1798,7 +1868,7 @@
+ extern "system" fn set_rumble(this: *const Device, params: *const [f32; 4]) {
+     // SAFETY: one of our devices.
+     let device = unsafe { &*this };
+-    let one_pad = device.hub().one_pad;
++    let one_pad = device.hub().routing == (HubRouting::Legacy { one_pad: true });
+     if device.index >= PADS && !(one_pad && device.index == FALLBACK) {
+         return;
+     }
+@@ -1947,6 +2017,10 @@
+     let n = keys.len().min(count as usize);
+     // SAFETY: the title passes room for `count` keys.
+     unsafe { std::ptr::copy_nonoverlapping(keys.as_ptr(), out, n) };
++    #[cfg(windows)]
++    if scarlett_pc_controls() {
++        native_audit::device_query(KEYBOARD_KIND);
++    }
+     n as u32
+ }
+ extern "system" fn gamepad_state(this: *const Reading, out: *mut PadState) -> bool {
+@@ -1965,6 +2039,10 @@
+     if let Value::Mouse(state) = &reading(this).value && !out.is_null() {
+         // SAFETY: the caller supplies room for one v0 mouse state.
+         unsafe { out.write(*state) };
++        #[cfg(windows)]
++        if scarlett_pc_controls() {
++            native_audit::device_query(MOUSE_KIND);
++        }
+         return true;
+     }
+     false
+@@ -2763,7 +2841,7 @@
+ }
+ 
+ pub fn native_mouse_enabled() -> bool {
+-    *NATIVE_MOUSE_ON
++    !scarlett_pc_controls() && *NATIVE_MOUSE_ON
+ }
+ 
+ pub fn menu_mouse_enabled() -> bool {
+@@ -4097,7 +4175,9 @@
+         }
+ 
+         fn pad(&mut self, slot: usize) -> Option<PadState> {
+-            if controls() == Controls::Keyboard {
++            let native = scarlett_pc_controls();
++            let control = if native { Controls::Auto } else { controls() };
++            if control == Controls::Keyboard {
+                 return None;
+             }
+             // XInput first; HID pads take the slots XInput leaves free: PlayStation pads (PS4
+@@ -4106,11 +4186,11 @@
+             // 1 too. The F1 menu's DualSense source: both, no XInput.
+             if slot == 0 {
+                 use super::playstation::Mode;
+-                let dualsense_only = controls() == Controls::DualSense;
++                let dualsense_only = control == Controls::DualSense;
+                 let route = XInputRoute::for_poll(
+                     dualsense_only,
+                     super::native_mouse_enabled(),
+-                    super::mnk::enabled(),
++                    !native && super::mnk::enabled(),
+                 );
+                 let xinput = if route == XInputRoute::Gameplay {
+                     std::array::from_fn(|slot| self.xinput(slot))
+@@ -4167,7 +4247,7 @@
+                     Instant::now,
+                     focused,
+                     reset_idle_timers,
+-                    scripted,
++                    || if native { Vec::new() } else { scripted() },
+                 );
+             }
+             self.pads[slot]
+@@ -4243,6 +4323,9 @@
+             "Esc" => 0x1B,
+             "Tab" => 0x09,
+             "Back" => 0x08,
++            "Ctrl" => 0xA2,
++            "Shift" => 0xA0,
++            "Space" => 0x20,
+             "Up" => 0x26,
+             "Down" => 0x28,
+             "Left" => 0x25,
+@@ -4279,7 +4362,7 @@
+     /// with or without focus. Keys as [`key_code`] names them (the stand-in
+     /// pad's table maps them to buttons). Also the keys of [`live`]
+     /// (`DARNER_KEYS_FILE`).
+-    fn scripted() -> Vec<u8> {
++    pub(super) fn scripted() -> Vec<u8> {
+         static SCRIPT: LazyLock<(Instant, Vec<(Duration, Duration, u8)>)> = LazyLock::new(|| {
+             let list = std::env::var("DARNER_KEYS").unwrap_or_default();
+             let keys = list.split(',').filter_map(|entry| {
+@@ -4317,23 +4400,93 @@
+         vk: u8,
+     }
+ 
++    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
++    pub(super) enum ScriptedMouseEvent {
++        Move(i32, i32),
++        Wheel(i16),
++    }
++
++    #[derive(Clone, Copy)]
++    enum LiveMouseAction {
++        Button { mask: u32, hold: Duration },
++        Event(ScriptedMouseEvent),
++    }
++
++    struct LiveMouse {
++        from: Instant,
++        action: LiveMouseAction,
++    }
++
++    static LIVE_MOUSE: Mutex<Vec<LiveMouse>> = Mutex::new(Vec::new());
++
++    fn duration(word: Option<&str>) -> Option<Duration> {
++        Duration::try_from_secs_f64(word?.parse().ok()?).ok()
++    }
++
+     /// One line of `DARNER_KEYS_FILE`: `<key> [<hold s> [<after s>]]`, held
+     /// 0.2 s by default, starting `after` seconds after it is read (0 by
+     /// default). `None` for a line that says nothing of the kind.
+     fn live_line(line: &str, read: Instant) -> Option<LiveKey> {
+         let mut words = line.split_whitespace();
+         let vk = key_code(words.next()?)?;
+-        let mut seconds = || words.next().and_then(|w| w.parse::<f64>().ok()).and_then(|s| Duration::try_from_secs_f64(s).ok());
+-        let hold = seconds().unwrap_or(Duration::from_millis(200)).min(Duration::from_secs(60));
+-        let after = seconds().unwrap_or_default().min(Duration::from_secs(600));
++        let hold = duration(words.next()).unwrap_or(Duration::from_millis(200)).min(Duration::from_secs(60));
++        let after = duration(words.next()).unwrap_or_default().min(Duration::from_secs(600));
+         Some(LiveKey { from: read + after, hold, vk })
++    }
++
++    fn live_mouse_line(line: &str, read: Instant) -> Option<LiveMouse> {
++        let mut words = line.split_whitespace();
++        let command = words.next()?;
++        let action = match command {
++            "MouseMove" => LiveMouseAction::Event(ScriptedMouseEvent::Move(
++                words.next()?.parse().ok()?, words.next()?.parse().ok()?,
++            )),
++            "MouseWheel" => LiveMouseAction::Event(ScriptedMouseEvent::Wheel(words.next()?.parse().ok()?)),
++            "MouseLeft" | "MouseRight" | "MouseMiddle" => {
++                let mask = match command { "MouseLeft" => 1, "MouseRight" => 2, _ => 4 };
++                let hold = duration(words.next()).unwrap_or(Duration::from_millis(200)).min(Duration::from_secs(60));
++                LiveMouseAction::Button { mask, hold }
++            }
++            _ => return None,
++        };
++        let after = duration(words.next()).unwrap_or_default().min(Duration::from_secs(600));
++        Some(LiveMouse { from: read + after, action })
++    }
++
++    fn collect_live_mouse(mouse: &mut Vec<LiveMouse>, now: Instant) -> (u32, Vec<ScriptedMouseEvent>) {
++        let mut held = 0;
++        let mut events = Vec::new();
++        mouse.retain(|item| {
++            if now < item.from {
++                return true;
++            }
++            match item.action {
++                LiveMouseAction::Button { mask, hold } if now < item.from + hold => {
++                    held |= mask;
++                    true
++                }
++                LiveMouseAction::Event(event) => {
++                    events.push(event);
++                    false
++                }
++                LiveMouseAction::Button { .. } => false,
++            }
++        });
++        (held, events)
++    }
++
++    pub(super) fn scripted_mouse() -> (u32, Vec<ScriptedMouseEvent>) {
++        collect_live_mouse(&mut lock(&LIVE_MOUSE), Instant::now())
+     }
+ 
+     /// Debugging aid for a driver outside the process:
+     /// `DARNER_KEYS_FILE=<file>`, a text file the driver appends lines to
+     /// while the title runs, each `<key> [<hold seconds> [<after seconds>]]`
+     /// (keys as [`key_code`] names them), e.g. `Enter`, `W 3` (walk ahead for
+-    /// three seconds) or `Enter 0.2 5`. A thread of ours reads what was
++    /// three seconds) or `Enter 0.2 5`. Native offscreen mode also accepts
++    /// `MouseLeft`, `MouseRight` and `MouseMiddle` with the same hold syntax,
++    /// `MouseMove dx dy [after]` and `MouseWheel delta [after]` (120 per notch).
++    /// A thread of ours reads what was
+     /// appended every 50 ms; lines in the file before the run are skipped.
+     /// With or without focus, as [`scripted`]; not held back by
+     /// `DARNER_KEYS_FROM` (a driver passes the menus this way). The keys
+@@ -4345,6 +4498,7 @@
+         static STARTED: std::sync::Once = std::sync::Once::new();
+         STARTED.call_once(|| {
+             let Some(path) = std::env::var_os("DARNER_KEYS_FILE") else { return };
++            let mouse_enabled = scarlett_pc_controls() && native_devices::offscreen_keys();
+             tracing::info!(file = %std::path::Path::new(&path).display(), "keys are read from a file as it grows (DARNER_KEYS_FILE)");
+             let _ = std::thread::Builder::new().name("darner-keys-file".into()).spawn(move || {
+                 // Skip what is there already.
+@@ -4372,9 +4526,12 @@
+                     let lines: String = rest.drain(..=end).collect();
+                     let mut keys = KEYS.lock().unwrap_or_else(|e| e.into_inner());
+                     for line in lines.lines().filter(|l| !l.trim().is_empty()) {
+-                        match live_line(line, read) {
+-                            Some(key) => keys.push(key),
+-                            None => tracing::warn!(line, "DARNER_KEYS_FILE: not a key line"),
++                        if let Some(key) = live_line(line, read) {
++                            keys.push(key);
++                        } else if let Some(mouse) = mouse_enabled.then(|| live_mouse_line(line, read)).flatten() {
++                            lock(&LIVE_MOUSE).push(mouse);
++                        } else {
++                            tracing::warn!(line, "DARNER_KEYS_FILE: unrecognised input line");
+                         }
+                     }
+                 }
+@@ -4398,8 +4555,26 @@
+         // Holds are kept to a minute; unknown keys and bad numbers say nothing or fall back.
+         assert_eq!(live_line("S 999", t).unwrap().hold, Duration::from_secs(60));
+         assert_eq!(live_line("D x", t).unwrap().hold, Duration::from_millis(200));
+-        assert!(live_line("Shift", t).is_none());
++        assert_eq!(live_line("Shift", t).unwrap().vk, 0xA0);
++        assert_eq!(live_line("Ctrl", t).unwrap().vk, 0xA2);
++        assert_eq!(live_line("Space", t).unwrap().vk, 0x20);
+         assert!(live_line("", t).is_none());
++    }
++
++    #[test]
++    fn live_mouse_holds_overlap_and_deltas_are_delivered_once() {
++        let start = Instant::now();
++        let mut mouse = Vec::from([
++            "MouseLeft 0.5", "MouseRight 0.75 0.25", "MouseMiddle 0.5 0.25", "MouseMove -7 25 0.25", "MouseWheel -120 0.25",
++        ].map(|line| live_mouse_line(line, start).unwrap()));
++        assert_eq!(collect_live_mouse(&mut mouse, start), (1, vec![]));
++        let after = start + Duration::from_millis(250);
++        assert_eq!(collect_live_mouse(&mut mouse, after), (7, vec![ScriptedMouseEvent::Move(-7, 25), ScriptedMouseEvent::Wheel(-120)]));
++        assert_eq!(collect_live_mouse(&mut mouse, after), (7, vec![]));
++        assert_eq!(collect_live_mouse(&mut mouse, start + Duration::from_millis(500)), (6, vec![]));
++        assert_eq!(collect_live_mouse(&mut mouse, start + Duration::from_secs(1)), (0, vec![]));
++        assert!(live_mouse_line("MouseWheel 50000", start).is_none());
++        assert!(live_mouse_line("MouseMove 1", start).is_none());
+     }
+ 
+     #[test]
+@@ -4812,6 +4987,49 @@
+             Some(Provenance::Hle)
+         );
+         assert_eq!(r.classify("GameInput.dll", &ImportSymbol::Ordinal(2)), None);
++    }
++
++    #[test]
++    fn native_poll_preserves_event_readings_without_exposing_any_pad() {
++        let host = Arc::new(Mutex::new(FakeHost::default()));
++        let hub = Hub::new(Box::new(Fake(Arc::clone(&host))), HubRouting::Native);
++        let keys = vec![key(b'W'), key(0x1b)];
++        let mouse = MouseState {
++            position_x: 30,
++            buttons: 1,
++            ..Default::default()
++        };
++        {
++            let mut state = hub.state();
++            let timestamp = now();
++            state.update(&hub.devices, KEYBOARD, Some(Value::Keys(keys.clone())), timestamp, &mut Vec::new());
++            state.update(&hub.devices, MOUSE, Some(Value::Mouse(mouse)), timestamp, &mut Vec::new());
++        }
++        let log = Log::default();
++        register(hub, KEYBOARD_KIND | MOUSE_KIND | GAMEPAD_KIND, ASYNC_ENUMERATION, &log);
++        host.lock().unwrap().keys = vec![key(b'D')];
++        hub.poll();
++
++        let keyboard_reading = current(hub, KEYBOARD_KIND, KEYBOARD).unwrap();
++        let mut held = [KeyState::default(); 2];
++        assert_eq!(key_state(keyboard_reading, 2, held.as_mut_ptr()), 2);
++        assert_eq!(held.as_slice(), keys.as_slice());
++        release(keyboard_reading);
++
++        let mouse_reading = current(hub, MOUSE_KIND, MOUSE).unwrap();
++        let mut sample = MouseState::default();
++        assert!(mouse_state(mouse_reading, &mut sample));
++        assert_eq!(sample, mouse);
++        release(mouse_reading);
++        assert_eq!(*log.lock().unwrap(), [(KEYBOARD, STATUS_CONNECTED, 0), (MOUSE, STATUS_CONNECTED, 0)]);
++
++        let physical = PadState { buttons: A, ..Default::default() };
++        host.lock().unwrap().pads[1] = Some(physical);
++        hub.poll();
++        for index in 0..=FALLBACK {
++            assert_eq!(current(hub, GAMEPAD_KIND, index), Err(DEVICE_DISCONNECTED));
++        }
++        assert_eq!(*log.lock().unwrap(), [(KEYBOARD, STATUS_CONNECTED, 0), (MOUSE, STATUS_CONNECTED, 0)]);
+     }
+ 
+     #[test]
+--- a/crates/darner-loader/src/callhook.rs
++++ b/crates/darner-loader/src/callhook.rs
+@@ -146,6 +146,27 @@
+         bail!("bytes at {site:#x} are {found:02x?}, not a call to {target:#x}");
+     }
+     let thunk = place(site, &before_thunk(before as usize, &[], target))?;
++    let mut call = vec![0xE8];
++    call.extend(rel32(site + 5, thunk)?);
++    // SAFETY: the caller's promise.
++    unsafe { write_code(site, &call) }
++}
++
++/// Replaces a direct call with another function of the same ABI and signature.
++/// The original call target is checked before the site is changed.
++///
++/// # Safety
++/// `site` is mapped title code that no thread runs yet. `replacement` uses
++/// the same calling convention, argument types and return type as `target`.
++pub unsafe fn replace_call(site: usize, target: usize, replacement: usize) -> Result<()> {
++    // SAFETY: the caller's mapped code.
++    let found = unsafe { std::slice::from_raw_parts(site as *const u8, 5) };
++    if !is_call_to(found, site, target) {
++        bail!("bytes at {site:#x} are {found:02x?}, not a call to {target:#x}");
++    }
++    let mut jump = vec![0xFF, 0x25, 0, 0, 0, 0]; // jmp [rip]
++    jump.extend((replacement as u64).to_le_bytes());
++    let thunk = place(site, &jump)?;
+     let mut call = vec![0xE8];
+     call.extend(rel32(site + 5, thunk)?);
+     // SAFETY: the caller's promise.
+@@ -332,3 +353,34 @@
+         assert_eq!(back[0].1, seen[0].ret);
+     }
+ }
++
++#[cfg(test)]
++mod native_call_checks {
++    use super::*;
++    #[test]
++    fn a_replaced_call_passes_arguments_and_returns_the_replacement_value() {
++        extern "system" fn original(value: u32) -> u32 { value + 1 }
++        extern "system" fn replacement(value: u32) -> u32 { value * 2 }
++
++        let target = original as *const () as usize;
++        let probe = crate::tls::near(target, 0).unwrap() as usize;
++        let site = probe + 4;
++        let mut code = [0x48, 0x83, 0xEC, 0x28, 0xE8, 0, 0, 0, 0, 0x48, 0x83, 0xC4, 0x28, 0xC3];
++        code[5..9].copy_from_slice(&rel32(site + 5, target).unwrap());
++        // SAFETY: our fresh writable page. No other thread calls this probe.
++        unsafe { std::ptr::copy_nonoverlapping(code.as_ptr(), probe as *mut u8, code.len()) };
++        let mut old = 0;
++        // SAFETY: change the protection on our page before executing the probe.
++        unsafe { VirtualProtect(probe as _, 4096, PAGE_EXECUTE_READ, &mut old) };
++        // SAFETY: the probe forwards the original signature and returns its result.
++        let run: extern "system" fn(u32) -> u32 = unsafe { std::mem::transmute(probe) };
++        let replacement = replacement as *const () as usize;
++        // SAFETY: the probe is idle. The target and replacement use the same signature.
++        assert!(unsafe { replace_call(site, target + 1, replacement) }.is_err());
++        assert_eq!(run(4), 5);
++        // SAFETY: same conditions as the preceding attempt, with the correct target.
++        unsafe { replace_call(site, target, replacement) }.unwrap();
++        assert_eq!(run(4), 8);
++    }
++
++}
+--- a/crates/darner-loader/src/windows.rs
++++ b/crates/darner-loader/src/windows.rs
+@@ -12,6 +12,9 @@
+ use windows_sys::Win32::Foundation::{FreeLibrary, HMODULE};
+ use windows_sys::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryExW};
+ use windows_sys::Win32::System::Memory::{PAGE_READWRITE, VirtualProtect};
++
++#[path = "scarlett_mouse.rs"]
++mod scarlett_mouse;
+ 
+ use crate::thunks::{ImportSite, ThunkBlock, UnimplementedPolicy};
+ use crate::tls::SCN_MEM_EXECUTE;
+@@ -27,6 +30,7 @@
+     module: HMODULE,
+     path: PathBuf,
+     info: ImageInfo,
++    original_hash: blake3::Hash,
+ }
+ 
+ // SAFETY: HMODULE is a process-wide handle (the base address); using it from
+@@ -90,6 +94,7 @@
+         module,
+         path,
+         info: prepared.info.clone(),
++        original_hash: prepared.original_hash,
+     };
+     // A DLL indexes its TLS properly; only an exe assumes index 0.
+     if !loaded.info.is_dll() {
+@@ -576,6 +581,7 @@
+     /// No title code may be running or run later, and no pointer into the
+     /// image may be used afterwards.
+     pub unsafe fn unload(self) {
++        scarlett_mouse::release(self.base());
+         crate::threads::unmapped(self.base());
+         // SAFETY: guaranteed by the caller.
+         unsafe { FreeLibrary(self.module) };
+--- a/apps/darner/src/main.rs
++++ b/apps/darner/src/main.rs
+@@ -7,6 +7,8 @@
+ mod inspect;
+ #[cfg(windows)]
+ mod nvprofile;
++#[cfg(windows)]
++mod native_kbm;
+ #[cfg(windows)]
+ mod play;
+ #[cfg(windows)]
+@@ -612,6 +614,11 @@
+     // Not for a look at the help or the version (codeberg #171): those moved the old folder.
+     let only_looking = command_line.iter().skip(1).filter_map(|arg| arg.to_str())
+         .any(|arg| matches!(arg, "-h" | "--help" | "-V" | "--version" | "help"));
++    #[cfg(windows)]
++    if !only_looking {
++        // SAFETY: this is before any worker thread starts.
++        unsafe { native_kbm::config_beside() };
++    }
+     darner_core::renamed::carry_over_with(!only_looking);
+     // The folders picked in F1 (TOOLS), and the first start after a pick moves the old ones' files.
+     if !only_looking {
+--- a/apps/darner/src/play.rs
++++ b/apps/darner/src/play.rs
+@@ -351,6 +351,7 @@
+     "DARNER_ADAPTER",
+     "DARNER_CONFIG",
+     "DARNER_GAME_DIR",
++    "DARNER_NATIVE_KBM_DIR",
+     "DARNER_CACHE_DIR",
+     "DARNER_DATA_DIR",
+     "DARNER_STREAMLINE_DIR",
+@@ -2392,8 +2393,15 @@
+     let here = program.parent().map(Path::to_path_buf).unwrap_or_default();
+     let exe = match &o.exe {
+         Some(exe) => exe.clone(),
+-        None => [here.join(GAME), PathBuf::from(GAME)].into_iter().find(|p| p.is_file())
+-            .with_context(|| tr_format("play.executable_not_found_nearby", &[&GAME, &here.display()]))?,
++        None => {
++            let nearby = [here.join(GAME), PathBuf::from(GAME)].into_iter().find(|p| p.is_file());
++            match nearby {
++                Some(path) => path,
++                None => darner_core::Config::load()?.game_dir.map(|p| p.join(GAME))
++                    .filter(|p| p.is_file())
++                    .with_context(|| tr_format("play.executable_not_found_nearby", &[&GAME, &here.display()]))?,
++            }
++        },
+     };
+     anyhow::ensure!(exe.is_file(), tr_format("play.executable_not_found", &[&exe.display()]));
+     let exe =
+@@ -2582,6 +2590,7 @@
+         println!("{}", tr("play.preload.skip_hint"));
+     }
+     // Where the menu saves, and how it starts the title again: with this start's options.
++    crate::native_kbm::apply(&mut s, &here, &home);
+     s.insert("DARNER_MENU_FILE".to_owned(), menu_file.to_string_lossy().into_owned());
+     set_restart(&mut s, &program, &exe, o);
+     let logs = std::path::absolute(home.join("logs")).context("resolving the play log directory")?;
+--- a/crates/darner-hle/src/modules/lifecycle.rs
++++ b/crates/darner-hle/src/modules/lifecycle.rs
+@@ -873,6 +873,23 @@
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
++    window_proc_with_input(hwnd, message, wparam, lparam, darner_gpu::INPUT_WINDOW_HANDLER.get().copied())
++}
++
++fn window_proc_with_input(
++    hwnd: HWND,
++    message: u32,
++    wparam: WPARAM,
++    lparam: LPARAM,
++    input: Option<darner_gpu::InputWindowHandler>,
++) -> LRESULT {
++    // Titles can own the foreground window instead of the GPU presentation window.
++    // Both must reach the same raw devices before legacy cursor/input handling.
++    if let Some(input) = input
++        && let Some(result) = input(hwnd, message, wparam, lparam)
++    {
++        return result;
++    }
+     if message == wm::WM_SETCURSOR
+         && (lparam as u16) == wm::HTCLIENT as u16
+         && !super::gameinput::native_mouse_enabled()
+@@ -1952,3 +1969,30 @@
+         assert_eq!(client_xy(neg as isize), (-5, -12));
+     }
+ }
++
++#[cfg(test)]
++mod native_window_input_tests {
++    use super::*;
++
++    #[test]
++    fn title_window_forwards_input_before_legacy_processing() {
++        fn capture(hwnd: HWND, message: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
++            assert!(hwnd.is_null());
++            assert_eq!(wparam, 0x45);
++            assert_eq!(lparam, 0x1234);
++            Some(message as LRESULT + 10_000)
++        }
++        for message in [
++            wm::WM_INPUT, wm::WM_KEYDOWN, wm::WM_KEYUP,
++            wm::WM_SYSKEYDOWN, wm::WM_SYSKEYUP,
++            wm::WM_XBUTTONDOWN, wm::WM_XBUTTONUP,
++            wm::WM_SETFOCUS, wm::WM_KILLFOCUS, wm::WM_ACTIVATEAPP,
++            wm::WM_SETCURSOR, wm::WM_TIMER, wm::WM_NCDESTROY,
++        ] {
++            assert_eq!(
++                window_proc_with_input(std::ptr::null_mut(), message, 0x45, 0x1234, Some(capture)),
++                message as LRESULT + 10_000,
++            );
++        }
++    }
++}
+\ No newline at end of file
