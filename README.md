@@ -1,6 +1,6 @@
 <div align="center">
 
-# VIctory / Darner · Smoking-SDK
+# VIctory / Darner · NativeKey-SDK
 
 **Native Keyboard & Mouse (KBM) & Workbench Source Add-on for VIctory and Darner**<br>
 **VIctory / Darner 原生键鼠与热改键工作台源码附属仓库**
@@ -19,7 +19,7 @@
 
 <div align="center">
 
-![Smoking-SDK Runtime Architecture](docs/architecture.gif)
+![NativeKey-SDK Runtime Architecture](docs/architecture.gif)
 
 </div>
 
@@ -31,7 +31,7 @@
 
 ### Overview
 
-**Smoking-SDK** is a lightweight, source-only add-on repository for **VIctory (V)** and **Darner (D)** runtimes, providing our **Native Keyboard & Mouse (KBM)** input bridge, context-aware scene detection, keycap atlas tooling, and in-game keybinding workbench source code.
+**NativeKey-SDK** is a lightweight, source-only add-on repository for **VIctory (V)** and **Darner (D)** runtimes, providing our **Native Keyboard & Mouse (KBM)** input bridge, context-aware scene detection, keycap atlas tooling, and in-game keybinding workbench source code.
 
 > **True Native Game-Level Input (Not Windows-Level Emulation)**: Unlike external Windows-level tools that merely simulate virtual Xbox controller sticks/buttons from keyboard and mouse, this project hooks directly into the game's native input actions, context states, and in-game keycap prompts.
 >
@@ -101,7 +101,7 @@ Per [`docs/asset-policy.md`](docs/asset-policy.md), this repository is **source 
    - `native-kbm/plugins/`: Compiled context-hotkey plugin (`darner-context-hotkey.dll` for D) along with `context-actions.tsv` and `script-hud.tsv`.
 3. **Runner & Runtime Dependencies**: Built runner executable (`darner.exe` / `VIctory`), `runtime/`, and `nvidia-sdk/` (when using NVIDIA features).
 
-> - **One-Click Local Generation (Recommended)**: Instead of downloading a 459 MB `.rpf`, run [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py) against your own `data.rpf` (automatically fetches the ~2.16 MB patch from [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK/releases/tag/v0.1.0-native-kbm-patch)):
+> - **One-Click Local Generation (Recommended)**: Instead of downloading a 459 MB `.rpf`, run [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py) against your own `data.rpf` (automatically fetches the ~2.16 MB patch from [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-NativeKey-SDK/releases/tag/v0.1.0-native-kbm-patch)):
 >   ```powershell
 >   python tools/patch_native_kbm_rpf.py apply --game-dir "D:\path\to\game_dir" --output "."
 >   ```
@@ -122,7 +122,7 @@ Per [`docs/asset-policy.md`](docs/asset-policy.md), this repository is **source 
 
 ### 项目简介
 
-**Smoking-SDK** 是面向 **VIctory（V 版）和 Darner（D 版）** 运行器的轻量级纯源码附属仓库，提供**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台核心源码**。
+**NativeKey-SDK** 是面向 **VIctory（V 版）和 Darner（D 版）** 运行器的轻量级纯源码附属仓库，提供**原生键鼠（Native KBM）输入桥接、场景上下文识别、键帽图集工具与热改键工作台核心源码**。
 
 > **游戏直接的原生级映射（非 Windows 层面模拟手柄）**：不同于在 Windows 系统外层把键鼠硬模拟成虚拟 Xbox 手柄或宏映射，本项目直接接入游戏底层的原生动作、场景状态与游戏内键帽提示。
 >
@@ -192,7 +192,7 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
    - `native-kbm/plugins/`：编译产出的场景热改键插件（D 版为 `darner-context-hotkey.dll`），以及 `context-actions.tsv`、`script-hud.tsv`。
 3. **运行器与依赖环境**：编译好的运行器主程序（`darner.exe` / `VIctory`）、`runtime/` 以及 `nvidia-sdk/`（启用 N 卡特性时）。
 
-> - **一键本地生成键鼠资源包（推荐）**：无需下载 459 MB 整包，直接运行 [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py)（会自动从 [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK/releases/tag/v0.1.0-native-kbm-patch) 拉取约 **2.16 MB** 的差分补丁，并基于你本机游戏目录里的原版 `data.rpf` 在本地还原整套 `native-kbm/`）：
+> - **一键本地生成键鼠资源包（推荐）**：无需下载 459 MB 整包，直接运行 [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py)（会自动从 [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-NativeKey-SDK/releases/tag/v0.1.0-native-kbm-patch) 拉取约 **2.16 MB** 的差分补丁，并基于你本机游戏目录里的原版 `data.rpf` 在本地还原整套 `native-kbm/`）：
 >   ```powershell
 >   python tools/patch_native_kbm_rpf.py apply --game-dir "D:\你的游戏目录" --output "."
 >   ```

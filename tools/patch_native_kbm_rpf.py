@@ -15,7 +15,7 @@ MAGIC = b"NKBMDIFF1\x00"
 HEADER_FMT = "<10sQ32s32s"
 HEADER_SIZE = struct.calcsize(HEADER_FMT)
 DEFAULT_RELEASE_URL = (
-    "https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK/releases/download/"
+    "https://github.com/tuantuanSama/GTA-6-NativeKey-SDK/releases/download/"
     "v0.1.0-native-kbm-patch/native-kbm-patch-v1.zip"
 )
 TARGET_RPF_NAME = (
