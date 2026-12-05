@@ -22,6 +22,11 @@ ROAD = {
 }
 NATIVE = {'INPUT_CONTEXT':('通用互动','物品与环境互动'), 'INPUT_AMBIENT_INSPECT':('检查','物品与环境互动'),
           'INPUT_ENTER':('上车','载具 · 通用、乘员与操作入口'), 'INPUT_VEH_EXIT':('下车','载具 · 通用、乘员与操作入口')}
+# Verified runtime-only item prompts absent from the general review catalog.
+ITEM_PROMPTS = {
+    'INPUTHC_0x7e29e406': ('吸一口', '物品与环境互动'),
+    'INPUTHC_0xa9f2f468': ('放下', '物品与环境互动'),
+}
 base, archive, out = map(Path,sys.argv[1:])
 table=ActionTable(b''.join(raw for _,_,raw in spans(archive)))
 physical, logical = table.dictionary(2), table.dictionary(6)
@@ -46,6 +51,10 @@ for token,(title,category) in {**NATIVE,**{n:(title,'载具 · 陆路') for n,ti
     h=action_hash(token)
     assert h in keyboard, (token, f'{h:08x}')
     rows[h]=(title,category)
+for token, metadata in ITEM_PROMPTS.items():
+    action = action_hash(token)
+    if action in keyboard:
+        rows.setdefault(action, metadata)
 lines=[]
 for h,(title,category) in sorted(rows.items()):
     caps=list(keyboard.get(h,gamepad.get(h,())))[:8]
