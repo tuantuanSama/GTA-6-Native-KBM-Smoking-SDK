@@ -74,7 +74,7 @@ Map the files from `native-kbm/` into your `VIctory` workspace crates:
 
 ### Usage (Workbench)
 
-- **Open / Close Workbench**: Press the **mouse side button** when you are **near an in-game interaction prompt** (only activates while an interaction prompt is present).
+- **Open / Close Workbench**: Press the **configured hotkey** when you are **near an in-game interaction prompt** (only activates while an interaction prompt is present).
 - **Navigate & Remap**: Use **Arrow keys** + **Enter** to select an action, enter key capture, and press the new key to remap.
 
 ### Progress & Roadmap
@@ -165,7 +165,7 @@ V／D 两个版本放在同一个仓库，共用现有绑定工具。D 版提供
 
 ### 使用说明（工作台）
 
-- **呼出 / 关闭工作台**：必须在**靠近有互动提示的时候**按下**鼠标侧键**才管用（仅在出现互动提示时触发）。
+- **呼出 / 关闭工作台**：必须在**靠近有互动提示的时候**按下**呼出按键**才管用（仅在出现互动提示时触发）。
 - **选择与热改键**：使用 **方向键 + Enter** 选中动作并进入按键捕获，按下新按键即可完成改键。
 
 ### 当前进度与路线图
