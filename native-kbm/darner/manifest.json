@@ -7,12 +7,18 @@
     {
       "source": "native-kbm/darner-core/context_hotkey.rs",
       "target": "crates/darner-core/src/context_hotkey.rs",
-      "sha256": "f904ef21ba815361e8a20ff4b2a651e56696d68cbe5a8071939257502f18d8f7"
+      "sha256": "f904ef21ba815361e8a20ff4b2a651e56696d68cbe5a8071939257502f18d8f7",
+      "previous_sha256": [
+        "2df314355ec63f78dd2ec05705ab85b752a2770f7ddb9aa4d4dc3b7519ece5b7"
+      ]
     },
     {
       "source": "native-kbm/darner-core/context_ui.rs",
       "target": "crates/darner-core/src/context_ui.rs",
-      "sha256": "3b39802e8e837ca2dc8134568b51d74c667a9c53184416ce2bc41302d0e0fe6f"
+      "sha256": "3b39802e8e837ca2dc8134568b51d74c667a9c53184416ce2bc41302d0e0fe6f",
+      "previous_sha256": [
+        "83fc97b2ff366974d10561c3a559ee588ec57a1ccefd585b47f20abf29966e71"
+      ]
     },
     {
       "source": "native-kbm/darner-core/drive_keys.rs",
@@ -32,7 +38,10 @@
     {
       "source": "native-kbm/darner-core/script_hud.rs",
       "target": "crates/darner-core/src/script_hud.rs",
-      "sha256": "d88ea306d37a15195ed14c8751a87f6ac4ffb6aecf748f36ee7ce1cbfadbb53d"
+      "sha256": "d88ea306d37a15195ed14c8751a87f6ac4ffb6aecf748f36ee7ce1cbfadbb53d",
+      "previous_sha256": [
+        "71247ce99781639e14f2bccfc533f95973dfb17f9533b6715a4b79464ef11850"
+      ]
     },
     {
       "source": "native-kbm/darner-core/wheel_keys.rs",
@@ -72,7 +81,10 @@
     {
       "source": "native-kbm/darner-gpu/host/context_panel.rs",
       "target": "crates/darner-gpu/src/host/context_panel.rs",
-      "sha256": "6c4db117d2b0e6420d8cf662b331c0db7d6963dab6fd0bb5b195815e56f753b6"
+      "sha256": "6c4db117d2b0e6420d8cf662b331c0db7d6963dab6fd0bb5b195815e56f753b6",
+      "previous_sha256": [
+        "93bd26bff3eaf18148a4fcc8245aa0f6cb1f5e6cfeec67f9e34c5b7de995767b"
+      ]
     },
     {
       "source": "native-kbm/darner-gpu/host/kbm_buffers.rs",

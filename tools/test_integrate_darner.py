@@ -75,6 +75,28 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(extra.read_text(), "local edits\n")
         self.assertEqual(self.target.read_text(), "old\n")
 
+    def test_known_prior_overlay_is_upgraded_and_backed_up(self):
+        extra = self.workspace / "crates/extra.rs"
+        previous = "// last released module\n"
+        extra.write_text(previous)
+        self.manifest["overlays"][0]["previous_sha256"] = [digest(previous)]
+        self.save_manifest()
+        self.assertEqual(integrate(self.workspace, self.addon), ["crates/input.rs", "crates/extra.rs"])
+        self.assertEqual(extra.read_text(), previous)
+        integrate(self.workspace, self.addon, write=True)
+        backups = list((self.workspace / ".native-kbm-backups").rglob("extra.rs"))
+        self.assertEqual([path.read_text() for path in backups], [previous])
+        self.assertEqual(extra.read_text(), self.module.read_text())
+        self.assertEqual(integrate(self.workspace, self.addon, write=True), [])
+
+    def test_malformed_prior_overlay_checksums_fail_before_writing(self):
+        self.manifest["overlays"][0]["previous_sha256"] = ["invalid"]
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "Invalid previous overlay checksums"):
+            integrate(self.workspace, self.addon, write=True)
+        self.assertEqual(self.target.read_text(), "old\n")
+        self.assertFalse((self.workspace / "crates/extra.rs").exists())
+
     def test_traversal_destination_is_rejected(self):
         self.manifest["overlays"][0]["target"] = "../outside.rs"
         self.save_manifest()

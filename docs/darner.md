@@ -23,6 +23,10 @@ Use an external Darner source workspace. The integration tool checks every basel
 
 先准备独立的 Darner 源码工程。工具会先核对全部原始文件，版本不符或存在冲突时停止。默认命令只预览，加 `--apply` 才写入，并先备份原文件。重复执行不会重复打补丁。
 
+Run the same preview and apply commands to upgrade an integrated workspace from a recognized overlay version. The manifest lists the accepted prior checksums and the tool backs up each file it replaces.
+
+已接入旧版的工程也可用同样的预览和应用命令升级。工具依据清单核对旧版模块校验值，并备份将被替换的文件。
+
 ```powershell
 # Replace this example with your own external Darner source directory.
 $DarnerSource = 'C:\src\Darner'

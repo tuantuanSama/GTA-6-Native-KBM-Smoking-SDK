@@ -136,11 +136,18 @@ def plan(workspace: Path, addon: Path = ADDON_ROOT) -> list[tuple[Path, str]]:
         content = read_text(contained(addon, item["source"]))
         if digest(content) != item["sha256"]:
             raise ValueError(f"Source module checksum differs: {item['source']}")
+        prior = item.get("previous_sha256", [])
+        if not isinstance(prior, list) or any(
+            not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{64}", value) for value in prior
+        ):
+            raise ValueError(f"Invalid previous overlay checksums: {item['target']}")
         if path.exists():
-            if digest(read_text(path)) != item["sha256"]:
+            found = digest(read_text(path))
+            if found == item["sha256"]:
+                continue
+            if found not in prior:
                 raise ValueError(f"Existing module differs: {item['target']}")
-        else:
-            changes.append((path, content))
+        changes.append((path, content))
     return changes
 
 
