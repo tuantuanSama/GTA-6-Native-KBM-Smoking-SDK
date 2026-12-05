@@ -101,8 +101,12 @@ Per [`docs/asset-policy.md`](docs/asset-policy.md), this repository is **source 
    - `native-kbm/plugins/`: Compiled context-hotkey plugin (`darner-context-hotkey.dll` for D) along with `context-actions.tsv` and `script-hud.tsv`.
 3. **Runner & Runtime Dependencies**: Built runner executable (`darner.exe` / `VIctory`), `runtime/`, and `nvidia-sdk/` (when using NVIDIA features).
 
+> - **One-Click Local Generation (Recommended)**: Instead of downloading a 459 MB `.rpf`, run [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py) against your own `data.rpf` (automatically fetches the ~2.16 MB patch from [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK/releases/tag/v0.1.0-native-kbm-patch)):
+>   ```powershell
+>   python tools/patch_native_kbm_rpf.py apply --game-dir "D:\path\to\game_dir" --output "."
+>   ```
 > - **Contributors / Builders**: Follow [`docs/darner.md`](docs/darner.md) (`tools/integrate_darner.py` and `tools/build.ps1`) to compile the plugin and stage your local package with `tools/stage-reviewed-bindings.py` and `tools/verify-reviewed-package.py`.
-> - **End Users**: If you only cloned this repo, you will still need the local `native-kbm/` resource package and runner runtime; after placing them locally, update `game_dir` and `data_dir` in `darner.toml` (or `victory.toml`) to match your PC paths.
+> - **End Users**: After generating `native-kbm/` and placing it next to your runner, update `game_dir` and `data_dir` in `darner.toml` (or `victory.toml`) to match your PC paths.
 
 ### License & Asset Policy
 
@@ -188,8 +192,12 @@ $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
    - `native-kbm/plugins/`：编译产出的场景热改键插件（D 版为 `darner-context-hotkey.dll`），以及 `context-actions.tsv`、`script-hud.tsv`。
 3. **运行器与依赖环境**：编译好的运行器主程序（`darner.exe` / `VIctory`）、`runtime/` 以及 `nvidia-sdk/`（启用 N 卡特性时）。
 
+> - **一键本地生成键鼠资源包（推荐）**：无需下载 459 MB 整包，直接运行 [`tools/patch_native_kbm_rpf.py`](tools/patch_native_kbm_rpf.py)（会自动从 [Release `v0.1.0-native-kbm-patch`](https://github.com/tuantuanSama/GTA-6-Native-KBM-Smoking-SDK/releases/tag/v0.1.0-native-kbm-patch) 拉取约 **2.16 MB** 的差分补丁，并基于你本机游戏目录里的原版 `data.rpf` 在本地还原整套 `native-kbm/`）：
+>   ```powershell
+>   python tools/patch_native_kbm_rpf.py apply --game-dir "D:\你的游戏目录" --output "."
+>   ```
 > - **参与开发 / 自行构建**：按 [Darner 源码接入说明](docs/darner.md) 执行 `tools/integrate_darner.py` 和 `tools/build.ps1` 编译插件，并使用 `tools/stage-reviewed-bindings.py`、`tools/verify-reviewed-package.py` 在本地生成和校验资源包。
-> - **普通玩家 / 协作者**：只克隆本 GitHub 仓库会缺少上述 `native-kbm/` 运行资源包与运行器环境；拿到或生成本地运行包后，记得将 `darner.toml`（或 `victory.toml`）里的 `game_dir` 和 `data_dir` 改为你本机的实际路径。
+> - **普通玩家 / 协作者**：生成 `native-kbm/` 并放到运行器同级目录后，记得将 `darner.toml`（或 `victory.toml`）里的 `game_dir` 和 `data_dir` 改为你本机的实际路径。
 
 ### 许可与资源声明
 
