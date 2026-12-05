@@ -51,7 +51,10 @@
     {
       "source": "native-kbm/darner-hle/gameinput/driver_seat.rs",
       "target": "crates/darner-hle/src/modules/gameinput/driver_seat.rs",
-      "sha256": "64c89000fc6b237c480399f7961d8efe54a573b0515476c11d48ccde5817204b"
+      "sha256": "24702f014aa5012e80c939d5f482569ede1469cf9654fe2f1b7bbff5534aeac7",
+      "previous_sha256": [
+        "64c89000fc6b237c480399f7961d8efe54a573b0515476c11d48ccde5817204b"
+      ]
     },
     {
       "source": "native-kbm/darner-hle/gameinput/frontend.rs",

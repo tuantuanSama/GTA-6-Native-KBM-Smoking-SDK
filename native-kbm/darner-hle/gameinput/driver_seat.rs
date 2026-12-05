@@ -121,12 +121,20 @@ fn weapon_group(base: usize, seated_allowed: bool, read: impl Fn(usize, usize) -
     }
     let table = base + PED_COMPONENTS;
     let vehicle = component(table, id, 0x47, 0x13, &read)?;
-    if !seated_allowed && (read(vehicle + 0x10, 1)? | read(vehicle + 0x12, 1)?) & 0x20 != 0 {
+    let unseated = || Some((read(vehicle + 0x10, 1)? | read(vehicle + 0x12, 1)?) & 0x20 == 0);
+    if !seated_allowed && !unseated()? {
         return Some(0);
     }
     let equipment = component(table, id, 0x2c, 0x1f80, &read)?;
     let group = read(equipment + 0x1f7c, 4)?;
-    (read(base + 0xab56e38, 8)? == local && read(local + 0x9c, 4)? == id).then_some(group)
+    if read(base + 0xab56e38, 8)? != local || read(local + 0x9c, 4)? != id {
+        return None;
+    }
+    // The same ped can start entering a vehicle while we read its equipment.
+    if !seated_allowed && (component(table, id, 0x47, 0x13, &read)? != vehicle || !unseated()?) {
+        return None;
+    }
+    Some(group)
 }
 
 fn firearm_on_foot(base: usize, read: impl Fn(usize, usize) -> Option<usize>) -> Option<bool> {
@@ -311,16 +319,20 @@ mod tests {
         assert_eq!(DriverSeat::default(), DriverSeat::Unknown);
     }
 
-    #[test]
-    fn reload_reads_the_current_group_and_rejects_unknown_or_seated_peds() {
-        let mut fields = HashMap::from([
+    fn armed_ped_fields() -> HashMap<(usize, usize), usize> {
+        HashMap::from([
             ((0xab56e38, 8), 0x100000), ((0x100030, 1), 3), ((0x10009c, 4), 0x60000),
             ((0xabbeecc, 4), 77), ((0xabbeed8, 8), 0x200000), ((0xabbeee8, 8), 0x210000),
             ((0x20008e, 2), 0), ((0x210470, 8), 0x300000), ((0x210478, 8), 0x900),
             ((0x300010, 1), 0), ((0x300012, 1), 0),
             ((0x200058, 2), 0), ((0x2102c0, 8), 0x400000), ((0x2102c8, 8), 0x6ef0),
             ((0x401f7c, 4), 0x18d5fa97),
-        ]);
+        ])
+    }
+
+    #[test]
+    fn reload_reads_the_current_group_and_rejects_unknown_or_seated_peds() {
+        let mut fields = armed_ped_fields();
         let held = |fields: &HashMap<_, _>| firearm_on_foot(0, |at, n| fields.get(&(at, n)).copied());
         assert_eq!(held(&fields), Some(true));
         for group in [0xa00fc1e4, 0xd49321d4, 0x5c4c5883, 0] {
@@ -334,6 +346,33 @@ mod tests {
         assert_eq!(held(&fields), Some(true));
         fields.insert((0x200058, 2), 0xffff);
         assert_eq!(held(&fields), None);
+    }
+
+    #[test]
+    fn on_foot_weapon_sampling_rejects_a_seat_change_during_the_equipment_read() {
+        use std::cell::Cell;
+
+        let fields = armed_ped_fields();
+        for (seat_field, transition) in [
+            ((0x300010, 1), Some(0x20)),
+            ((0x300012, 1), Some(0x20)),
+            ((0x300012, 1), None),
+            ((0x20008e, 2), Some(0xffff)),
+        ] {
+            let equipment_read = Cell::new(false);
+            let result = firearm_on_foot(0, |at, bytes| {
+                let field = (at, bytes);
+                if field == (0x401f7c, 4) {
+                    equipment_read.set(true);
+                }
+                if field == seat_field && equipment_read.get() {
+                    return transition;
+                }
+                fields.get(&field).copied()
+            });
+            assert!(equipment_read.get());
+            assert_eq!(result, None, "seat evidence changed at {seat_field:#x?}");
+        }
     }
 
     #[test]
