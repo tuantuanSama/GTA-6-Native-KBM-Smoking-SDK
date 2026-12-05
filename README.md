@@ -91,6 +91,19 @@ pip install -r requirements.txt
 $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 ```
 
+### Required Runtime Resources (Not Included in Git)
+
+Per [`docs/asset-policy.md`](docs/asset-policy.md), this repository is **source & config only**—it does **not** ship game-derived `.rpf` archives (~459 MB), compiled binaries, or third-party SDK DLLs. To run Native KBM in-game, you must prepare the following locally next to your runner (`darner.exe` or `VIctory`):
+
+1. **Game Files (`game_dir`)**: Your own local game directory, configured in `darner.toml` (D) or `victory.toml` / `VICTORY_GAME_DIR` (V).
+2. **Local Native KBM Resource Package (`native-kbm/`)**:
+   - `native-kbm/phone-ui/`: Locally generated/patched `data-native-*.rpf`, keycap icon atlas (`input-icons-*.gfx`), `key-bindings-*.tsv`, and `native-kbm.blake3` manifest (built from your own `game_dir` assets, never stored in Git).
+   - `native-kbm/plugins/`: Compiled context-hotkey plugin (`darner-context-hotkey.dll` for D) along with `context-actions.tsv` and `script-hud.tsv`.
+3. **Runner & Runtime Dependencies**: Built runner executable (`darner.exe` / `VIctory`), `runtime/`, and `nvidia-sdk/` (when using NVIDIA features).
+
+> - **Contributors / Builders**: Follow [`docs/darner.md`](docs/darner.md) (`tools/integrate_darner.py` and `tools/build.ps1`) to compile the plugin and stage your local package with `tools/stage-reviewed-bindings.py` and `tools/verify-reviewed-package.py`.
+> - **End Users**: If you only cloned this repo, you will still need the local `native-kbm/` resource package and runner runtime; after placing them locally, update `game_dir` and `data_dir` in `darner.toml` (or `victory.toml`) to match your PC paths.
+
 ### License & Asset Policy
 
 - License: [`LICENSE`](LICENSE)
@@ -164,6 +177,19 @@ V／D 两个版本放在同一个仓库，共用现有绑定工具。D 版提供
 pip install -r requirements.txt
 $env:PYTHONPATH = "$PWD\bindings;$env:PYTHONPATH"
 ```
+
+### 运行所需本地资源（仓库内不包含）
+
+依据 [`docs/asset-policy.md`](docs/asset-policy.md)，本仓库仅存放**源码、键位配置与构建脚本**，**不包含**约 459 MB 的游戏派生 `.rpf` 资源包、编译好的可执行文件或第三方 DLL。若要在游戏内实际运行原生键鼠，还需在本地运行器（`darner.exe` 或 `VIctory`）同级目录准备以下资源：
+
+1. **游戏本体目录（`game_dir`）**：用户自行提供的本地游戏目录，并在 `darner.toml`（D 版）或 `victory.toml` / `VICTORY_GAME_DIR`（V 版）中配置路径。
+2. **本地原生键鼠资源包（`native-kbm/`）**：
+   - `native-kbm/phone-ui/`：基于你本地游戏本体生成/打补丁得到的 `data-native-*.rpf`、键帽图标（`input-icons-*.gfx`）、`key-bindings-*.tsv` 与 `native-kbm.blake3` 校验文件（不直接上传至 Git）。
+   - `native-kbm/plugins/`：编译产出的场景热改键插件（D 版为 `darner-context-hotkey.dll`），以及 `context-actions.tsv`、`script-hud.tsv`。
+3. **运行器与依赖环境**：编译好的运行器主程序（`darner.exe` / `VIctory`）、`runtime/` 以及 `nvidia-sdk/`（启用 N 卡特性时）。
+
+> - **参与开发 / 自行构建**：按 [Darner 源码接入说明](docs/darner.md) 执行 `tools/integrate_darner.py` 和 `tools/build.ps1` 编译插件，并使用 `tools/stage-reviewed-bindings.py`、`tools/verify-reviewed-package.py` 在本地生成和校验资源包。
+> - **普通玩家 / 协作者**：只克隆本 GitHub 仓库会缺少上述 `native-kbm/` 运行资源包与运行器环境；拿到或生成本地运行包后，记得将 `darner.toml`（或 `victory.toml`）里的 `game_dir` 和 `data_dir` 改为你本机的实际路径。
 
 ### 许可与资源声明
 
